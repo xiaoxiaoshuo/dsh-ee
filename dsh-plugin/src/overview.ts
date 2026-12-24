@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 import type { McpBridge } from "./bridge.js";
 import type { PluginConfig } from "./dsh.js";
 import type { HttpClient } from "./http.js";

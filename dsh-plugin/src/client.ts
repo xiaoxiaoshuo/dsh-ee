@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 import { createElement, useEffect, useState } from "react";
 import { initI18n, t } from "./i18n/index.js";
 import { createTypertRemoteInfo } from "@deepseek-ai/dsh-typert-protocol";

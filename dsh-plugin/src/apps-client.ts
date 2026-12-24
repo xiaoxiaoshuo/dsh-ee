@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 import { createElement, useEffect, useRef, useState } from "react";
 import { t } from "./i18n/index.js";
 import { appsGallery, appsSection, heroStrip, inProgressItems, inProgressView, sidebarApps, type AppsViewActions, type GalleryTab, type MenuAnchor, type StripPlace } from "./apps-view.js";

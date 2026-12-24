@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createLauncher, resumableSession, sendUnknownNotice, singleFlight } from "../src/app-launcher.js";

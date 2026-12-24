@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 import { normalizeConfig } from "./config.js";
 import { TokenManager } from "./token.js";
 import { HttpClient } from "./http.js";

@@ -1,5 +1,7 @@
 //go:build windows
 
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 package api
 
 import (

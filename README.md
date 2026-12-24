@@ -1,3 +1,9 @@
+**Independent fork · xiaoxiaoshuo/dsh-ee**
+
+This fork modifies [hikariming/dsh-ee v0.4.3-preview](https://github.com/hikariming/dsh-ee/tree/v0.4.3-preview) to add an employee home page, department recommendations, request routing and support for DSH 0.3.0-rc.3. Use [this fork's releases](https://github.com/xiaoxiaoshuo/dsh-ee/releases) and the installation instructions for your version. The demo, online installer, image references and community links below belong to the upstream project. See the [employee home guide in Chinese](./dsh-plugin/EMPLOYEE_HOME.md).
+
+---
+
 <div align="center">
 
 # dsh-ee

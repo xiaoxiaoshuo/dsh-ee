@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 /**
  * 西班牙语文案表（完整覆盖 zh.ts 的全部键：31 个命名空间、431 条文案）。
  *

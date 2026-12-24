@@ -1,4 +1,5 @@
 {
+  "_comment": "Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.",
   "name": "dsh-ee-connect-plugin",
   "version": "1.0.0",
   "private": true,

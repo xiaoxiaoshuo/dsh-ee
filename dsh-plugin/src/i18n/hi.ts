@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 /**
  * Hindi (hi) messages — complete coverage: all 431 keys of zh.ts (31 namespaces).
  *

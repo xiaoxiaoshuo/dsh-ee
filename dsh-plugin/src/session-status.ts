@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 // 来源：dsh-worktable v0.5.1（f98246e，MIT）；保留会话状态只读适配与子代理聚合。
 export type AppSessionStatus = "need" | "busy" | "done";
 

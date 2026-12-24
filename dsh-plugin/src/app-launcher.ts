@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 import { startText } from "./apps-view.js";
 import { t } from "./i18n/index.js";
 import { createSession, currentSessionOf, openSession, sendToSession } from "./host-session.js";

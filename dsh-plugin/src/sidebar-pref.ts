@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 // 左侧栏「企业应用」区块的显示偏好：展开 / 收起 / 隐藏，存在本机（localStorage），重开 DSH 后保持。
 // 侧栏、首屏的「查看更多」浮层和 设置 → dsh-ee 页都能改，改了立即生效。
 

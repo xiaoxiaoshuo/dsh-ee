@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";

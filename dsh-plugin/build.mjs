@@ -1,7 +1,15 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 import { build } from "esbuild";
 import { execFileSync } from "node:child_process";
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
+
+// Generated enterprise packages ship these scripts outside the source tree.
+const notices = await Promise.all(["../LICENSE", "../NOTICE", "THIRD_PARTY_NOTICES.txt"]
+  .map(name => readFile(new URL(name, import.meta.url), "utf8")));
+const banner = ["由 dsh-plugin/ 生成，勿手改。", "Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.", ...notices]
+  .join("\n").replaceAll("\r\n", "\n").split("\n").map(line => line ? "// " + line : "//").join("\n");
 
 // Use the project's own compiler on Windows too, where npx is a .cmd script.
 const compiler = new URL("bin/tsc", import.meta.resolve("typescript/package.json"));
@@ -23,7 +31,7 @@ await build({
   target: "node20",
   charset: "utf8",
   outfile: "../server/internal/api/connectpkg/index.js",
-  banner: { js: "// 由 dsh-plugin/ 生成，勿手改。\n" },
+  banner: { js: banner },
 });
 await build({
   entryPoints: ["src/client.ts"],
@@ -34,6 +42,6 @@ await build({
   charset: "utf8",
   external: ["react"],
   outfile: "../server/internal/api/connectpkg/client.js",
-  banner: { js: '// 由 dsh-plugin/ 生成，勿手改。\nwindow.__ModuleLoader__.load({ id: "__DSH_EE_PACKAGE__", factory: (require) => {\nvar module = { exports: {} }; var exports = module.exports;' },
+  banner: { js: banner + '\nwindow.__ModuleLoader__.load({ id: "__DSH_EE_PACKAGE__", factory: (require) => {\nvar module = { exports: {} }; var exports = module.exports;' },
   footer: { js: "return module.exports; } });" },
 });

@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 import { createElement, useEffect, useState } from "react";
 import { centerPanel, type CenterTab, type CenterViewActions } from "./center-view.js";
 import type { CatalogApp, CenterData } from "./skills.js";

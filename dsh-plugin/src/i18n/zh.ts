@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 /**
  * 中文文案（源语言，也是键集合的唯一来源）。按插件模块分命名空间，键就是 t() 的点分键。
  * 新增文案：先在这里加键，再到 en.ts 同一命名空间补英文；en 缺键会编译报错。

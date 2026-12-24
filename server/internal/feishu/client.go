@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 // Package feishu 提供飞书登录与组织同步需要的最小通讯录客户端。
 // 只用标准库；client secret 只在取 tenant token 的请求体里使用，不进入错误信息或日志。
 package feishu

@@ -1,3 +1,9 @@
+**二次开发版 · xiaoxiaoshuo/dsh-ee**
+
+本仓库基于 [hikariming/dsh-ee v0.4.3-preview](https://github.com/hikariming/dsh-ee/tree/v0.4.3-preview) 修改，新增员工首页、部门推荐和企业办理，适配 DSH 0.3.0-rc.3。请从[本仓库发布页](https://github.com/xiaoxiaoshuo/dsh-ee/releases)下载二开版，按对应版本的说明安装。下文中的演示站、在线安装脚本、容器镜像和社区邀请均属于上游项目。参见[二开功能和升级说明](./dsh-plugin/EMPLOYEE_HOME.md)。
+
+---
+
 <div align="center">
 
 # dsh-ee

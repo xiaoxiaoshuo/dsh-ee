@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 /**
  * 英文文案。结构与 zh.ts 完全一致：用 satisfies 镜像 zh 的键集合，zh 有而这里漏了的键会编译报错。
  * 术语与 dsh-ee 网页英文包保持一致（plugin、extension、manifest、connection、capability、micro-app、

@@ -31,3 +31,14 @@ at web/src/components/product-film/fonts/OFL-inter.txt.
 
 See docs/plugin-dev/SOURCES.md for sources, pinned versions and commits,
 licenses, and a description of changes.
+
+Modifications in xiaoxiaoshuo/dsh-ee
+------------------------------------
+
+This distribution is derived from hikariming/dsh-ee v0.4.3-preview
+(938a229d7acffeaee56663c6c3728ddad319b668). Changes include the employee
+home page, account menu, department recommendations, request routing,
+DSH 0.3.0-rc.3 compatibility, release notices and associated tests.
+The fork is maintained independently. See dsh-plugin/EMPLOYEE_HOME.md
+for feature and deployment notes, and dsh-plugin/THIRD_PARTY_NOTICES.txt
+for the licenses of components distributed in the connection plugin.
