@@ -1,13 +1,14 @@
 import { createElement, useEffect, useRef, useState } from "react";
 import { t } from "./i18n/index.js";
-import { appsGallery, appsSection, heroStrip, inProgressItems, inProgressView, type AppsViewActions, type GalleryTab, type MenuAnchor, type StripPlace } from "./apps-view.js";
+import { appsGallery, appsSection, heroStrip, inProgressItems, inProgressView, sidebarApps, type AppsViewActions, type GalleryTab, type MenuAnchor, type StripPlace } from "./apps-view.js";
 import { readSidebarMode, setSidebarMode, subscribeSidebarMode, type SidebarAppsMode } from "./sidebar-pref.js";
-import { fillInput, openSession } from "./host-session.js";
-import { createLauncher, resumableSession, singleFlight } from "./app-launcher.js";
+import { currentSessionOf, fillInput, openSession, sendToSession } from "./host-session.js";
+import { createLauncher, resumableSession, SendUnknownError, singleFlight } from "./app-launcher.js";
+import { createHomeUI } from "./home-client.js";
 import type { CatalogApp, CenterData } from "./skills.js";
 import type { AppBindingMap } from "./app-bindings.js";
 import { createWebOpener } from "./web-link.js";
-import { applicationStatus, createSessionSnapshotAdapter, visibleAppStatus } from "./session-status.js";
+import { applicationStatus, observeSessionSnapshots, visibleAppStatus } from "./session-status.js";
 
 interface AppsSnapshot {
   apps: CatalogApp[];
@@ -22,7 +23,6 @@ interface AppsSnapshot {
 
 export function registerApps(ctx: any, remote: any, useOverview: () => any, unwrapRemote: (result: any) => any) {
   let snapshot: AppsSnapshot = { apps: [], available: [], bindings: {}, busy: false };
-  const adaptSessions = createSessionSnapshotAdapter();
   const seen = new Set<string>();
   let started = false;
   // 第一次拉目录是否已经结束：工作台标签页据此区分「还在加载」和「应用已经不在了」
@@ -32,65 +32,77 @@ export function registerApps(ctx: any, remote: any, useOverview: () => any, unwr
     snapshot = { ...snapshot, ...patch };
     for (const listener of listeners) listener();
   };
-  const refresh = singleFlight(async () => {
+  let active = false;
+  let epoch = 0;
+  const load = () => singleFlight(async () => {
+    if (!active) return;
+    const current = epoch;
     update({ busy: true });
     try {
       const apps = unwrapRemote(await remote.apps());
+      if (epoch !== current) return;
       update({ apps: Array.isArray(apps) ? apps : [] });
     } catch {
       // 一次 5xx/断网不清空上次列表；保留快照，等下一轮刷新
     }
+    if (epoch !== current) return;
     try {
       // 旧版接入插件后端没有这个方法
       const available = typeof remote.availableApps === "function" ? unwrapRemote(await remote.availableApps()) : [];
+      if (epoch !== current) return;
       update({ available: Array.isArray(available) ? available : [] });
     } catch {
       // 保留上次可用应用列表
     }
+    if (epoch !== current) return;
     try {
       if (typeof remote.appBindings === "function") {
         const bindings = unwrapRemote(await remote.appBindings());
-        if (bindings && typeof bindings === "object") update({ bindings });
+        if (epoch === current && bindings && typeof bindings === "object") update({ bindings });
       }
     } catch {
       // 保留上次绑定
     } finally {
-      loaded = true;
-      update({ busy: false });
+      if (epoch === current) {
+        loaded = true;
+        update({ busy: false });
+      }
     }
   });
   // 技能与连接器目录：只在「查看更多」浮层打开时读；旧版接入插件后端没有 center，浮层就只有应用
-  const refreshCenter = singleFlight(async () => {
-    if (typeof remote.center !== "function") return;
+  const loadCenter = () => singleFlight(async () => {
+    const current = epoch;
+    if (!active || typeof remote.center !== "function") return;
     update({ centerLoading: !snapshot.center });
     try {
       const center = unwrapRemote(await remote.center());
-      if (center && typeof center === "object") update({ center });
+      if (epoch === current && center && typeof center === "object") update({ center });
     } catch {
       // 一次失败不清空上次的数据
     } finally {
-      update({ centerLoading: false });
+      if (epoch === current) update({ centerLoading: false });
     }
   });
+  let loadCurrent = load();
+  let loadCurrentCenter = loadCenter();
+  const refresh = () => loadCurrent();
+  const refreshCenter = () => loadCurrentCenter();
   // 目录轮询跟着插件的生命周期走：插件卸载或热重载时撤销
   ctx.effect(() => {
     const timer = setInterval(() => { if (started) void refresh(); }, 60_000);
     return () => clearInterval(timer);
   });
-  const readSessions = () => adaptSessions(ctx.sessions?.list?.getSnapshot?.(), ctx.get("uiSession")?.sessionStatus);
-  ctx.effect(() => {
-    update({ sessionSnapshot: readSessions() });
-    const disposals = [ctx.sessions?.list?.subscribe?.(() => update({ sessionSnapshot: readSessions() })), ctx.get("uiSession")?.sessionStatus?.subscribe?.(() => update({ sessionSnapshot: readSessions() }))];
-    return () => { for (const dispose of disposals) if (typeof dispose === "function") dispose(); };
-  });
-  const useApps = () => {
+  observeSessionSnapshots(ctx, (sessionSnapshot) => update({ sessionSnapshot }));
+  const useApps = (observeOnly = false) => {
     const [local, setLocal] = useState(snapshot);
     useEffect(() => {
       const listener = () => setLocal(snapshot);
       listeners.add(listener);
       listener();
-      started = true;
-      void refresh();
+      if (!observeOnly || !started) {
+        started = true;
+        void refresh();
+      }
       return () => { listeners.delete(listener); };
     }, []);
     return local;
@@ -106,8 +118,9 @@ export function registerApps(ctx: any, remote: any, useOverview: () => any, unwr
     return copy(app);
   };
   const bind = async (app: CatalogApp, id: string) => {
+    const current = epoch;
     const bindings = unwrapRemote(await remote.bindApp({ name: app.name, sessionId: id }));
-    if (bindings && typeof bindings === "object") update({ bindings });
+    if (epoch === current && bindings && typeof bindings === "object") update({ bindings });
   };
   const markSeen = (app: CatalogApp) => {
     const id = snapshot.bindings[app.name]?.sessionId;
@@ -131,6 +144,32 @@ export function registerApps(ctx: any, remote: any, useOverview: () => any, unwr
   const launchHero = resumeOr(launcher.launchHero);
   const openWithFallback = (app: CatalogApp, launch: (app: CatalogApp) => Promise<void>) => launcher.run(() => launch(app), () => fill(app));
   const openWeb = createWebOpener(remote, unwrapRemote);
+  let showGallery: (() => void) | undefined;
+  const home = createHomeUI(ctx, {
+    remote, useOverview, unwrapRemote, useApps: () => useApps(true), reload: refresh, openWeb,
+    more: () => showGallery?.(),
+    launch: async (card, question) => {
+      if (card.kind === "skill" || card.kind === "prompt") {
+        const id = currentSessionOf(ctx.sessions?.list?.getSnapshot?.());
+        if (!id) throw new Error("请回到新会话后再试");
+        try {
+          await sendToSession(ctx, id, "/" + card.name + (question ? "\n" + question : ""));
+        } catch (error) {
+          throw new SendUnknownError(error);
+        }
+        return;
+      }
+      const app = snapshot.apps.find(a => a.name === card.name);
+      if (!app) {
+        void refresh();
+        throw new Error("应用目录正在更新，请稍后重试");
+      }
+      markSeen(app);
+      // A resume-only path would silently drop the employee's new question.
+      if (question) await launcher.launchHero(app, question);
+      else await launchHero(app);
+    },
+  });
   const web = (app: CatalogApp) => {
     if (app.web_url) void openWeb(app.web_url);
   };
@@ -167,7 +206,7 @@ export function registerApps(ctx: any, remote: any, useOverview: () => any, unwr
         setNotice(t("apps.disabled", { title: app.title }));
       }).catch(() => setNotice(t("apps.disableFailedNetwork")));
     },
-    unbind: (app) => { void remote.unbindApp({ name: app.name }).then((result: any) => { const bindings = unwrapRemote(result); update({ bindings }); setNotice(t("apps.unbound")); }).catch(() => setNotice(t("apps.unbindFailed"))); },
+    unbind: (app) => { const current = epoch; void remote.unbindApp({ name: app.name }).then((result: any) => { const bindings = unwrapRemote(result); if (epoch !== current) return; update({ bindings }); setNotice(t("apps.unbound")); }).catch(() => setNotice(t("apps.unbindFailed"))); },
     fill: (app) => { void fill(app).then(setNotice); },
     web,
     details: (app) => { if (app.detail_url) void openWeb(app.detail_url); },
@@ -229,10 +268,17 @@ export function registerApps(ctx: any, remote: any, useOverview: () => any, unwr
     return { galleryOpen, setGalleryOpen, menuFor, menuAnchor, query, setQuery, tab, setTab, closeMenu, closeLayers, toggleMenu };
   };
 
+  const Footer = ({ wide = true }: { wide?: boolean }) => {
+    const mode = useSidebarMode();
+    const overview = useOverview();
+    if (mode === "hidden" || !overview.data?.me) return null;
+    return wide ? createElement(AppsSection) : createElement(home.CompactPortal);
+  };
+
   /** sidebar：左侧栏，最多列 3 个、可以收起和隐藏，偏好存在本机；panel：右侧企业面板里的那份，列 6 个、不能隐藏。 */
   const makeAppsSection = (placement: "sidebar" | "panel") => () => {
     const overview = useOverview();
-    const state = useApps();
+    const state = useApps(placement === "sidebar");
     const mode = useSidebarMode();
     const layers = useLayers();
     const [panelCollapsed, setPanelCollapsed] = useState(false);
@@ -258,12 +304,16 @@ export function registerApps(ctx: any, remote: any, useOverview: () => any, unwr
       const id = state.bindings[app.name]?.sessionId;
       return [app.name, id ? visibleAppStatus(applicationStatus(state.sessionSnapshot, id), `${app.name}:${id}`, seen) : undefined];
     }));
-    return appsSection(createElement, {
+    const view = {
       apps: state.apps, available: state.available, availableOpen, confirmDisable, loggedIn: !!overview.data?.me, collapsed,
       galleryOpen: layers.galleryOpen, menuFor: layers.menuFor, menuAnchor: layers.menuAnchor, query: layers.query, notice, statuses,
       limit: sidebar ? 3 : 6, hideable: sidebar, sidebarHidden: mode === "hidden",
       tab: layers.tab, center: state.center, centerLoading: state.centerLoading,
-    }, actions);
+    };
+    if (!sidebar || !view.loggedIn) return appsSection(createElement, view, actions);
+    const render = (crm?: { name: string; button: any }) => sidebarApps(createElement, view, actions, crm);
+    return createElement("div", { "data-ee-shortcuts": "" },
+      createElement(home.Sidebar, { render, apps: state.apps, collapsed }));
   };
   const AppsSection = makeAppsSection("sidebar");
   const PanelAppsSection = makeAppsSection("panel");
@@ -329,13 +379,20 @@ export function registerApps(ctx: any, remote: any, useOverview: () => any, unwr
 
   /** 首屏：输入框下方一行横排的应用卡 +「查看更多」网格浮层。 */
   const HeroApps = () => {
+    const overview = useOverview();
     const state = useApps();
     const mode = useSidebarMode();
     const layers = useLayers();
+    const docked = home.useDocked();
+    useEffect(() => {
+      const openGallery = () => layers.setGalleryOpen(true);
+      showGallery = openGallery;
+      return () => { if (showGallery === openGallery) showGallery = undefined; };
+    }, []);
     const [notice, setNotice] = useState("");
     const anchor = useRef<any>(null);
     const probe = useRef<any>(null);
-    const { place, missing } = useBelowComposer(anchor, probe, state.apps.length > 0);
+    const { place, missing } = useBelowComposer(anchor, probe, !docked && state.apps.length > 0);
     const open = (app: CatalogApp) => { layers.closeLayers(); void openWithFallback(app, launchHero).then(setNotice); };
     const query = layers.query.trim().toLowerCase();
     const filtered = state.apps.filter((app) => !query || `${app.title} ${app.description} ${app.name}`.toLowerCase().includes(query));
@@ -348,6 +405,8 @@ export function registerApps(ctx: any, remote: any, useOverview: () => any, unwr
       toggleGallery: () => layers.setGalleryOpen(!layers.galleryOpen),
       setSidebarHidden: (hidden: boolean) => setSidebarMode(hidden ? "hidden" : "shown"),
     }, filtered);
+    if (!overview.data?.me) return null;
+    if (docked) return gallery;
     if (!state.apps.length) return null;
     // 宿主没有输入框座位（旧版本）时退回一个按钮，点了打开网格浮层
     const fallback = missing ? createElement("button", { type: "button", onClick: () => layers.setGalleryOpen(true), "data-dsh-ee-ui": "hero-apps", style: { border: 0, background: "transparent", color: "inherit", cursor: "pointer", fontSize: 12, padding: "4px 7px", whiteSpace: "nowrap" } }, t("apps.enterpriseApps")) : null;
@@ -364,16 +423,24 @@ export function registerApps(ctx: any, remote: any, useOverview: () => any, unwr
   };
   const AppsPanel = () => createElement("div", null, createElement(InProgress), createElement(PanelAppsSection));
 
-  ctx.slots.inject("sidebar.footer.action", () => ctx.slots.register({ name: "sidebar.footer.action", id: "dsh-ee-apps", order: 30, label: t("apps.enterpriseApps") }, AppsSection));
+  ctx.slots.inject("sidebar.footer.action", () => ctx.slots.register({ name: "sidebar.footer.action", id: "dsh-ee-apps", order: 30, label: t("apps.enterpriseApps") }, Footer));
   ctx.slots.inject("conversation.hero.options", () => ctx.slots.register({ name: "conversation.hero.options", id: "dsh-ee-apps", order: 100, label: t("apps.enterpriseApps") }, HeroApps));
   return {
     AppsPanel,
     appsNow: () => snapshot.apps,
     appsLoaded: () => loaded,
-    loadApps: () => {
-      started = true;
-      return refresh();
+    accountChanged: (connected: boolean) => {
+      active = connected;
+      epoch++;
+      seen.clear();
+      home.reset();
+      loaded = !connected;
+      loadCurrent = load();
+      loadCurrentCenter = loadCenter();
+      update({ apps: [], available: [], bindings: {}, center: undefined, centerLoading: false, busy: false });
+      if (connected) { started = true; void refresh(); }
     },
+    loadApps: refresh,
     subscribeApps: (listener: () => void) => {
       listeners.add(listener);
       return () => { listeners.delete(listener); };

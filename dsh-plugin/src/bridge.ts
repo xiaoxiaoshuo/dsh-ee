@@ -71,6 +71,7 @@ export class McpBridge {
   /** 已注册工具的定义指纹（DSH 里的工具全名 -> 定义的 JSON），用来发现「名字没变、定义变了」 */
   private signatures = new Map<string, string>();
   private session = "";
+  private generation = 0;
   private controller?: AbortController;
   /** 结束长连接的退避等待，马上重连（刚登录时用）。 */
   private wakeUp?: () => void;
@@ -88,9 +89,11 @@ export class McpBridge {
   constructor(private ctx: DshContext, private config: PluginConfig, private http: HttpClient) {}
 
   private async rpc(method: string, params?: unknown, timeoutMs = 30_000, retried = false): Promise<any> {
+    const generation = this.generation;
     const headers: Record<string, string> = { "content-type": "application/json", accept: "application/json, text/event-stream" };
     if (this.session) headers["Mcp-Session-Id"] = this.session;
     const response = await this.http.fetch("/mcp", { method: "POST", headers, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }, timeoutMs);
+    if (generation !== this.generation) throw new Error(t("accountMenu.changed"));
     if (response.status === 404) {
       // 会话过期时 dsh-ee 返回 404；清掉会话重试一次即可。一直 404 说明地址/代理不对，
       // 再递归下去会以网络速度无限重发，必须停。
@@ -101,6 +104,7 @@ export class McpBridge {
     if (!response.ok) throw new Error(`MCP ${method} HTTP ${response.status}`);
     this.session = response.headers.get("mcp-session-id") || this.session;
     const body = await response.json() as { result?: any; error?: { message: string } };
+    if (generation !== this.generation) throw new Error(t("accountMenu.changed"));
     if (body.error) throw new Error(body.error.message);
     return body.result;
   }
@@ -282,14 +286,24 @@ export class McpBridge {
 
   /** 换了 dsh-ee 地址：断开旧的长连接和会话，连到新地址重新同步；已注册的工具留着，由同步增删。 */
   async restart(): Promise<void> {
+    this.generation++;
     this.controller?.abort();
     this.session = "";
     await this.start();
   }
 
   stop(): void {
+    this.generation++;
     this.controller?.abort();
+    this.session = "";
     for (const dispose of this.disposers.values()) dispose();
     this.disposers.clear();
+    this.signatures.clear();
+    this.serverNames.clear();
+    this.metas.clear();
+    this.previews.clear();
+    this.readOnly.clear();
+    this.status.tools = 0;
+    this.status.lastSyncAt = 0;
   }
 }

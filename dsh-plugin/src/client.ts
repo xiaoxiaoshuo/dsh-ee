@@ -13,6 +13,8 @@ import { registerEeSave } from "./ee-save.js";
 import { registerServerSettings } from "./settings-view.js";
 import { registerTurnWrites } from "./turn-writes-client.js";
 import { registerCenter } from "./center-client.js";
+import { registerAccountMenu } from "./account-menu.js";
+import { sameAccount } from "./sidebar-account.js";
 
 export const inject = ["slots", "remote", "sidebarRightTabs", "sidebarRight", "sessions", "conversation", "workspaces"];
 
@@ -24,6 +26,8 @@ const jsonParameter = (name: string) => {
 const clientRemote = createTypertRemoteInfo({
   package: "__DSH_EE_PACKAGE__",
   methods: {
+    "dshEE/logout": { service: "dshEE", parameters: [jsonParameter("request")], result: { mode: "strict", typeSymbol: "unknown", create: () => z.any() }, invocation: { kind: "direct" } },
+    "dshEE/home": { service: "dshEE", parameters: [jsonParameter("request")], result: { mode: "strict", typeSymbol: "unknown", create: () => z.any() }, invocation: { kind: "direct" } },
     "dshEE/brand": { service: "dshEE", parameters: [], result: { mode: "strict", typeSymbol: "unknown", create: () => z.any() }, invocation: { kind: "direct" } },
     "dshEE/apps": { service: "dshEE", parameters: [], result: { mode: "strict", typeSymbol: "unknown", create: () => z.any() }, invocation: { kind: "direct" } },
     "dshEE/availableApps": { service: "dshEE", parameters: [], result: { mode: "strict", typeSymbol: "unknown", create: () => z.any() }, invocation: { kind: "direct" } },
@@ -80,36 +84,55 @@ export const LOGIN_POLL_MS = 5_000;
 function createOverviewStore(remote: any) {
   let snapshot: OverviewSnapshot = { failed: false, busy: false };
   let inflight = false;
+  let generation = 0;
+  let checkedAt = 0;
   const listeners = new Set<() => void>();
-  const loginListeners = new Set<() => void>();
+  const accountListeners = new Set<(connected: boolean) => void>();
   const update = (patch: Partial<OverviewSnapshot>) => {
-    const wasIn = !!snapshot.data?.me;
+    const previous = snapshot.data;
     snapshot = { ...snapshot, ...patch };
+    if ((previous || snapshot.data) && !sameAccount(previous, snapshot.data)) {
+      for (const listener of accountListeners) listener(!!snapshot.data?.me);
+    }
     for (const listener of listeners) listener();
-    if (!wasIn && snapshot.data?.me) for (const listener of loginListeners) listener();
   };
   /** quiet：后台轮询用，不把界面切到「忙」，免得按钮每 5 秒闪一下。 */
   const refresh = async (quiet = false) => {
     if (inflight) return;
+    const started = generation;
     inflight = true;
     if (!quiet) update({ busy: true });
+    let timeout: ReturnType<typeof setTimeout> | undefined;
     try {
       const data = unwrapRemote(await Promise.race([
         remote.overview(),
-        new Promise<never>((_, reject) => setTimeout(() => reject(new Error(t("client.overviewTimeout"))), OVERVIEW_TIMEOUT_MS)),
+        new Promise<never>((_, reject) => {
+          timeout = setTimeout(() => reject(new Error(t("client.overviewTimeout"))), OVERVIEW_TIMEOUT_MS);
+        }),
       ]));
-      update(data?.me ? { data, failed: false, failure: undefined } : { failed: true, failure: data?.failure });
+      if (started !== generation) return;
+      if (data?.me) update({ data, failed: false, failure: undefined });
+      else if (data?.failure?.reason === "auth" || data?.failure?.detail === "HTTP 403") {
+        update({ data: undefined, failed: true, failure: data.failure });
+      } else update({ failed: true, failure: data?.failure });
     } catch {
-      update({ failed: true, failure: undefined });
+      if (started === generation) update({ failed: true, failure: undefined });
     } finally {
-      inflight = false;
-      if (!quiet) update({ busy: false });
+      clearTimeout(timeout);
+      if (generation === started) {
+        checkedAt = Date.now();
+        inflight = false;
+        if (!quiet) update({ busy: false });
+      }
     }
   };
-  /** 没登录、并且有界面在看时，静默再查一次；页面在后台时不查。 */
+  // 登录后也定期核验企业身份与连接状态。复用现有定时器和并发保护。
   const pollLogin = () => {
-    if (snapshot.data?.me || !listeners.size) return;
+    if (!listeners.size) return;
     if (typeof document !== "undefined" && document.hidden) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    // A browser can come back online before DSH's socket has reconnected.
+    if (!snapshot.failed && snapshot.data?.me && Date.now() - checkedAt < 60_000) return;
     void refresh(true);
   };
   const use = () => {
@@ -123,11 +146,18 @@ function createOverviewStore(remote: any) {
     }, []);
     return { ...local, hasData: () => !!snapshot.data, setBusy: (busy: boolean) => update({ busy }), refresh: () => refresh() };
   };
-  const onLogin = (listener: () => void) => {
-    loginListeners.add(listener);
-    return () => { loginListeners.delete(listener); };
+  const onAccount = (listener: (connected: boolean) => void) => {
+    accountListeners.add(listener);
+    return () => { accountListeners.delete(listener); };
   };
-  return { use, refresh: () => refresh(), pollLogin, onLogin };
+  const clear = (previous: EnterpriseOverview) => {
+    if (!sameAccount(previous, snapshot.data)) return;
+    generation++;
+    inflight = false;
+    update({ data: undefined, failed: true, failure: { reason: "auth", base: previous.home_base ?? "", detail: "HTTP 401" }, busy: false });
+  };
+  const offline = () => update({ failed: true, failure: undefined });
+  return { use, refresh: () => refresh(), pollLogin, onAccount, clear, offline, recheck: () => void refresh(true) };
 }
 
 export async function apply(ctx: any): Promise<void> {
@@ -146,11 +176,30 @@ export async function apply(ctx: any): Promise<void> {
     registerServerSettings(ctx, { createElement, useState: useState as any, useEffect, remote, unwrapRemote, label: "dsh-ee", onSaved: () => void overview.refresh() });
     const useOverview = (_remote?: any) => overview.use();
     const apps = registerApps(ctx, remote, useOverview, unwrapRemote);
+    try {
+      registerAccountMenu(ctx, { remote, unwrapRemote, useOverview, clear: overview.clear });
+    } catch {
+      // Older shells can reject launcher overrides. Keep their settings and the rest of the plugin working.
+      console.warn("[dsh-ee] settings.launcher unavailable");
+    }
     // 登录状态轮询跟着插件生命周期走；一登录上就重新拉企业应用（不等 60 秒的目录轮询）
     ctx.effect(() => {
       const timer = setInterval(overview.pollLogin, LOGIN_POLL_MS);
-      const off = overview.onLogin(() => void apps.loadApps());
-      return () => { clearInterval(timer); off(); };
+      const off = overview.onAccount(apps.accountChanged);
+      if (typeof window !== "undefined") {
+        window.addEventListener("online", overview.recheck);
+        window.addEventListener("offline", overview.offline);
+        document.addEventListener("visibilitychange", overview.pollLogin);
+      }
+      return () => {
+        clearInterval(timer);
+        if (typeof window !== "undefined") {
+          window.removeEventListener("online", overview.recheck);
+          window.removeEventListener("offline", overview.offline);
+          document.removeEventListener("visibilitychange", overview.pollLogin);
+        }
+        off();
+      };
     });
     const { AppsPanel } = apps;
     const workbench = registerWorkbench(ctx, { remote, unwrapRemote, appsNow: apps.appsNow, appsLoaded: apps.appsLoaded, loadApps: apps.loadApps, subscribeApps: apps.subscribeApps });
@@ -158,7 +207,7 @@ export async function apply(ctx: any): Promise<void> {
     registerVotes(ctx, remote, unwrapRemote);
     // 「专家 · 技能 · 连接器」标签页：出错不能拖死后面的品牌与企业面板
     try {
-      registerCenter(ctx, { remote, unwrapRemote, useOverview, summon: apps.summon, reloadApps: apps.reloadApps });
+      registerCenter(ctx, { remote, unwrapRemote, useOverview, onAccount: overview.onAccount, summon: apps.summon, reloadApps: apps.reloadApps });
     } catch {
       // 宿主不认右侧栏标签页
     }

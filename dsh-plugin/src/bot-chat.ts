@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 import { dshHome } from "./config.js";
 import { createSession, sendToSession } from "./host-session.js";
-import { createSessionSnapshotAdapter } from "./session-status.js";
+import { createSessionSnapshotAdapter, legacySessionStatus } from "./session-status.js";
 import { t } from "./i18n/index.js";
 import type { DshContext, PluginConfig } from "./dsh.js";
 import type { HttpClient } from "./http.js";
@@ -143,7 +143,7 @@ export class BotChatRelay {
       signal.throwIfAborted();
       this.active = { id: message.id, sessionId, replied: false };
       const adapt = createSessionSnapshotAdapter();
-      const statuses = this.ctx.get("uiSession")?.sessionStatus;
+      const statuses = this.ctx.get("uiSession.sessionStatus") ?? legacySessionStatus(this.ctx);
       const rowNow = () => adapt(this.ctx.sessions?.list?.getSnapshot?.(), statuses)?.byId?.[sessionId];
       while (rowNow()?.running === true) await this.delay(200, signal);
       let running = false;

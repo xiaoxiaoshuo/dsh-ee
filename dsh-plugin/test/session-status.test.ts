@@ -1,6 +1,64 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { applicationStatus, createSessionSnapshotAdapter, visibleAppStatus } from "../src/session-status.js";
+import { applicationStatus, createSessionSnapshotAdapter, observeSessionSnapshots, visibleAppStatus } from "../src/session-status.js";
+
+function observable<T>(getSnapshot: () => T) {
+  const listeners = new Set<() => void>();
+  return {
+    listeners, getSnapshot,
+    subscribe(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; },
+    emit() { for (const fn of listeners) fn(); },
+  };
+}
+
+test("rc.3 未注入的会话状态不会阻塞首页，延迟挂载、卸载和重新挂载都能更新", () => {
+  const list = observable(() => ({ phase: "ready", byId: { a: {} } }));
+  let running = true;
+  const status = observable(() => new Map([["a", { running }]]));
+  const unscoped = new Proxy({}, { get() { throw new Error("cannot get property without inject"); } });
+  let attach!: (host: any) => void;
+  let dispose!: () => void;
+  let unmount!: () => void;
+  let current: string | undefined;
+  observeSessionSnapshots({
+    sessions: { list }, get: () => unscoped,
+    effect(fn: Function) { dispose = fn(); },
+    inject(keys: string[], fn: typeof attach) {
+      assert.deepEqual(keys, ["uiSession", "uiSession.sessionStatus"]);
+      attach = fn;
+    },
+  }, snapshot => { current = applicationStatus(snapshot, "a"); });
+  assert.equal(current, undefined);
+  const scoped = { uiSession: { sessionStatus: status }, effect(fn: Function) { unmount = fn(); } };
+  attach(scoped);
+  assert.equal(current, "busy");
+  running = false;
+  status.emit();
+  assert.equal(current, "done");
+  unmount();
+  assert.equal(status.listeners.size, 0);
+  running = true;
+  attach(scoped);
+  assert.equal(current, "busy");
+  assert.equal(status.listeners.size, 1);
+  unmount();
+  dispose();
+  assert.equal(list.listeners.size, 0);
+});
+
+test("0.2.2 仍从 uiSession 实例读取并释放会话状态", () => {
+  const list = observable(() => ({ phase: "ready", byId: { s: {} } }));
+  const sessionStatus = observable(() => new Map([["s", { pendingInteraction: { kind: "ask" } }]]));
+  let dispose!: () => void;
+  let current: string | undefined;
+  observeSessionSnapshots({
+    sessions: { list }, get: () => ({ sessionStatus }), effect(fn: Function) { dispose = fn(); },
+  }, snapshot => { current = applicationStatus(snapshot, "s"); });
+  assert.equal(current, "need");
+  assert.equal(sessionStatus.listeners.size, 1);
+  dispose();
+  assert.equal(list.listeners.size + sessionStatus.listeners.size, 0);
+});
 
 test("待决定优先于工作中，子代理待决定也聚合到应用", () => {
   const snapshot = { byId: {

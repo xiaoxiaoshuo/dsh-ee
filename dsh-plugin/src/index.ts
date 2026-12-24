@@ -1,6 +1,7 @@
 import { normalizeConfig } from "./config.js";
 import { TokenManager } from "./token.js";
 import { HttpClient } from "./http.js";
+import { homeRequest } from "./home-remote.js";
 import { BotChatRelay } from "./bot-chat.js";
 import { registerCommands } from "./commands.js";
 import { registerSkills } from "./skills.js";
@@ -8,7 +9,7 @@ import { McpBridge } from "./bridge.js";
 import { registerApproval } from "./approval.js";
 import { registerDoctor, runLocalDoctor } from "./doctor.js";
 import { registerBrand } from "./brand.js";
-import { overviewFailure, readEnterpriseOverview } from "./overview.js";
+import { overviewFailure, readEnterpriseOverview, readMemberDepartments } from "./overview.js";
 import { ServerSettingsService } from "./server-settings.js";
 import { updateConnect } from "./connect-update.js";
 import { uploadPackage } from "./upload.js";
@@ -70,8 +71,10 @@ export function apply(ctx: DshContext, input: Partial<PluginConfig>): void {
     if (current?.value) await tokens.syncNpmrc(current.value).catch(() => false);
     let skills: Awaited<ReturnType<typeof registerSkills>> | undefined;
     const commands = registerCommands(ctx, config, tokens, async () => {
-      bridge.wake();
-      await Promise.all([bridge.sync().catch(() => undefined), skills?.refreshNow()]);
+      await Promise.all([bridge.restart().catch(() => undefined), skills?.refreshNow()]);
+    }, () => {
+      bridge.stop();
+      skills?.clear();
     });
     // 本机扩展（docs/plugins.md §8）：员工确认过的端侧扩展注册成本机 MCP 服务，只写这台电脑
     registerLocalMcpCommand(ctx, localMcp);
@@ -84,6 +87,7 @@ export function apply(ctx: DshContext, input: Partial<PluginConfig>): void {
       return (skills = loaded);
     });
     registerBrand(ctx, {
+      home: (request) => homeRequest(http, config.base, request, () => readMemberDepartments(bridge)),
       readBrand: async () => (await skillsReady).readBrand(),
       readApps: async () => (await skillsReady).readApps(),
       readAvailableApps: async () => (await skillsReady).readAvailableApps(),
@@ -140,8 +144,20 @@ export function apply(ctx: DshContext, input: Partial<PluginConfig>): void {
         base: config.base,
         writes: writes.between(String(request?.sessionId ?? ""), Number(request?.from), request?.to == null ? undefined : Number(request.to)),
       }),
-      readOverview: () => readEnterpriseOverview(config, http, bridge, desktopUpdate).catch((error) => ({ failure: overviewFailure(config, error) })),
+      readOverview: async () => {
+        const session = await commands.sessionId();
+        const signedOut = { failure: overviewFailure(config, new Error("HTTP 401")) };
+        if (!session) return signedOut;
+        try {
+          const data = await readEnterpriseOverview(config, http, bridge, desktopUpdate);
+          if (await commands.sessionId() !== session) return signedOut;
+          return { ...data, logout_session: session };
+        } catch (error) {
+          return { failure: overviewFailure(config, error) };
+        }
+      },
       login: () => commands.login(),
+      logout: (sessionId) => commands.logout(sessionId),
       doctor: () => runLocalDoctor(ctx, config, tokens, http, bridge, appBindings, mirrors, desktopUpdate),
       serverSettings: async () => server.read(),
       testServer: (request) => server.test(request?.base),

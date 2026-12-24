@@ -6,6 +6,9 @@ import { t } from "./i18n/index.js";
 
 export interface WhoamiViewData {
   username: string;
+  display_name?: string;
+  home_manager?: boolean;
+  home_admin?: boolean;
   department: string;
   token_prefix: string;
   expires_at?: string;
@@ -27,6 +30,9 @@ export interface UsageViewData {
 
 export interface EnterpriseOverview {
   me: WhoamiViewData;
+  logout_session?: string;
+  home_protocol?: 1;
+  home_base?: string;
   usage?: UsageViewData;
   models: string[];
   default_model?: string;
@@ -51,13 +57,27 @@ export function overviewFailure(config: PluginConfig, error: unknown): OverviewF
   return { reason: "unreachable", base: config.base, detail };
 }
 
-async function bridgeJson(bridge: McpBridge, name: string, args: unknown): Promise<any> {
+async function bridgeJson(bridge: Pick<McpBridge, "callTool">, name: string, args: unknown): Promise<any> {
   const result = await bridge.callTool(name, args);
   if (result?.isError) throw new Error(t("overview.toolFailed"));
   if (result?.structuredContent) return result.structuredContent;
   const text = result?.content?.find((part: any) => part.type === "text")?.text;
   if (typeof text !== "string") throw new Error(t("overview.toolNoJson"));
   return JSON.parse(text);
+}
+
+// The legacy dashboard includes usage and account details. Only return
+// distinct department labels to the renderer, never the full stats payload.
+export async function readMemberDepartments(bridge: Pick<McpBridge, "hasTool" | "callTool">): Promise<string[]> {
+  if (!bridge.hasTool("ee_stats")) throw new Error("当前设备无权读取部门统计");
+  const stats = await bridgeJson(bridge, "ee_stats", { action: "query", days: 1 });
+  if (!Array.isArray(stats?.departments)) throw new Error("部门统计暂不可用");
+  const names = new Set<string>();
+  for (const row of stats.departments) {
+    const name = typeof row?.department === "string" ? row.department.trim() : "";
+    if (name && typeof row?.users === "number" && row.users > 0) names.add(name);
+  }
+  return [...names].sort((a, b) => a.localeCompare(b, "zh-CN"));
 }
 
 export async function readEnterpriseOverview(config: PluginConfig, http: HttpClient, bridge: McpBridge, desktopUpdate?: DesktopUpdateManager): Promise<EnterpriseOverview> {
@@ -73,6 +93,8 @@ export async function readEnterpriseOverview(config: PluginConfig, http: HttpCli
     models: modelList?.data?.map((model) => model.id) ?? [],
     default_model: doctor?.default_model,
     version: config.version,
+    home_protocol: 1,
+    home_base: config.base,
     latest_version: doctor?.connect_version,
     desktop_update: desktopUpdate?.status(),
   };

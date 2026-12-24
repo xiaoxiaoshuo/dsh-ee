@@ -10,6 +10,7 @@ interface CenterDeps {
   remote: any;
   unwrapRemote: (result: any) => any;
   useOverview: () => any;
+  onAccount: (listener: (connected: boolean) => void) => () => void;
   summon: (app: CatalogApp, starter?: string) => Promise<string>;
   reloadApps: () => Promise<void>;
 }
@@ -31,22 +32,34 @@ export function registerCenter(ctx: any, deps: CenterDeps) {
     for (const l of listeners) l();
   };
   let inflight: Promise<void> | undefined;
+  let generation = 0;
+  let active = false;
   const refresh = () => {
+    if (!active) return Promise.resolve();
+    const started = generation;
     inflight ??= (async () => {
       try {
-        update({ data: unwrapRemote(await remote.center()), loading: false });
+        const data = unwrapRemote(await remote.center());
+        if (started === generation) update({ data, loading: false });
       } catch {
         // 一次失败不清空上次的数据
-        update({ loading: false });
+        if (started === generation) update({ loading: false });
       } finally {
-        inflight = undefined;
+        if (started === generation) inflight = undefined;
       }
     })();
     return inflight;
   };
   ctx.effect(() => {
+    const off = deps.onAccount((connected) => {
+      active = connected;
+      generation++;
+      inflight = undefined;
+      update({ data: undefined, loading: active, busy: false });
+      if (active && listeners.size) void refresh();
+    });
     const timer = setInterval(() => { if (listeners.size) void refresh(); }, 60_000);
-    return () => clearInterval(timer);
+    return () => { off(); clearInterval(timer); };
   });
   const openWeb = createWebOpener(remote, unwrapRemote);
 

@@ -112,6 +112,7 @@ export function centerData(catalog: any, base: string): CenterData {
 }
 
 export interface SkillsHandle {
+  clear: () => void;
   readBrand: () => Promise<any>;
   readApps: () => Promise<CatalogApp[]>;
   /** 范围内、自选、还没启用的微应用；旧服务端没有这一项，返回空数组 */
@@ -124,14 +125,17 @@ export interface SkillsHandle {
 
 export async function registerSkills(ctx: DshContext, config: PluginConfig, http: HttpClient, mirrors?: DependencyMirrors, desktopUpdate?: DesktopUpdateManager): Promise<SkillsHandle> {
   let catalog: any = { skills: [], required_plugins: [] };
+  let generation = 0;
   let etag = "";
   // 连不上 dsh-ee（没开 VPN、服务重启）时不抛错：技能来源照常注册，之后轮询自动恢复。
   const refresh = async () => {
+    const started = generation;
     try {
       const response = await http.fetch("/api/dsh/catalog", { headers: etag ? { "If-None-Match": etag } : {} });
       if (response.status === 304) return false;
       if (!response.ok) return false;
       const next = await response.json();
+      if (generation !== started) return false;
       mirrors?.apply(next.mirrors);
       desktopUpdate?.applyCatalog(next.desktop_update);
       catalog = next;
@@ -197,6 +201,12 @@ export async function registerSkills(ctx: DshContext, config: PluginConfig, http
     };
   });
   return {
+    clear: () => {
+      generation++;
+      catalog = { skills: [], required_plugins: [] };
+      etag = "";
+      invalidate();
+    },
     readBrand: async () => {
       await refresh();
       return catalog.brand ?? { enabled: true, name: config.org, logo_url: "", revision: "" };

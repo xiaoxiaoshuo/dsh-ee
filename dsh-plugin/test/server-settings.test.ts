@@ -7,6 +7,7 @@ import { test } from "node:test";
 import { normalizeConfig } from "../src/config.js";
 import { normalizeBase, readBaseOverride, ServerSettingsService, serverSettingsPath } from "../src/server-settings.js";
 import { serverSettingsView } from "../src/settings-view.js";
+import { assertFileMode } from "./file-mode.js";
 
 function fakeTokens(value?: string) {
   return { async resolve() { return value ? { value, source: "store" } : undefined; } } as any;
@@ -51,7 +52,7 @@ test("改过的地址存进 DSH_HOME，下次启动沿用；恢复默认删掉�
   assert.equal(config.base, "https://ee.example.com", "保存后插件里所有请求立即用新地址");
   assert.equal(changes, 1);
   assert.equal(readBaseOverride(), "https://ee.example.com");
-  assert.equal(fs.statSync(serverSettingsPath()).mode & 0o777, 0o600);
+  assertFileMode(serverSettingsPath(), 0o600);
 
   // 重启：插件包里还是旧地址，但沿用改过的
   const restarted = normalizeConfig({ base: "http://localhost:8080" });

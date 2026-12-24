@@ -34,7 +34,7 @@ test("mirrors: private escaped files, unchanged writes, env ownership, absent an
     assert.equal(process.env.PIP_CONFIG_FILE,pip);
     assert.equal(process.env.PIP_INDEX_URL,undefined);
     assert.equal(process.env.PIP_EXTRA_INDEX_URL,undefined);
-    assert.equal(process.env.MAVEN_ARGS,`-s "${maven}" -Doriginal=true`);
+    assert.equal(process.env.MAVEN_ARGS,`-s ${JSON.stringify(maven)} -Doriginal=true`);
     if (process.platform !== "win32") {
       assert.equal(fs.statSync(path.dirname(pip)).mode & 0o777,0o700);
       for (const file of [pip,maven]) assert.equal(fs.statSync(file).mode & 0o777,0o600);
@@ -78,8 +78,13 @@ test("mirrors: private escaped files, unchanged writes, env ownership, absent an
     assert.throws(()=>invalid.apply({pypi:{url:"ftp://corp"}}));
     assert.throws(()=>invalid.apply({pypi:{url:"https://user:pass@corp"}}));
     fs.rmSync(pip);
-    fs.symlinkSync(path.join(dir,"target"),pip);
-    assert.throws(()=>invalid.apply(payload));
+    // Windows junctions exercise lstat().isSymbolicLink() without requiring
+    // elevation or developer mode. Check the rejection, not a generic I/O error.
+    const target = path.join(dir,"target");
+    if (process.platform === "win32") fs.mkdirSync(target);
+    fs.symlinkSync(target,pip,process.platform === "win32" ? "junction" : "file");
+    assert.equal(fs.lstatSync(pip).isSymbolicLink(),true);
+    assert.throws(()=>invalid.apply(payload), /Invalid dependency mirror file/);
     invalid.dispose();
   } finally {
     manager.dispose();

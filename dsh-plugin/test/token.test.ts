@@ -5,6 +5,7 @@ import os from "node:os";
 import { test } from "node:test";
 import { TokenManager, restrictCredentialFile } from "../src/token.js";
 import { normalizeConfig } from "../src/config.js";
+import { assertFileMode } from "./file-mode.js";
 
 function context() {
   const values = new Map<string, string>();
@@ -50,7 +51,7 @@ test("凭据库不可用时本地文件与 .env 兜底", async () => {
   const tokens = new TokenManager(ctx as any, normalizeConfig({ base: "http://localhost" }));
   await tokens.set("ee_at_local");
   assert.equal(fs.readFileSync(tokens.tokenPath(), "utf8").trim(), "ee_at_local");
-  assert.equal(fs.statSync(tokens.tokenPath()).mode & 0o777, 0o600);
+  assertFileMode(tokens.tokenPath(), 0o600);
   assert.match(fs.readFileSync(tokens.envPath(), "utf8"), /DSHEE_TOKEN=ee_at_local/);
   assert.equal((await tokens.resolve())?.value, "ee_at_local");
   await tokens.unset("ee_at_local");
@@ -83,7 +84,7 @@ test("npmrc 写进 profile 目录：保留其它行，替换令牌，补上作�
   assert.equal(await tokens.syncNpmrc("new"), true);
   assert.equal(fs.readFileSync(file, "utf8"),
     "registry=https://npm.example\n@acme:registry=http://localhost/npm/\n@lab:registry=http://localhost/npm/\n//localhost/npm/:_authToken=new\n");
-  assert.equal(fs.statSync(file).mode & 0o777, 0o600);
+  assertFileMode(file, 0o600);
   assert.equal(await tokens.npmrcMatches("new"), true);
   assert.equal(await tokens.syncNpmrc("new"), false, "内容没变不应重写");
   assert.equal(fs.existsSync(path.join(home, ".npmrc")), false);
@@ -128,7 +129,7 @@ function modeOf(file: string): number {
 function chmod(file: string, mode: number): void {
   fs.writeFileSync(file, fs.readFileSync(file));
   fs.chmodSync(file, mode);
-  assert.equal(modeOf(file), mode, "测试前置：先把文件摆成目标权限");
+  assertFileMode(file, mode, "测试前置：先把文件摆成目标权限");
 }
 
 test("已存在的 0644 .env 写入令牌后收紧到 0600", async () => {
@@ -138,7 +139,7 @@ test("已存在的 0644 .env 写入令牌后收紧到 0600", async () => {
   chmod(file, 0o644);
   const tokens = new TokenManager({ get: () => undefined } as any, normalizeConfig({ base: "http://localhost" }));
   await tokens.set("ee_at_perm");
-  assert.equal(modeOf(file), 0o600);
+  assertFileMode(file, 0o600);
   assert.match(fs.readFileSync(file, "utf8"), /DSHEE_TOKEN=ee_at_perm/);
   assert.match(fs.readFileSync(file, "utf8"), /OTHER=1/, ".env 里别人的行要保留");
 });
@@ -150,7 +151,7 @@ test("内容已含同一令牌的历史 0644 .env 也会收紧（不重写内容
   chmod(file, 0o644);
   const tokens = new TokenManager({ get: () => undefined } as any, normalizeConfig({ base: "http://localhost" }));
   await tokens.set("ee_at_same");
-  assert.equal(modeOf(file), 0o600);
+  assertFileMode(file, 0o600);
   assert.equal(fs.readFileSync(file, "utf8"), "OTHER=1\nDSHEE_TOKEN=ee_at_same\n", "内容没变就不该重写");
 });
 
@@ -162,16 +163,16 @@ test("已存在的 0644 兜底 token 文件写入后收紧到 0600", async () =>
   chmod(tokens.tokenPath(), 0o644);
   await tokens.set("ee_at_new");
   assert.equal(fs.readFileSync(tokens.tokenPath(), "utf8"), "ee_at_new\n");
-  assert.equal(modeOf(tokens.tokenPath()), 0o600);
+  assertFileMode(tokens.tokenPath(), 0o600);
 });
 
 test("新建 .env 仍是 0600，凭证目录 0700", async () => {
   permHome("ee-env-new-perm-");
   const tokens = new TokenManager({ get: () => undefined } as any, normalizeConfig({ base: "http://localhost" }));
   await tokens.set("ee_at_fresh");
-  assert.equal(modeOf(tokens.envPath()), 0o600);
-  assert.equal(modeOf(tokens.tokenPath()), 0o600);
-  assert.equal(modeOf(path.dirname(tokens.tokenPath())), 0o700);
+  assertFileMode(tokens.envPath(), 0o600);
+  assertFileMode(tokens.tokenPath(), 0o600);
+  assertFileMode(path.dirname(tokens.tokenPath()), 0o700);
 });
 
 test("stripEnvToken 删掉令牌后 .env 仍保持 0600", async () => {
@@ -183,7 +184,7 @@ test("stripEnvToken 删掉令牌后 .env 仍保持 0600", async () => {
   await tokens.unset("ee_at_strip");
   assert.doesNotMatch(fs.readFileSync(file, "utf8"), /DSHEE_TOKEN/);
   assert.match(fs.readFileSync(file, "utf8"), /OTHER=1/);
-  assert.equal(modeOf(file), 0o600);
+  assertFileMode(file, 0o600);
 });
 
 test("token 写入只动凭据文件，非凭据文件权限不变", async () => {
@@ -191,9 +192,10 @@ test("token 写入只动凭据文件，非凭据文件权限不变", async () =>
   const notes = path.join(home, "notes.json");
   fs.writeFileSync(notes, "{}\n");
   chmod(notes, 0o644);
+  const before = modeOf(notes);
   const tokens = new TokenManager({ get: () => undefined } as any, normalizeConfig({ base: "http://localhost" }));
   await tokens.set("ee_at_scope");
-  assert.equal(modeOf(notes), 0o644);
+  assert.equal(modeOf(notes), before);
 });
 
 test("已存在的 0644 .npmrc 同步令牌后也收紧到 0600（内容没变同样收紧）", async () => {
@@ -206,17 +208,21 @@ test("已存在的 0644 .npmrc 同步令牌后也收紧到 0600（内容没变�
   const ctx = { get: (name: string) => (name === "profileContext" ? { dir: profile } : undefined) };
   const tokens = new TokenManager(ctx as any, normalizeConfig({ base: "http://localhost" }));
   assert.equal(await tokens.syncNpmrc("ee_at_npm"), false, "内容没变不应重写");
-  assert.equal(modeOf(file), 0o600, "内容没变也要收紧历史权限");
+  assertFileMode(file, 0o600, "内容没变也要收紧历史权限");
 });
 
-test("chmod 平台行为：Windows 跳过，POSIX 收紧，失败不抛错", () => {
+test("chmod 平台行为：Windows 跳过，POSIX 收紧，失败不抛错", (t) => {
   const home = permHome("ee-chmod-platform-");
   const file = path.join(home, "credential");
   fs.writeFileSync(file, "secret\n");
   chmod(file, 0o640);
+  const before = modeOf(file);
+  const chmodSync = t.mock.method(fs, "chmodSync");
   assert.equal(restrictCredentialFile(file, "win32"), false);
-  assert.equal(modeOf(file), 0o640, "Windows 没有 POSIX 位，不做 chmod");
+  assert.equal(chmodSync.mock.callCount(), 0);
+  assert.equal(modeOf(file), before, "Windows 没有 POSIX 位，不做 chmod");
   assert.equal(restrictCredentialFile(file, "linux"), true);
-  assert.equal(modeOf(file), 0o600);
+  assert.deepEqual(chmodSync.mock.calls[0].arguments, [file, 0o600]);
+  assertFileMode(file, 0o600);
   assert.equal(restrictCredentialFile(path.join(home, "missing"), "linux"), false, "chmod 失败不应该抛错");
 });

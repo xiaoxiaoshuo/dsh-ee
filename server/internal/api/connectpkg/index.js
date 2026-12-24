@@ -334,7 +334,43 @@ var zh = {
     invalidKind: "能力类型不合法"
   },
   // apps-view.ts：企业应用侧栏/首屏横排/「查看更多」浮层/进行中
+  accountMenu: {
+    title: "账号菜单",
+    settings: "设置",
+    feedback: "意见反馈",
+    info: "企业账号信息",
+    logout: "退出企业登录",
+    login: "登录企业账号",
+    account: "企业账号",
+    confirm: "确认退出企业登录？",
+    message: "将退出本机的企业账号「{{name}}」。重新登录后才能使用企业应用和企业模型。已有会话会保留。",
+    cancel: "取消",
+    submit: "确认退出",
+    working: "正在退出…",
+    failed: "未能确认退出结果，请检查企业连接后重试。",
+    changed: "企业账号或服务地址已变化，请核对后再操作。",
+    pending: "正在处理另一次登录或退出，请稍后再试。",
+    noSession: "当前插件需要在会话中退出。请打开一个会话后重试，或使用 /ee-logout。",
+    noFeedback: "反馈表单暂不可用，请检查客户端设置。",
+    name: "姓名",
+    status: "连接状态",
+    plugin: "接入插件",
+    signedOut: "尚未登录"
+  },
   appsView: {
+    manager: "管理者",
+    employee: "普通员工",
+    managerMode: "管理模式",
+    employeeMode: "员工模式",
+    online: "dsh-ee 在线",
+    offline: "dsh-ee 离线",
+    unavailable: "dsh-ee 连接异常",
+    more: "查看更多",
+    leads: "CRM 待核线索",
+    portalLinks: "企业后台入口",
+    adminPortal: "dsh-ee 后台",
+    knowledgePortal: "知识库",
+    knowledgeGaps: "（{{count}} 缺口）",
     startersTitle: "从示例问题开始",
     confirmDisable: "确认停用",
     disable: "停用",
@@ -930,7 +966,43 @@ var en = {
     invalidKind: "Invalid capability type"
   },
   // apps-view.ts：企业应用侧栏/首屏横排/「查看更多」浮层/进行中
+  accountMenu: {
+    title: "Account menu",
+    settings: "Settings",
+    feedback: "Feedback",
+    info: "Enterprise account details",
+    logout: "Sign out of enterprise",
+    login: "Sign in to enterprise",
+    account: "Enterprise account",
+    confirm: "Sign out of enterprise?",
+    message: "This signs {{name}} out on this device. Sign in again to use enterprise apps and models. Existing conversations will stay.",
+    cancel: "Cancel",
+    submit: "Sign out",
+    working: "Signing out…",
+    failed: "Could not confirm sign-out. Check the enterprise connection and try again.",
+    changed: "The account or server has changed. Check it before continuing.",
+    pending: "Another sign-in or sign-out is in progress. Try again later.",
+    noSession: "This plugin version needs a conversation. Open one and try again or run /ee-logout.",
+    noFeedback: "The feedback form is unavailable. Check the client settings.",
+    name: "Name",
+    status: "Connection",
+    plugin: "Connector",
+    signedOut: "Signed out"
+  },
   appsView: {
+    manager: "Manager",
+    employee: "Employee",
+    managerMode: "Admin mode",
+    employeeMode: "Employee mode",
+    online: "dsh-ee online",
+    offline: "dsh-ee offline",
+    unavailable: "dsh-ee unavailable",
+    more: "View more",
+    leads: "CRM leads to review",
+    portalLinks: "Company portal",
+    adminPortal: "dsh-ee admin",
+    knowledgePortal: "Knowledge",
+    knowledgeGaps: " ({{count}} gaps)",
     startersTitle: "Start from an example question",
     confirmDisable: "Confirm disable",
     disable: "Disable",
@@ -1526,7 +1598,43 @@ var es = {
     invalidKind: "El tipo de capacidad no es válido"
   },
   // apps-view.ts：企业应用侧栏/首屏横排/「查看更多」浮层/进行中
+  accountMenu: {
+    title: "Menú de cuenta",
+    settings: "Configuración",
+    feedback: "Comentarios",
+    info: "Datos de la cuenta de empresa",
+    logout: "Cerrar sesión de empresa",
+    login: "Iniciar sesión de empresa",
+    account: "Cuenta de empresa",
+    confirm: "¿Cerrar sesión de empresa?",
+    message: "Se cerrará la sesión de {{name}} en este dispositivo. Vuelve a iniciar sesión para usar aplicaciones y modelos de la empresa. Se conservarán las conversaciones.",
+    cancel: "Cancelar",
+    submit: "Cerrar sesión",
+    working: "Cerrando sesión…",
+    failed: "No se pudo confirmar el cierre. Comprueba la conexión e inténtalo de nuevo.",
+    changed: "La cuenta o el servidor ha cambiado. Compruébalo antes de continuar.",
+    pending: "Otra sesión se está iniciando o cerrando. Inténtalo más tarde.",
+    noSession: "Esta versión requiere una conversación. Abre una e inténtalo de nuevo o usa /ee-logout.",
+    noFeedback: "El formulario de comentarios no está disponible. Comprueba la configuración del cliente.",
+    name: "Nombre",
+    status: "Conexión",
+    plugin: "Conector",
+    signedOut: "Sin sesión"
+  },
   appsView: {
+    manager: "Responsable",
+    employee: "Empleado",
+    managerMode: "Modo de gestión",
+    employeeMode: "Modo empleado",
+    online: "dsh-ee en línea",
+    offline: "dsh-ee sin conexión",
+    unavailable: "dsh-ee no disponible",
+    more: "Ver más",
+    leads: "Clientes potenciales del CRM por revisar",
+    portalLinks: "Portal de la empresa",
+    adminPortal: "Admin. dsh-ee",
+    knowledgePortal: "Biblioteca",
+    knowledgeGaps: " ({{count}} pendientes)",
     startersTitle: "Empieza con una pregunta de ejemplo",
     confirmDisable: "Confirmar deshabilitación",
     disable: "Deshabilitar",
@@ -2122,7 +2230,43 @@ var pt = {
     invalidKind: "Tipo de capacidade inválido"
   },
   // apps-view.ts: barra lateral de aplicativos da empresa, faixa da tela inicial, “Ver mais” e itens em andamento
+  accountMenu: {
+    title: "Menu da conta",
+    settings: "Configurações",
+    feedback: "Enviar feedback",
+    info: "Dados da conta corporativa",
+    logout: "Sair da conta corporativa",
+    login: "Entrar na conta corporativa",
+    account: "Conta corporativa",
+    confirm: "Sair da conta corporativa?",
+    message: "A sessão de {{name}} será encerrada neste dispositivo. Entre novamente para usar os aplicativos e modelos da empresa. As conversas serão mantidas.",
+    cancel: "Cancelar",
+    submit: "Sair",
+    working: "Saindo…",
+    failed: "Não foi possível confirmar a saída. Verifique a conexão e tente novamente.",
+    changed: "A conta ou o servidor mudou. Verifique antes de continuar.",
+    pending: "Já há uma entrada ou saída em andamento. Tente mais tarde.",
+    noSession: "Esta versão precisa de uma conversa. Abra uma e tente novamente ou use /ee-logout.",
+    noFeedback: "O formulário de feedback não está disponível. Confira as configurações do cliente.",
+    name: "Nome",
+    status: "Conexão",
+    plugin: "Conector",
+    signedOut: "Sessão encerrada"
+  },
   appsView: {
+    manager: "Gestor",
+    employee: "Funcionário",
+    managerMode: "Modo de gestão",
+    employeeMode: "Modo funcionário",
+    online: "dsh-ee online",
+    offline: "dsh-ee offline",
+    unavailable: "dsh-ee indisponível",
+    more: "Ver mais",
+    leads: "Leads do CRM a revisar",
+    portalLinks: "Portal da empresa",
+    adminPortal: "Admin. dsh-ee",
+    knowledgePortal: "Biblioteca",
+    knowledgeGaps: " ({{count}} pendentes)",
     startersTitle: "Comece com uma pergunta de exemplo",
     confirmDisable: "Confirmar desativação",
     disable: "Desativar",
@@ -2718,7 +2862,43 @@ var hi = {
     invalidKind: "अमान्य क्षमता प्रकार"
   },
   // apps-view.ts: enterprise app sidebar / home row / "view more" flyout / in-progress
+  accountMenu: {
+    title: "खाता मेन्यू",
+    settings: "सेटिंग",
+    feedback: "फ़ीडबैक",
+    info: "कंपनी खाते का विवरण",
+    logout: "कंपनी खाते से साइन आउट करें",
+    login: "कंपनी खाते में साइन इन करें",
+    account: "कंपनी खाता",
+    confirm: "कंपनी खाते से साइन आउट करें?",
+    message: "इस डिवाइस पर {{name}} साइन आउट हो जाएगा। कंपनी के ऐप और मॉडल इस्तेमाल करने के लिए फिर साइन इन करें। आपकी चैट बनी रहेंगी।",
+    cancel: "रद्द करें",
+    submit: "साइन आउट करें",
+    working: "साइन आउट हो रहा है…",
+    failed: "साइन आउट की पुष्टि नहीं हुई। कनेक्शन जाँचें और फिर कोशिश करें।",
+    changed: "खाता या सर्वर बदल गया है। आगे बढ़ने से पहले जाँचें।",
+    pending: "साइन इन या साइन आउट जारी है। थोड़ी देर बाद फिर कोशिश करें।",
+    noSession: "इस संस्करण में चैट ज़रूरी है। चैट खोलकर फिर कोशिश करें या /ee-logout चलाएँ।",
+    noFeedback: "फ़ीडबैक फ़ॉर्म उपलब्ध नहीं है। क्लाइंट सेटिंग जाँचें।",
+    name: "नाम",
+    status: "कनेक्शन",
+    plugin: "कनेक्टर",
+    signedOut: "साइन आउट किया है"
+  },
   appsView: {
+    manager: "प्रबंधक",
+    employee: "कर्मचारी",
+    managerMode: "प्रबंधन मोड",
+    employeeMode: "कर्मचारी मोड",
+    online: "dsh-ee ऑनलाइन",
+    offline: "dsh-ee ऑफ़लाइन",
+    unavailable: "dsh-ee अनुपलब्ध",
+    more: "और देखें",
+    leads: "समीक्षा के लिए CRM लीड",
+    portalLinks: "कंपनी पोर्टल",
+    adminPortal: "dsh-ee प्रबंधन",
+    knowledgePortal: "ज्ञानकोष",
+    knowledgeGaps: " ({{count}} लंबित)",
     startersTitle: "उदाहरण प्रश्न से शुरू करें",
     confirmDisable: "अक्षम करने की पुष्टि करें",
     disable: "अक्षम करें",
@@ -3202,6 +3382,9 @@ var TokenManager = class {
   }
   ctx;
   config;
+  // The host snapshots dotenv at launch. Do not re-use a value we removed from
+  // our own .env when that snapshot resurfaces after a managed login ends.
+  removedHomeValue;
   tokenPath() {
     return path2.join(dshHome(), "dsh-ee", "token");
   }
@@ -3215,7 +3398,10 @@ var TokenManager = class {
     } catch {
       stored = void 0;
     }
-    if (stored?.value) return stored;
+    if (stored?.value) {
+      const fromHome = stored.source === "user-env" || stored.source === "project-env" && path2.resolve(dshHome()) === process.cwd();
+      if (!fromHome || stored.value !== this.removedHomeValue) return stored;
+    }
     try {
       const value = fs.readFileSync(this.tokenPath(), "utf8").trim();
       if (value) return { value, source: "file" };
@@ -3241,12 +3427,31 @@ var TokenManager = class {
     this.writeEnvToken(value);
   }
   async unset(expected) {
-    fs.rmSync(this.tokenPath(), { force: true });
+    const path12 = this.tokenPath();
+    if (expected === void 0 || fs.existsSync(path12) && fs.readFileSync(path12, "utf8").trim() === expected) {
+      fs.rmSync(path12, { force: true });
+    }
     try {
       await this.ctx.get("credentials")?.unset(this.config.tokenRef);
     } catch {
     }
     this.stripEnvToken(expected);
+    if (expected) this.stripNpmToken(expected);
+  }
+  // Keep registry routing, other scopes and separately managed credentials intact.
+  stripNpmToken(expected) {
+    const file = npmrcPath(this.ctx);
+    if (!fs.existsSync(file)) return;
+    const entries = npmrcEntries(this.config, expected);
+    const before = fs.readFileSync(file, "utf8");
+    const after = before.split(/(?<=\n)/).filter((line) => {
+      const key = line.split("=", 1)[0];
+      return !key.endsWith(":_authToken") || entries.get(key) !== expected || line.trimEnd() !== `${key}=${expected}`;
+    }).join("");
+    if (after !== before) {
+      fs.writeFileSync(file, after, { mode: 384 });
+      restrictCredentialFile(file);
+    }
   }
   writeEnvToken(value) {
     const file = this.envPath();
@@ -3271,6 +3476,7 @@ var TokenManager = class {
     if (!hit) return;
     if (expected !== void 0 && hit.slice(prefix.length) !== expected) return;
     fs.writeFileSync(file, lines.filter((line) => line !== hit).join("\n"), { mode: 384 });
+    this.removedHomeValue = hit.slice(prefix.length);
     restrictCredentialFile(file);
   }
   pendingPath() {
@@ -3315,442 +3521,58 @@ var TokenManager = class {
   }
 };
 
-// src/desktop-update.ts
-import { execFile } from "node:child_process";
-import { createHash, randomUUID } from "node:crypto";
-import { createReadStream, createWriteStream } from "node:fs";
-import { mkdir, mkdtemp, rename, rm, stat } from "node:fs/promises";
-import os2 from "node:os";
-import path3 from "node:path";
-
-// src/doctor.ts
-function compareVersions(a, b) {
-  const parse = (v) => {
-    const [core, pre] = v.replace(/^v/, "").split("-", 2);
-    return { nums: core.split(".").map((n) => Number.parseInt(n, 10) || 0), pre };
-  };
-  const x = parse(a);
-  const y = parse(b);
-  for (let i = 0; i < Math.max(x.nums.length, y.nums.length); i++) {
-    const d = (x.nums[i] ?? 0) - (y.nums[i] ?? 0);
-    if (d) return d;
-  }
-  if (x.pre === y.pre) return 0;
-  if (!x.pre) return 1;
-  if (!y.pre) return -1;
-  return x.pre < y.pre ? -1 : 1;
-}
-async function runLocalDoctor(ctx, config, tokens, http, bridge, bindings, mirrors, desktopUpdate) {
-  const checks = [];
-  const add = (check) => checks.push(check);
-  for (const { kind, host } of mirrors?.hosts() ?? []) add({ id: `mirror.${kind}`, status: "ok", title: t(`doctor.mirror_${kind}`, { host }), detail: host });
-  if (bindings?.warning()) add({ id: "app_bindings", status: "warn", title: bindings.warning(), fix: t("doctor.appBindingsFix") });
-  const current = await tokens.resolve();
-  if (!current?.value) {
-    add({ id: "credential", status: "fail", title: t("doctor.noCredential"), fix: t("doctor.loginFix") });
-    return { summary: summarize(checks), checks };
-  }
-  add({ id: "credential", status: "ok", title: t("doctor.hasCredential"), detail: t("doctor.source", { source: current.source }) });
-  let reachable = true;
-  try {
-    const response = await http.fetch("/api/dsh/whoami");
-    if (response.ok) {
-      const me = await response.json();
-      const days = me.expires_at ? (new Date(me.expires_at).getTime() - Date.now()) / 864e5 : Infinity;
-      add(days < 7 ? { id: "token", status: "warn", title: t("doctor.expiringSoon", { days: Math.max(0, Math.ceil(days)) }), detail: me.username, fix: t("doctor.reLoginFix") } : { id: "token", status: "ok", title: t("doctor.signedInAs", { username: me.username, department: me.department }) });
-    } else {
-      const body = await response.json().catch(() => null);
-      if (response.status === 401) {
-        add({ id: "token", status: "fail", title: t("doctor.loginExpired"), detail: body?.code ?? "HTTP 401", fix: t("doctor.reLoginFix2") });
-      } else {
-        add({ id: "token", status: "fail", title: t("doctor.readAccountFailed", { status: response.status }), detail: t("doctor.serverRestarting"), fix: t("doctor.retryDiagnose") });
-      }
-    }
-  } catch {
-    reachable = false;
-    add({ id: "token", status: "fail", title: t("doctor.unreachable", { base: config.base }), fix: t("doctor.unreachableFix") });
-  }
-  const npmrc = npmrcState(ctx, config, current.value);
-  add(npmrc === "ok" ? { id: "npmrc", status: "ok", title: t("doctor.npmrcOk"), detail: npmrcPath(ctx) } : {
-    id: "npmrc",
-    status: "warn",
-    title: npmrc === "missing" ? t("doctor.npmrcMissing") : t("doctor.npmrcMismatch"),
-    detail: t("doctor.npmrcDetail", { path: npmrcPath(ctx) }),
-    fix: t("doctor.npmrcFix")
-  });
-  if (!reachable) return { summary: summarize(checks), checks };
-  let models = [];
-  try {
-    const response = await http.fetch("/v1/models");
-    if (response.ok) models = (await response.json()).data.map((m) => m.id);
-    add(models.length ? { id: "models", status: "ok", title: t("doctor.modelsAvailable", { models: models.join(t("common.listSeparator")) }) } : { id: "models", status: "fail", title: response.ok ? t("doctor.noModels") : t("doctor.readModelsHttp", { status: response.status }), fix: t("doctor.modelPermissionFix") });
-  } catch {
-    add({ id: "models", status: "fail", title: t("doctor.readModelsFailed") });
-  }
-  let server;
-  try {
-    const result = await bridge.callTool("ee_doctor", { action: "check" });
-    if (!result?.isError) server = JSON.parse(result.content[0].text);
-  } catch {
-  }
-  if (server) {
-    for (const c of server.checks ?? []) add({ ...c, id: `server.${c.id}` });
-    if (server.default_model && models.length && !models.includes(server.default_model)) {
-      add({ id: "default_model", status: "warn", title: t("doctor.defaultModelMissing", { model: server.default_model }), fix: t("doctor.chooseModelFix") });
-    }
-    if (server.connect_version && config.version !== "dev") {
-      add(compareVersions(server.connect_version, config.version) > 0 ? { id: "plugin_version", status: "warn", title: t("doctor.pluginNewer", { latest: server.connect_version, version: config.version }), fix: t("doctor.updateFix") } : { id: "plugin_version", status: "ok", title: t("doctor.pluginLatest", { version: config.version }) });
-    }
-    const manager = ctx.get("pluginManager");
-    if (manager && (server.required_plugins ?? []).length) {
-      try {
-        const have = new Set((await manager.listBundles()).filter((b) => b.installed || b.enabled).map((b) => b.name));
-        const missing = server.required_plugins.map((p) => p.name).filter((n) => !have.has(n));
-        add(missing.length ? { id: "required_plugins", status: "warn", title: t("doctor.missingPlugins", { plugins: missing.join(t("common.listSeparator")) }), fix: t("doctor.missingPluginsFix") } : { id: "required_plugins", status: "ok", title: t("doctor.pluginsOk") });
-      } catch {
-      }
-    }
-  }
-  const du = desktopUpdate?.status();
-  if (du?.updateAvailable && du.available) {
-    add({
-      id: "desktop_version",
-      status: "warn",
-      title: du.currentVersion ? t("doctor.desktopNewer", { latest: du.available.version, version: du.currentVersion }) : t("doctor.desktopRecommended", { latest: du.available.version }),
-      fix: du.downloadState === "ready" ? t("doctor.desktopReadyFix") : t("doctor.desktopUpdateFix")
-    });
-  }
-  add(bridge.status.error ? { id: "bridge", status: "fail", title: t("doctor.bridgeFailed"), detail: bridge.status.error, fix: t("doctor.bridgeFix") } : { id: "bridge", status: "ok", title: t("doctor.bridgeOk", { count: bridge.status.tools }) });
-  return { summary: summarize(checks), checks };
-}
-function summarize(checks) {
-  const fails = checks.filter((c) => c.status === "fail").length;
-  const warns = checks.filter((c) => c.status === "warn").length;
-  return fails ? t("doctor.summaryFail", { fails, warns }) : warns ? t("doctor.summaryWarn", { warns }) : t("doctor.summaryOk");
-}
-function registerDoctor(ctx, config, tokens, http, bridge, bindings, mirrors, desktopUpdate) {
-  const dispose = ctx.tools.register({
-    name: "ee_local_doctor",
-    description: t("doctor.description"),
-    parameters: { type: "object", properties: {} },
-    output: { schema: {}, render: (_args, value) => [{ type: "text", text: JSON.stringify(value) }] },
-    execute: async () => runLocalDoctor(ctx, config, tokens, http, bridge, bindings, mirrors, desktopUpdate)
-  });
-  ctx.effect(() => dispose);
-}
-
-// src/desktop-update.ts
+// src/host-info.ts
 function detectDesktopTarget(platform = process.platform, arch = process.arch) {
   if (platform === "darwin" && arch === "arm64") return "mac-arm64";
   if (platform === "darwin" && arch === "x64") return "mac-x64";
   if (platform === "win32" && arch === "x64") return "win-x64";
   return null;
 }
-function detectDesktopVersion(versions = process.versions, env = process.env) {
-  const explicit = (env.DSH_DESKTOP_VERSION || env.DSH_VERSION || "").trim();
+function version(value) {
+  if (typeof value !== "string") return null;
+  const v = value.trim();
+  return /^v?\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.test(v) ? v : null;
+}
+function detectDesktopVersion(versions = process.versions, env = process.env, entry = process.argv[1] ?? "") {
+  const explicit = version(env.DSH_DESKTOP_VERSION);
   if (explicit) return explicit;
-  if (!versions.electron) return null;
-  return null;
-}
-function normalizeSha512(expected) {
-  const raw = expected.trim().replace(/^sha512:/i, "").replace(/\s+/g, "");
-  if (!raw) return null;
-  const b64 = Buffer.from(raw, "base64");
-  if (b64.length === 64 && b64.toString("base64").replace(/=+$/, "") === raw.replace(/=+$/, "")) {
-    return b64;
-  }
-  if (/^[0-9a-fA-F]{128}$/.test(raw)) {
-    return Buffer.from(raw, "hex");
-  }
-  return null;
-}
-function safeFileName(file) {
-  const base = path3.basename(file);
-  if (!base || base === "." || base === "..") return "dsh-installer";
-  return base;
-}
-function safeVersionDir(version) {
-  const cleaned = version.trim().replace(/[^a-zA-Z0-9._-]+/g, "_");
-  return cleaned && cleaned !== "." && cleaned !== ".." ? cleaned : "latest";
-}
-async function fileMatchesSha512(filePath, expected) {
-  try {
-    const info = await stat(filePath);
-    if (!info.isFile()) return null;
-    const hash = createHash("sha512");
-    await new Promise((resolve, reject) => {
-      const stream = createReadStream(filePath);
-      stream.on("data", (chunk) => hash.update(chunk));
-      stream.on("end", resolve);
-      stream.on("error", reject);
-    });
-    return hash.digest().equals(expected) ? info.size : null;
-  } catch {
-    return null;
-  }
-}
-async function resolveNonOverwritingPath(dir, fileName) {
-  const ext = path3.extname(fileName);
-  const stem = ext ? fileName.slice(0, -ext.length) : fileName;
-  for (let i = 0; i < 100; i++) {
-    const candidate = path3.join(dir, i === 0 ? fileName : `${stem}-${i + 1}${ext}`);
+  const desktop = /[\\/]dsh-desktop-host[\\/]lib[\\/]index\.js$/.test(entry);
+  if (desktop && env.DSH_PRIMARY_RUNTIME) {
     try {
-      await stat(candidate);
+      const path12 = process.getBuiltinModule("node:path");
+      const fs10 = process.getBuiltinModule("node:fs");
+      const dir = env.DSH_PRIMARY_RUNTIME;
+      if (path12.isAbsolute(dir)) {
+        const raw = fs10.readFileSync(path12.join(dir, "runtime.json"), "utf8");
+        const build = version(JSON.parse(raw).desktopVersion);
+        if (build) return build;
+      }
     } catch {
-      return candidate;
     }
   }
-  return path3.join(dir, `${stem}-${randomUUID()}${ext}`);
+  return desktop || versions.electron ? version(env.DSH_VERSION) : null;
 }
-var DesktopUpdateManager = class {
-  constructor(config, http, options = {}) {
-    this.config = config;
-    this.http = http;
-    const platform = options.platform ?? process.platform;
-    const arch = options.arch ?? process.arch;
-    this.target = detectDesktopTarget(platform, arch);
-    this.currentVersion = detectDesktopVersion(options.versions, options.env);
-    this.downloadsDir = options.downloadsDir ?? path3.join(os2.homedir(), "Downloads");
-    this.openFileImpl = options.openFile ?? ((filePath) => {
-      if (platform === "darwin") execFile("open", ["-R", filePath], () => {
-      });
-      else if (platform === "win32") execFile("explorer", [`/select,${filePath}`], () => {
-      });
-      else execFile("xdg-open", [path3.dirname(filePath)], () => {
-      });
-    });
-  }
-  config;
-  http;
-  target;
-  currentVersion;
-  downloadsDir;
-  openFileImpl;
-  mode = "off";
-  note = "";
-  available;
-  downloadState = "idle";
-  downloaded = 0;
-  total = 0;
-  localPath;
-  error;
-  downloadedKey = "";
-  activeDownload = null;
-  releaseKey(rel) {
-    return rel ? `${rel.target}:${rel.version}:${rel.sha512}:${rel.file}` : "";
-  }
-  isUpdateAvailable(rel) {
-    if (!rel || this.mode === "off") return false;
-    if (!this.currentVersion) return false;
-    return compareVersions(rel.version, this.currentVersion) > 0;
-  }
-  applyCatalog(catalog) {
-    if (!catalog || catalog.mode === "off") {
-      this.mode = "off";
-      this.note = "";
-      this.available = void 0;
-      return;
-    }
-    this.mode = catalog.mode === "auto_download" ? "auto_download" : "notify";
-    this.note = (catalog.note ?? "").trim();
-    const next = this.target ? catalog.releases?.[this.target] : void 0;
-    const prevKey = this.releaseKey(this.available);
-    const nextKey = this.releaseKey(next);
-    this.available = next;
-    if (prevKey !== nextKey && this.downloadedKey !== nextKey && !this.activeDownload) {
-      this.downloadState = "idle";
-      this.downloaded = 0;
-      this.total = next?.size ?? 0;
-      this.localPath = void 0;
-      this.error = void 0;
-    }
-    if (this.mode === "auto_download" && this.isUpdateAvailable(this.available) && this.downloadedKey !== nextKey && !this.activeDownload) {
-      void this.download().catch(() => void 0);
-    }
-  }
-  status() {
-    const updateAvailable = this.isUpdateAvailable(this.available);
-    return {
-      mode: this.mode,
-      note: this.note,
-      target: this.target,
-      currentVersion: this.currentVersion,
-      available: this.available,
-      updateAvailable,
-      downloadState: this.downloadState,
-      downloaded: this.downloaded,
-      total: this.total || this.available?.size || 0,
-      localPath: this.localPath,
-      error: this.error,
-      downloadPageUrl: `${this.config.base}/dsh`
-    };
-  }
-  async download() {
-    if (this.activeDownload) return this.activeDownload;
-    const rel = this.available;
-    if (!rel) {
-      this.downloadState = "error";
-      this.error = t("desktopUpdate.noRelease");
-      return this.status();
-    }
-    const key = this.releaseKey(rel);
-    if (this.downloadedKey === key && this.localPath) {
-      try {
-        await stat(this.localPath);
-        this.downloadState = "ready";
-        return this.status();
-      } catch {
-      }
-    }
-    const task = this.runDownload(rel, key).finally(() => {
-      this.activeDownload = null;
-    });
-    this.activeDownload = task;
-    return task;
-  }
-  async runDownload(rel, key) {
-    this.downloadState = "downloading";
-    this.downloaded = 0;
-    this.total = rel.size || 0;
-    this.error = void 0;
-    const fileName = safeFileName(rel.file);
-    let targetDir = path3.join(this.downloadsDir, "dsh-ee-updates", safeVersionDir(rel.version));
-    try {
-      await mkdir(targetDir, { recursive: true, mode: 448 });
-    } catch {
-      targetDir = await mkdtemp(path3.join(os2.tmpdir(), "dsh-ee-updates-"));
-    }
-    const expected = normalizeSha512(rel.sha512);
-    if (expected) {
-      const existingPath = path3.join(targetDir, fileName);
-      const existingSize = await fileMatchesSha512(existingPath, expected);
-      if (existingSize !== null) {
-        this.localPath = existingPath;
-        this.downloadedKey = key;
-        this.downloaded = existingSize;
-        this.total = existingSize;
-        this.downloadState = "ready";
-        this.error = void 0;
-        return this.status();
-      }
-    }
-    const finalPath = await resolveNonOverwritingPath(targetDir, fileName);
-    const partPath = path3.join(targetDir, `.dsh-${randomUUID()}.part`);
-    try {
-      const dlPath = `/dl/${encodeURIComponent(rel.target)}/${encodeURIComponent(rel.file)}`;
-      const response = await this.http.fetch(dlPath, {}, 0);
-      if (!response.ok || !response.body) {
-        throw new Error(t("desktopUpdate.httpFailed", { status: response.status }));
-      }
-      const headerLen = Number(response.headers.get("content-length") || 0);
-      if (headerLen > 0) this.total = headerLen;
-      const hash = createHash("sha512");
-      const out = createWriteStream(partPath, { flags: "wx", mode: 384 });
-      let streamErr = null;
-      out.on("error", (err) => {
-        streamErr = err;
-      });
-      const reader = response.body.getReader();
-      try {
-        while (true) {
-          if (streamErr) throw streamErr;
-          const { done, value } = await reader.read();
-          if (done) break;
-          if (!value?.byteLength) continue;
-          if (streamErr) throw streamErr;
-          hash.update(value);
-          this.downloaded += value.byteLength;
-          if (!out.write(value)) {
-            await new Promise((resolve, reject) => {
-              if (streamErr) return reject(streamErr);
-              const onDrain = () => {
-                out.off("error", onErr);
-                resolve();
-              };
-              const onErr = (err) => {
-                out.off("drain", onDrain);
-                reject(err);
-              };
-              out.once("drain", onDrain);
-              out.once("error", onErr);
-            });
-          }
-        }
-        if (streamErr) throw streamErr;
-        await new Promise((resolve, reject) => {
-          if (streamErr) return reject(streamErr);
-          const onFinish = () => {
-            out.off("error", onErr);
-            resolve();
-          };
-          const onErr = (err) => {
-            out.off("finish", onFinish);
-            reject(err);
-          };
-          out.once("finish", onFinish);
-          out.once("error", onErr);
-          out.end();
-        });
-      } catch (err) {
-        out.destroy();
-        throw err;
-      }
-      if (expected) {
-        const actual = hash.digest();
-        if (!actual.equals(expected)) {
-          throw new Error(t("desktopUpdate.checksumMismatch"));
-        }
-      }
-      await rename(partPath, finalPath);
-      this.localPath = finalPath;
-      this.downloadedKey = key;
-      this.downloadState = "ready";
-      this.error = void 0;
-      return this.status();
-    } catch (err) {
-      await rm(partPath, { force: true }).catch(() => void 0);
-      this.downloadState = "error";
-      this.error = err instanceof Error ? err.message : String(err);
-      return this.status();
-    }
-  }
-  async openInstaller() {
-    if (!this.localPath) {
-      return { ok: false, message: t("desktopUpdate.notDownloaded") };
-    }
-    try {
-      await stat(this.localPath);
-    } catch {
-      this.downloadState = "idle";
-      this.localPath = void 0;
-      this.downloadedKey = "";
-      return { ok: false, message: t("desktopUpdate.fileMissing") };
-    }
-    this.openFileImpl(this.localPath);
-    return { ok: true, path: this.localPath, message: t("desktopUpdate.opened", { path: this.localPath }) };
-  }
-};
-
-// src/http.ts
-function dshHost(versions = process.versions, platform = process.platform, arch = process.arch) {
-  const electron = versions.electron;
-  if (!electron) return "cli";
-  const ver = process.env.DSH_DESKTOP_VERSION || process.env.DSH_VERSION || electron;
+function dshHost(versions = process.versions, platform = process.platform, arch = process.arch, env = process.env, entry = process.argv[1] ?? "") {
+  const ver = detectDesktopVersion(versions, env, entry) ?? version(versions.electron);
+  if (!ver) return "cli";
   const target = detectDesktopTarget(platform, arch);
   return target ? `desktop/${ver}/${target}` : `desktop/${ver}`;
 }
+
+// src/http.ts
 var HttpClient = class {
   constructor(tokens) {
     this.tokens = tokens;
   }
   tokens;
+  host = dshHost();
   async fetch(path12, init = {}, timeoutMs = 3e4) {
     const current = await this.tokens.resolve();
     const headers = new Headers(init.headers);
     if (current?.value) headers.set("Authorization", `Bearer ${current.value}`);
     const config = this.tokens.config;
     if (!headers.has("X-DshEE-Client")) headers.set("X-DshEE-Client", `dsh-connect/${config.version || "dev"}`);
-    if (!headers.has("X-DshEE-Host")) headers.set("X-DshEE-Host", dshHost());
+    if (!headers.has("X-DshEE-Host")) headers.set("X-DshEE-Host", this.host);
     const timeout = timeoutMs > 0 ? AbortSignal.timeout(timeoutMs) : void 0;
     const signal = init.signal && timeout ? AbortSignal.any([init.signal, timeout]) : timeout ?? init.signal ?? void 0;
     const response = await fetch(`${config.base}${path12}`, { ...init, headers, signal });
@@ -3767,10 +3589,56 @@ var HttpClient = class {
   }
 };
 
+// src/home-remote.ts
+var paths = {
+  load: "/api/dsh/home",
+  ask: "/api/dsh/route/ask",
+  profile: "/api/dsh/home/profile",
+  sync: "/api/dsh/home/feishu-sync",
+  escalate: "/api/dsh/route/escalate",
+  inbox: "/api/dsh/home/inbox",
+  read: "/api/dsh/home/inbox/read"
+};
+async function homeRequest(http, base, req, members) {
+  if (req?.action === "members") {
+    if (!members) throw new Error("当前插件不支持读取部门统计");
+    const identity = async () => {
+      const r = await http.fetch("/api/dsh/whoami", {}, 1e4);
+      if (!r.ok) return;
+      const me = await r.json();
+      if (me?.admin_live === true && me.username && me.token_prefix) return JSON.stringify([me.username, me.token_prefix]);
+    };
+    const actor = await identity();
+    if (!actor) return { status: 403, problem: "请先开启设备管理模式" };
+    const names = await members();
+    if (await identity() !== actor) return { status: 403, problem: "设备身份已变化，请刷新" };
+    return { payload: { names } };
+  }
+  if (!req || !Object.hasOwn(paths, req.action)) throw new Error("未知的首页请求");
+  let path12 = paths[req.action];
+  const get = req.action === "load" || req.action === "inbox";
+  if (req.action === "load" && req.department) path12 += "?department=" + encodeURIComponent(req.department);
+  const init = get ? {} : {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(req.data ?? {})
+  };
+  const response = await http.fetch(path12, init, req.action === "sync" ? 12e4 : 12e3);
+  const html = response.headers.get("content-type")?.includes("text/html");
+  if (req.action === "load" && (response.status === 404 || response.ok && html)) {
+    return { legacy: true, base, memberSource: !!members };
+  }
+  const value = await response.json().catch(() => void 0);
+  if (!response.ok || !value || typeof value !== "object") {
+    return { status: response.status, problem: typeof value?.error === "string" ? value.error : "首页服务暂时不可用，请稍后重试" };
+  }
+  return { payload: value, base };
+}
+
 // src/bot-chat.ts
 import fs2 from "node:fs";
-import path4 from "node:path";
-import { createHash as createHash2 } from "node:crypto";
+import path3 from "node:path";
+import { createHash } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
 
 // src/host-session.ts
@@ -3846,6 +3714,10 @@ async function sendToSession(ctx, id, text) {
 }
 
 // src/session-status.ts
+function legacySessionStatus(ctx) {
+  const ui = ctx.get("uiSession");
+  return ui && Object.hasOwn(ui, "sessionStatus") ? ui.sessionStatus : void 0;
+}
 function createSessionSnapshotAdapter() {
   const previousRunning = /* @__PURE__ */ new Map();
   const stopped = /* @__PURE__ */ new Set();
@@ -3899,7 +3771,7 @@ var BotChatRelay = class {
     this.http = http;
     this.provider = provider;
     this.options = options;
-    this.file = options.file ?? path4.join(dshHome(), "dsh-ee", `${provider}-chat.json`);
+    this.file = options.file ?? path3.join(dshHome(), "dsh-ee", `${provider}-chat.json`);
     this.delay = options.delay ?? ((ms, signal) => sleep(ms, void 0, { signal, ref: false }));
     ctx.on("tools/result", (exec, result) => {
       const turn = this.active;
@@ -3955,7 +3827,7 @@ var BotChatRelay = class {
       }, this.options.intervalMs ?? 1e3);
       watch.unref();
       try {
-        const scope = createHash2("sha256").update(base + "\n" + token.value).digest("hex");
+        const scope = createHash("sha256").update(base + "\n" + token.value).digest("hex");
         await this.poll(scope, current);
       } catch {
         if (!current.aborted) await this.delay(1e3, signal);
@@ -3993,7 +3865,7 @@ var BotChatRelay = class {
   }
   async assertScope(scope) {
     const token = await this.tokens.resolve();
-    if (!token?.value || createHash2("sha256").update(this.config.base + "\n" + token.value).digest("hex") !== scope) throw new Error("Bot login changed");
+    if (!token?.value || createHash("sha256").update(this.config.base + "\n" + token.value).digest("hex") !== scope) throw new Error("Bot login changed");
   }
   async session(scope) {
     let saved;
@@ -4004,7 +3876,7 @@ var BotChatRelay = class {
     const snapshot = this.ctx.sessions?.list?.getSnapshot?.();
     if (saved?.scope === scope && typeof saved.sessionId === "string" && snapshot?.byId?.[saved.sessionId]) return saved.sessionId;
     const sessionId = await createSession(this.ctx);
-    fs2.mkdirSync(path4.dirname(this.file), { recursive: true, mode: 448 });
+    fs2.mkdirSync(path3.dirname(this.file), { recursive: true, mode: 448 });
     const temp = `${this.file}.${process.pid}.tmp`;
     try {
       fs2.writeFileSync(temp, JSON.stringify({ scope, sessionId }), { mode: 384 });
@@ -4024,7 +3896,7 @@ var BotChatRelay = class {
       signal.throwIfAborted();
       this.active = { id: message.id, sessionId, replied: false };
       const adapt = createSessionSnapshotAdapter();
-      const statuses = this.ctx.get("uiSession")?.sessionStatus;
+      const statuses = this.ctx.get("uiSession.sessionStatus") ?? legacySessionStatus(this.ctx);
       const rowNow = () => adapt(this.ctx.sessions?.list?.getSnapshot?.(), statuses)?.byId?.[sessionId];
       while (rowNow()?.running === true) await this.delay(200, signal);
       let running = false;
@@ -4074,9 +3946,12 @@ var BotChatRelay = class {
   }
 };
 
+// src/commands.ts
+import { randomUUID } from "node:crypto";
+
 // src/device.ts
-import { execFile as execFile2 } from "node:child_process";
-import os3 from "node:os";
+import { execFile } from "node:child_process";
+import os2 from "node:os";
 var DeviceFlow = class {
   constructor(config, fetchImpl = fetch) {
     this.config = config;
@@ -4090,7 +3965,7 @@ var DeviceFlow = class {
       method: "POST",
       headers: { "content-type": "application/json" },
       signal: AbortSignal.timeout(3e4),
-      body: JSON.stringify({ client_name: os3.hostname(), client_os: `${process.platform} ${os3.release()}`, client_version: this.config.version, ...setupCode ? { setup_code: setupCode } : {} })
+      body: JSON.stringify({ client_name: os2.hostname(), client_os: `${process.platform} ${os2.release()}`, client_version: this.config.version, ...setupCode ? { setup_code: setupCode } : {} })
     });
     if (!response.ok) {
       const body = await response.json().catch(() => null);
@@ -4134,9 +4009,9 @@ var DeviceFlow = class {
   }
 };
 function openBrowser(url) {
-  if (process.platform === "win32") execFile2("cmd", ["/c", "start", "", url], () => {
+  if (process.platform === "win32") execFile("cmd", ["/c", "start", "", url], () => {
   });
-  else execFile2(process.platform === "darwin" ? "open" : "xdg-open", [url], () => {
+  else execFile(process.platform === "darwin" ? "open" : "xdg-open", [url], () => {
   });
 }
 
@@ -4146,11 +4021,58 @@ function parseSetupCode(rawInput) {
   return /^[A-Z0-9]{4}-?[A-Z0-9]{4}$/.test(code) ? code : "";
 }
 function registerCommands(ctx, config, tokens, onLogin = async () => {
+}, onLogout = () => {
 }) {
   const flow = new DeviceFlow(config);
   let pending = null;
   let starting = false;
+  let signingOut = false;
+  let session;
+  const sessionId = async () => {
+    const current = await tokens.resolve();
+    if (!current) {
+      session = void 0;
+      return;
+    }
+    if (session?.value !== current.value || session.base !== config.base) {
+      session = { base: config.base, value: current.value, id: randomUUID() };
+    }
+    return session.id;
+  };
+  const changed = () => ({ kind: "error", text: t("accountMenu.changed") });
+  const logout = async (expectedSession) => {
+    if (signingOut || starting || pending) return { kind: "error", text: t("accountMenu.pending") };
+    signingOut = true;
+    try {
+      const base = config.base;
+      const current = await tokens.resolve();
+      if (expectedSession !== void 0 && (!session || !expectedSession || session.id !== expectedSession || session.base !== base || session.value !== current?.value)) return changed();
+      if (!current) return { kind: "success", text: t("commands.noAccount") };
+      const revoked = await fetch(`${base}/api/dsh/logout`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${current.value}` },
+        signal: AbortSignal.timeout(15e3)
+      }).then((response) => response.ok, () => false);
+      if (base !== config.base) return changed();
+      await tokens.invalidate(current.value);
+      const left = await tokens.resolve();
+      if (left?.value === current.value) {
+        if (revoked) {
+          session = void 0;
+          onLogout();
+        }
+        return { kind: "error", text: `${revoked ? t("commands.revokedPrefix") : ""}${t("commands.envToken", { ref: config.tokenRef })}` };
+      }
+      if (left) return changed();
+      session = void 0;
+      onLogout();
+      return { kind: "success", text: revoked ? t("commands.loggedOut") : t("commands.loggedOutOffline") };
+    } finally {
+      signingOut = false;
+    }
+  };
   const login = async (rawInput) => {
+    if (signingOut) return { kind: "error", text: t("accountMenu.pending") };
     if (pending) return { kind: "success", text: t("commands.pending", { code: pending.code, url: pending.url }) };
     if (starting) return { kind: "success", text: t("commands.starting") };
     const setupCode = parseSetupCode(rawInput);
@@ -4216,23 +4138,10 @@ function registerCommands(ctx, config, tokens, onLogin = async () => {
     register({
       name: "ee-logout",
       description: t("commands.logoutDescription"),
-      handler: async () => {
-        const current = await tokens.resolve();
-        if (!current) return { kind: "success", text: t("commands.noAccount") };
-        const revoked = await fetch(`${config.base}/api/dsh/logout`, { method: "POST", headers: { Authorization: `Bearer ${current.value}` }, signal: AbortSignal.timeout(3e4) }).then((response) => response.ok, () => false);
-        await tokens.unset(current.value);
-        const left = await tokens.resolve();
-        if (left?.value === current.value) {
-          return {
-            kind: "error",
-            text: `${revoked ? t("commands.revokedPrefix") : ""}${t("commands.envToken", { ref: config.tokenRef })}`
-          };
-        }
-        return { kind: "success", text: revoked ? t("commands.loggedOut") : t("commands.loggedOutOffline") };
-      }
+      handler: () => logout()
     });
   }
-  return { login };
+  return { login, logout, sessionId };
 }
 
 // src/plugins.ts
@@ -4355,13 +4264,16 @@ function centerData(catalog, base) {
 }
 async function registerSkills(ctx, config, http, mirrors, desktopUpdate) {
   let catalog = { skills: [], required_plugins: [] };
+  let generation = 0;
   let etag = "";
   const refresh = async () => {
+    const started = generation;
     try {
       const response = await http.fetch("/api/dsh/catalog", { headers: etag ? { "If-None-Match": etag } : {} });
       if (response.status === 304) return false;
       if (!response.ok) return false;
       const next = await response.json();
+      if (generation !== started) return false;
       mirrors?.apply(next.mirrors);
       desktopUpdate?.applyCatalog(next.desktop_update);
       catalog = next;
@@ -4426,6 +4338,12 @@ async function registerSkills(ctx, config, http, mirrors, desktopUpdate) {
     };
   });
   return {
+    clear: () => {
+      generation++;
+      catalog = { skills: [], required_plugins: [] };
+      etag = "";
+      invalidate();
+    },
     readBrand: async () => {
       await refresh();
       return catalog.brand ?? { enabled: true, name: config.org, logo_url: "", revision: "" };
@@ -4457,8 +4375,8 @@ function appWebUrl(base, app) {
 
 // src/write-log.ts
 import fs3 from "node:fs";
-import path5 from "node:path";
-import { createHash as createHash3 } from "node:crypto";
+import path4 from "node:path";
+import { createHash as createHash2 } from "node:crypto";
 var MAX_PER_SESSION = 200;
 function writeOf(tool, args) {
   if (!tool || tool.annotations?.readOnlyHint === true) return void 0;
@@ -4491,15 +4409,15 @@ function writesBetween(records, from, to) {
 }
 var safeName = /^[A-Za-z0-9_-]{1,80}$/;
 var WriteLog = class {
-  constructor(dir = path5.join(dshHome(), "dsh-ee", "writes")) {
+  constructor(dir = path4.join(dshHome(), "dsh-ee", "writes")) {
     this.dir = dir;
   }
   dir;
   sequence = 0;
   file(sessionId) {
     if (typeof sessionId !== "string" || !sessionId) throw new Error(t("writeLog.invalidSessionId"));
-    const name2 = safeName.test(sessionId) ? sessionId : createHash3("sha256").update(sessionId).digest("hex").slice(0, 32);
-    return path5.join(this.dir, `${name2}.json`);
+    const name2 = safeName.test(sessionId) ? sessionId : createHash2("sha256").update(sessionId).digest("hex").slice(0, 32);
+    return path4.join(this.dir, `${name2}.json`);
   }
   read(sessionId) {
     try {
@@ -4583,6 +4501,7 @@ var McpBridge = class {
   /** 已注册工具的定义指纹（DSH 里的工具全名 -> 定义的 JSON），用来发现「名字没变、定义变了」 */
   signatures = /* @__PURE__ */ new Map();
   session = "";
+  generation = 0;
   controller;
   /** 结束长连接的退避等待，马上重连（刚登录时用）。 */
   wakeUp;
@@ -4597,9 +4516,11 @@ var McpBridge = class {
   /** 有写操作完成时调用；index.ts 接到 WriteLog 上 */
   onWrite;
   async rpc(method, params, timeoutMs = 3e4, retried = false) {
+    const generation = this.generation;
     const headers = { "content-type": "application/json", accept: "application/json, text/event-stream" };
     if (this.session) headers["Mcp-Session-Id"] = this.session;
     const response = await this.http.fetch("/mcp", { method: "POST", headers, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) }, timeoutMs);
+    if (generation !== this.generation) throw new Error(t("accountMenu.changed"));
     if (response.status === 404) {
       this.session = "";
       if (retried) throw new Error(`MCP ${method} HTTP 404`);
@@ -4608,6 +4529,7 @@ var McpBridge = class {
     if (!response.ok) throw new Error(`MCP ${method} HTTP ${response.status}`);
     this.session = response.headers.get("mcp-session-id") || this.session;
     const body = await response.json();
+    if (generation !== this.generation) throw new Error(t("accountMenu.changed"));
     if (body.error) throw new Error(body.error.message);
     return body.result;
   }
@@ -4776,14 +4698,24 @@ ${canonArgs(args)}`, body.preview);
   }
   /** 换了 dsh-ee 地址：断开旧的长连接和会话，连到新地址重新同步；已注册的工具留着，由同步增删。 */
   async restart() {
+    this.generation++;
     this.controller?.abort();
     this.session = "";
     await this.start();
   }
   stop() {
+    this.generation++;
     this.controller?.abort();
+    this.session = "";
     for (const dispose of this.disposers.values()) dispose();
     this.disposers.clear();
+    this.signatures.clear();
+    this.serverNames.clear();
+    this.metas.clear();
+    this.previews.clear();
+    this.readOnly.clear();
+    this.status.tools = 0;
+    this.status.lastSyncAt = 0;
   }
 };
 
@@ -4818,6 +4750,122 @@ ${need.preview}` : "";
       }
     };
   });
+}
+
+// src/doctor.ts
+function compareVersions(a, b) {
+  const parse = (v) => {
+    const [core, pre] = v.replace(/^v/, "").split("-", 2);
+    return { nums: core.split(".").map((n) => Number.parseInt(n, 10) || 0), pre };
+  };
+  const x = parse(a);
+  const y = parse(b);
+  for (let i = 0; i < Math.max(x.nums.length, y.nums.length); i++) {
+    const d = (x.nums[i] ?? 0) - (y.nums[i] ?? 0);
+    if (d) return d;
+  }
+  if (x.pre === y.pre) return 0;
+  if (!x.pre) return 1;
+  if (!y.pre) return -1;
+  return x.pre < y.pre ? -1 : 1;
+}
+async function runLocalDoctor(ctx, config, tokens, http, bridge, bindings, mirrors, desktopUpdate) {
+  const checks = [];
+  const add = (check) => checks.push(check);
+  for (const { kind, host } of mirrors?.hosts() ?? []) add({ id: `mirror.${kind}`, status: "ok", title: t(`doctor.mirror_${kind}`, { host }), detail: host });
+  if (bindings?.warning()) add({ id: "app_bindings", status: "warn", title: bindings.warning(), fix: t("doctor.appBindingsFix") });
+  const current = await tokens.resolve();
+  if (!current?.value) {
+    add({ id: "credential", status: "fail", title: t("doctor.noCredential"), fix: t("doctor.loginFix") });
+    return { summary: summarize(checks), checks };
+  }
+  add({ id: "credential", status: "ok", title: t("doctor.hasCredential"), detail: t("doctor.source", { source: current.source }) });
+  let reachable = true;
+  try {
+    const response = await http.fetch("/api/dsh/whoami");
+    if (response.ok) {
+      const me = await response.json();
+      const days = me.expires_at ? (new Date(me.expires_at).getTime() - Date.now()) / 864e5 : Infinity;
+      add(days < 7 ? { id: "token", status: "warn", title: t("doctor.expiringSoon", { days: Math.max(0, Math.ceil(days)) }), detail: me.username, fix: t("doctor.reLoginFix") } : { id: "token", status: "ok", title: t("doctor.signedInAs", { username: me.username, department: me.department }) });
+    } else {
+      const body = await response.json().catch(() => null);
+      if (response.status === 401) {
+        add({ id: "token", status: "fail", title: t("doctor.loginExpired"), detail: body?.code ?? "HTTP 401", fix: t("doctor.reLoginFix2") });
+      } else {
+        add({ id: "token", status: "fail", title: t("doctor.readAccountFailed", { status: response.status }), detail: t("doctor.serverRestarting"), fix: t("doctor.retryDiagnose") });
+      }
+    }
+  } catch {
+    reachable = false;
+    add({ id: "token", status: "fail", title: t("doctor.unreachable", { base: config.base }), fix: t("doctor.unreachableFix") });
+  }
+  const npmrc = npmrcState(ctx, config, current.value);
+  add(npmrc === "ok" ? { id: "npmrc", status: "ok", title: t("doctor.npmrcOk"), detail: npmrcPath(ctx) } : {
+    id: "npmrc",
+    status: "warn",
+    title: npmrc === "missing" ? t("doctor.npmrcMissing") : t("doctor.npmrcMismatch"),
+    detail: t("doctor.npmrcDetail", { path: npmrcPath(ctx) }),
+    fix: t("doctor.npmrcFix")
+  });
+  if (!reachable) return { summary: summarize(checks), checks };
+  let models = [];
+  try {
+    const response = await http.fetch("/v1/models");
+    if (response.ok) models = (await response.json()).data.map((m) => m.id);
+    add(models.length ? { id: "models", status: "ok", title: t("doctor.modelsAvailable", { models: models.join(t("common.listSeparator")) }) } : { id: "models", status: "fail", title: response.ok ? t("doctor.noModels") : t("doctor.readModelsHttp", { status: response.status }), fix: t("doctor.modelPermissionFix") });
+  } catch {
+    add({ id: "models", status: "fail", title: t("doctor.readModelsFailed") });
+  }
+  let server;
+  try {
+    const result = await bridge.callTool("ee_doctor", { action: "check" });
+    if (!result?.isError) server = JSON.parse(result.content[0].text);
+  } catch {
+  }
+  if (server) {
+    for (const c of server.checks ?? []) add({ ...c, id: `server.${c.id}` });
+    if (server.default_model && models.length && !models.includes(server.default_model)) {
+      add({ id: "default_model", status: "warn", title: t("doctor.defaultModelMissing", { model: server.default_model }), fix: t("doctor.chooseModelFix") });
+    }
+    if (server.connect_version && config.version !== "dev") {
+      add(compareVersions(server.connect_version, config.version) > 0 ? { id: "plugin_version", status: "warn", title: t("doctor.pluginNewer", { latest: server.connect_version, version: config.version }), fix: t("doctor.updateFix") } : { id: "plugin_version", status: "ok", title: t("doctor.pluginLatest", { version: config.version }) });
+    }
+    const manager = ctx.get("pluginManager");
+    if (manager && (server.required_plugins ?? []).length) {
+      try {
+        const have = new Set((await manager.listBundles()).filter((b) => b.installed || b.enabled).map((b) => b.name));
+        const missing = server.required_plugins.map((p) => p.name).filter((n) => !have.has(n));
+        add(missing.length ? { id: "required_plugins", status: "warn", title: t("doctor.missingPlugins", { plugins: missing.join(t("common.listSeparator")) }), fix: t("doctor.missingPluginsFix") } : { id: "required_plugins", status: "ok", title: t("doctor.pluginsOk") });
+      } catch {
+      }
+    }
+  }
+  const du = desktopUpdate?.status();
+  if (du?.updateAvailable && du.available) {
+    add({
+      id: "desktop_version",
+      status: "warn",
+      title: du.currentVersion ? t("doctor.desktopNewer", { latest: du.available.version, version: du.currentVersion }) : t("doctor.desktopRecommended", { latest: du.available.version }),
+      fix: du.downloadState === "ready" ? t("doctor.desktopReadyFix") : t("doctor.desktopUpdateFix")
+    });
+  }
+  add(bridge.status.error ? { id: "bridge", status: "fail", title: t("doctor.bridgeFailed"), detail: bridge.status.error, fix: t("doctor.bridgeFix") } : { id: "bridge", status: "ok", title: t("doctor.bridgeOk", { count: bridge.status.tools }) });
+  return { summary: summarize(checks), checks };
+}
+function summarize(checks) {
+  const fails = checks.filter((c) => c.status === "fail").length;
+  const warns = checks.filter((c) => c.status === "warn").length;
+  return fails ? t("doctor.summaryFail", { fails, warns }) : warns ? t("doctor.summaryWarn", { warns }) : t("doctor.summaryOk");
+}
+function registerDoctor(ctx, config, tokens, http, bridge, bindings, mirrors, desktopUpdate) {
+  const dispose = ctx.tools.register({
+    name: "ee_local_doctor",
+    description: t("doctor.description"),
+    parameters: { type: "object", properties: {} },
+    output: { schema: {}, render: (_args, value) => [{ type: "text", text: JSON.stringify(value) }] },
+    execute: async () => runLocalDoctor(ctx, config, tokens, http, bridge, bindings, mirrors, desktopUpdate)
+  });
+  ctx.effect(() => dispose);
 }
 
 // node_modules/@deepseek-ai/cosmokit/lib/index.js
@@ -5015,22 +5063,25 @@ var DisposableList = class {
 };
 var symbols = {
   shadow: /* @__PURE__ */ Symbol.for("cordis.shadow"),
+  caller: /* @__PURE__ */ Symbol.for("cordis.caller"),
   receiver: /* @__PURE__ */ Symbol.for("cordis.receiver"),
   original: /* @__PURE__ */ Symbol.for("cordis.original"),
-  metadata: /* @__PURE__ */ Symbol.for("cordis.metadata"),
+  decorator: /* @__PURE__ */ Symbol.for("cordis.decorator"),
   initHooks: /* @__PURE__ */ Symbol.for("cordis.initHooks"),
   checkProto: /* @__PURE__ */ Symbol.for("cordis.checkProto"),
+  root: /* @__PURE__ */ Symbol.for("cordis.root"),
   effect: /* @__PURE__ */ Symbol.for("cordis.effect"),
   filter: /* @__PURE__ */ Symbol.for("cordis.filter"),
   isolate: /* @__PURE__ */ Symbol.for("cordis.isolate"),
   intercept: /* @__PURE__ */ Symbol.for("cordis.intercept"),
   init: /* @__PURE__ */ Symbol.for("cordis.init"),
   check: /* @__PURE__ */ Symbol.for("cordis.check"),
-  config: /* @__PURE__ */ Symbol.for("cordis.config"),
   invoke: /* @__PURE__ */ Symbol.for("cordis.invoke"),
+  metadata: /* @__PURE__ */ Symbol.for("cordis.metadata"),
   extend: /* @__PURE__ */ Symbol.for("cordis.extend"),
   tracker: /* @__PURE__ */ Symbol.for("cordis.tracker"),
-  resolveConfig: /* @__PURE__ */ Symbol.for("cordis.resolveConfig")
+  mergeIntercept: /* @__PURE__ */ Symbol.for("cordis.mergeIntercept"),
+  resolveIntercept: /* @__PURE__ */ Symbol.for("cordis.resolveIntercept")
 };
 var GeneratorFunction = function* () {
 }.constructor;
@@ -5085,11 +5136,12 @@ function withProp(target, prop, value) {
     writable: false
   }));
 }
-function createShadow(ctx, target, property, receiver) {
+function createShadow(useSite, target, property, receiver) {
   if (!property) return receiver;
-  const origin = Reflect.getOwnPropertyDescriptor(target, property)?.value;
-  if (!origin) return receiver;
-  return withProp(receiver, property, ctx.extend({ [symbols.shadow]: origin }));
+  const value = getPropertyDescriptor(target, property)?.value;
+  if (!value) return receiver;
+  const defSite = value[symbols.shadow] ?? value;
+  return withProp(receiver, property, useSite.extend({ [symbols.shadow]: defSite }));
 }
 function createShadowMethod(ctx, value, outer, shadow) {
   return new Proxy(value, { apply: (target, thisArg, args) => {
@@ -5098,37 +5150,40 @@ function createShadowMethod(ctx, value, outer, shadow) {
   } });
 }
 function createTraceable(ctx, value, tracker) {
-  if (ctx[symbols.shadow] && !tracker.noShadow) ctx = Object.getPrototypeOf(ctx);
+  const defSite = ctx[symbols.shadow] ?? ctx;
+  const useSite = ctx[symbols.shadow] ? Object.getPrototypeOf(ctx) : ctx;
   const proxy = new Proxy(value, {
     get: (target, prop, receiver) => {
       if (prop === symbols.original) return target;
-      if (prop === tracker.property) return ctx;
+      if (prop === symbols.caller) return defSite;
+      if (prop === tracker.property) return useSite;
       if (typeof prop === "symbol") return Reflect.get(target, prop, receiver);
-      if (tracker.associate && ctx.reflect.props[`${tracker.associate}.${prop}`]) return Reflect.get(ctx, `${tracker.associate}.${prop}`, withProp(ctx, symbols.receiver, receiver));
+      if (tracker.associate && useSite.reflect.props[`${tracker.associate}.${prop}`]) return Reflect.get(ctx, `${tracker.associate}.${prop}`, withProp(ctx, symbols.receiver, receiver));
       let shadow, innerValue;
       const desc = getPropertyDescriptor(target, prop);
       if (desc && "value" in desc) innerValue = desc.value;
       else {
-        shadow = createShadow(ctx, target, tracker.property, receiver);
+        shadow = createShadow(useSite, target, tracker.property, receiver);
         innerValue = Reflect.get(target, prop, shadow);
       }
       const innerTracker = innerValue?.[symbols.tracker];
-      if (innerTracker) return createTraceable(ctx, innerValue, innerTracker);
+      if (innerTracker) return createTraceable(useSite, innerValue, innerTracker);
       else if (!tracker.noShadow && typeof innerValue === "function") {
-        shadow ??= createShadow(ctx, target, tracker.property, receiver);
-        return createShadowMethod(ctx, innerValue, receiver, shadow);
+        shadow ??= createShadow(useSite, target, tracker.property, receiver);
+        return createShadowMethod(useSite, innerValue, receiver, shadow);
       } else return innerValue;
     },
     set: (target, prop, value2, receiver) => {
       if (prop === symbols.original) return false;
+      if (prop === symbols.caller) return false;
       if (prop === tracker.property) return false;
       if (typeof prop === "symbol") return Reflect.set(target, prop, value2, receiver);
-      if (tracker.associate && ctx.reflect.props[`${tracker.associate}.${prop}`]) return Reflect.set(ctx, `${tracker.associate}.${prop}`, value2, withProp(ctx, symbols.receiver, receiver));
-      const shadow = createShadow(ctx, target, tracker.property, receiver);
+      if (tracker.associate && useSite.reflect.props[`${tracker.associate}.${prop}`]) return Reflect.set(ctx, `${tracker.associate}.${prop}`, value2, withProp(ctx, symbols.receiver, receiver));
+      const shadow = createShadow(useSite, target, tracker.property, receiver);
       return Reflect.set(target, prop, value2, shadow);
     },
     apply: (target, thisArg, args) => {
-      return applyTraceable(proxy, target, thisArg, args);
+      return applyTraceable(tracker.noShadow ? proxy : createShadow(useSite, target, tracker.property, proxy), target, thisArg, args);
     }
   });
   return proxy;
@@ -5139,7 +5194,8 @@ function applyTraceable(proxy, value, thisArg, args) {
 }
 function createCallable(name2, proto, tracker) {
   const self = function(...args) {
-    return applyTraceable(createTraceable(self["ctx"], self, tracker), self, this, args);
+    const proxy = createTraceable(self["ctx"], self, tracker);
+    return Reflect.apply(proxy, this, args);
   };
   defineProperty(self, "name", name2);
   return Object.setPrototypeOf(self, proto);
@@ -5182,692 +5238,9 @@ function buildOuterStack(offset = 0) {
   const outerError = /* @__PURE__ */ new Error();
   return () => outerError.stack.split("\n").slice(3 + offset);
 }
-function isBailed(value) {
-  return value !== null && value !== false && value !== void 0;
-}
-var EventsService = class {
-  ctx;
-  _hooks = {};
-  constructor(ctx) {
-    this.ctx = ctx;
-    defineProperty(this, symbols.tracker, {
-      property: "ctx",
-      noShadow: true
-    });
-    this.on("internal/listener", function(name2, listener, options) {
-      if (name2 === "internal/update" && !options.global) return (this.fiber._hooks["internal/update"] ??= new DisposableList())[options.prepend ? "unshift" : "push"](listener);
-    });
-    this.on("internal/update", function(config, noSave, next) {
-      const cbs = [...this._hooks["internal/update"] || []];
-      const _next = () => {
-        return (cbs.shift() ?? next).call(this, config, noSave, _next);
-      };
-      return _next();
-    }, {
-      global: true,
-      prepend: true
-    });
-  }
-  /**
-  * Resolve listeners for one dispatch and apply context filtering.
-  *
-  * @param type — the dispatch mode, reported on `internal/dispatch`.
-  * @param args — the raw dispatch arguments; consumed up to the event name.
-  * @returns the matching listener callbacks, bound to the dispatch `this`.
-  */
-  dispatch(type, args) {
-    const thisArg = typeof args[0] === "object" || typeof args[0] === "function" ? args.shift() : null;
-    const name2 = args.shift();
-    if (!name2.startsWith("internal/")) this.emit("internal/dispatch", type, name2, args, thisArg);
-    const filter = thisArg?.[Context.filter];
-    return (this._hooks[name2] || []).filter((hook) => hook.global || !filter || filter.call(thisArg, hook.ctx)).map((hook) => hook.callback.bind(thisArg));
-  }
-  /**
-  * Run listeners concurrently and wait for all of them.
-  *
-  * @param args — optional `this`, the event name, then listener arguments.
-  * @returns a promise resolving once every listener has settled.
-  */
-  async parallel(...args) {
-    const errors = (await Promise.allSettled(this.dispatch("emit", args).map(async (cb) => cb(...args)))).filter((result) => result.status === "rejected");
-    if (errors.length) throw new AggregateError(errors.map((error) => error.reason));
-  }
-  /**
-  * Run listeners synchronously without waiting for returned promises.
-  *
-  * @param args — optional `this`, the event name, then listener arguments.
-  */
-  emit(...args) {
-    this.dispatch("emit", args).map((cb) => cb(...args));
-  }
-  /**
-  * Run listeners in order, awaiting each, until one returns a bail value.
-  *
-  * @param args — optional `this`, the event name, then listener arguments.
-  * @returns the first bail value (see {@link isBailed}), if any.
-  */
-  async serial(...args) {
-    for (const cb of this.dispatch("serial", args)) {
-      const result = await cb(...args);
-      if (isBailed(result)) return result;
-    }
-  }
-  /**
-  * Run listeners synchronously until one returns a bail value.
-  *
-  * @param args — optional `this`, the event name, then listener arguments.
-  * @returns the first bail value (see {@link isBailed}), if any.
-  */
-  bail(...args) {
-    for (const cb of this.dispatch("bail", args)) {
-      const result = cb(...args);
-      if (isBailed(result)) return result;
-    }
-  }
-  /**
-  * Compose listeners around the final `next` callback.
-  *
-  * The last dispatch argument is treated as the innermost `next`. Listeners
-  * run outermost-first; a listener that does not call `next()` vetoes the
-  * rest of the chain, including the built-in behavior.
-  *
-  * @param args — optional `this`, the event name, listener arguments, then `next`.
-  * @returns the outermost listener's return value.
-  */
-  waterfall(...args) {
-    const cbs = this.dispatch("waterfall", args);
-    const inner = args.pop();
-    const next = () => {
-      return (cbs.shift() ?? inner)(...args);
-    };
-    args.push(next);
-    return next();
-  }
-  /**
-  * Store a listener record as an effect on the current fiber.
-  *
-  * @param label — effect label shown in fiber diagnostics.
-  * @param hooks — the listener list for one event.
-  * @param callback — the listener to store.
-  * @param options — placement and filtering options.
-  * @returns a disposer that unregisters the listener.
-  */
-  register(label, hooks, callback, options) {
-    const method = options.prepend ? "unshift" : "push";
-    return this.ctx.fiber.effect(() => {
-      hooks[method]({
-        ctx: this.ctx,
-        callback,
-        ...options
-      });
-      return () => this.unregister(hooks, callback);
-    }, label);
-  }
-  /**
-  * Remove a stored listener record.
-  *
-  * @param hooks — the listener list for one event.
-  * @param callback — the listener to remove.
-  * @returns `true` if the listener was found and removed.
-  */
-  unregister(hooks, callback) {
-    const index = hooks.findIndex((hook) => hook.callback === callback);
-    if (index >= 0) {
-      hooks.splice(index, 1);
-      return true;
-    }
-  }
-  /**
-  * Register an event listener owned by the current fiber.
-  *
-  * The listener is removed automatically when the fiber unloads. Throws
-  * `CordisError('INACTIVE_EFFECT')` if the fiber is already disposed.
-  *
-  * @param name — the event name to listen for.
-  * @param listener — called with the dispatch arguments.
-  * @param options — listener options; a boolean is shorthand for `prepend`.
-  * @returns a disposer removing the listener; `true` if it was still registered.
-  */
-  on(name2, listener, options) {
-    if (typeof options !== "object") options = { prepend: options };
-    this.ctx.fiber.assertActive();
-    listener = this.ctx.reflect.bind(listener);
-    const result = this.bail(this.ctx, "internal/listener", name2, listener, options);
-    if (result) return result;
-    const hooks = this._hooks[name2] ||= [];
-    const label = `ctx.on(${typeof name2 === "string" ? JSON.stringify(name2) : name2.toString()})`;
-    return this.register(label, hooks, listener, options);
-  }
-  /**
-  * Register an event listener that disposes itself after the first call.
-  *
-  * @param name — the event name to listen for.
-  * @param listener — called at most once with the dispatch arguments.
-  * @param options — listener options; a boolean is shorthand for `prepend`.
-  * @returns a disposer removing the listener; `true` if it was still registered.
-  */
-  once(name2, listener, options) {
-    const dispose = this.on(name2, function(...args) {
-      dispose();
-      return listener.apply(this, args);
-    }, options);
-    return dispose;
-  }
-};
-var defaultFormatters = {
-  s: (value) => String(value),
-  d: (value) => Math.trunc(Number(value)),
-  i: (value) => Math.trunc(Number(value)),
-  f: (value) => Number(value),
-  o: (value) => JSON.stringify(value),
-  O: (value) => JSON.stringify(value),
-  c: () => "",
-  C: (value, exporter, message) => {
-    return Logger.color(exporter, Logger.code(message.name, exporter.colors), value);
-  }
-};
-function isAggregateError(error) {
-  return error instanceof Error && Array.isArray(error["errors"]);
-}
-var Logger = class {
-  service;
-  static color(exporter, code, value, decoration = "") {
-    if (!exporter.colors) return "" + value;
-    return `\x1B[3${code < 8 ? code : "8;5;" + code}${exporter.colors >= 2 ? decoration : ""}m${value}\x1B[0m`;
-  }
-  static code(name2, level) {
-    let hash = 0;
-    for (let i = 0; i < name2.length; i++) {
-      hash = (hash << 3) - hash + name2.charCodeAt(i) + 13;
-      hash |= 0;
-    }
-    const colors = !level ? [] : level >= 2 ? c256 : c16;
-    return colors[Math.abs(hash) % colors.length];
-  }
-  static format(exporter, message) {
-    const args = message.args.slice();
-    if (args[0] instanceof Error) {
-      args[0] = args[0].stack || args[0].message;
-      args.unshift("%s");
-    } else if (typeof args[0] !== "string") args.unshift("%o");
-    let format = args.shift();
-    format = format.replace(/%([a-zA-Z%])/g, (match, char) => {
-      if (match === "%%") return "%";
-      const formatter = exporter.formatters?.[char] ?? defaultFormatters[char];
-      if (typeof formatter === "function") return formatter(args.shift(), exporter, message);
-      return match;
-    });
-    const oFormatter = exporter.formatters?.o ?? defaultFormatters.o;
-    for (let arg of args) {
-      if (typeof arg === "object" && arg) arg = oFormatter(arg, exporter, message);
-      format += " " + arg;
-    }
-    const { maxLength = 10240 } = exporter;
-    return format.split(/\r?\n/g).map((line) => {
-      return line.slice(0, maxLength) + (line.length > maxLength ? "..." : "");
-    }).join("\n");
-  }
-  constructor(options, service) {
-    this.service = service;
-    Object.assign(this, options);
-    this.error = this._method("error", 0);
-    this.info = this._method("info", 1);
-    this.warn = this._method("warn", 2);
-    this.debug = this._method("debug", 3);
-  }
-  _method(type, level) {
-    return (...args) => {
-      if (args.length === 1 && args[0] instanceof Error) {
-        if (args[0].cause) this[type](args[0].cause);
-        else if (isAggregateError(args[0])) {
-          args[0].errors.forEach((error) => this[type](error));
-          return;
-        }
-      }
-      const sn = ++this.service._snMessage;
-      const ts = Date.now();
-      for (const exporter of this.service.exporters.values()) {
-        if ((exporter.levels?.[this.name] ?? exporter.levels?.default ?? this.level ?? 1) < level) continue;
-        const message = {
-          sn,
-          ts,
-          type,
-          level,
-          name: this.name,
-          ...this.meta,
-          args
-        };
-        exporter.export(message);
-      }
-    };
-  }
-};
-var c16 = [
-  6,
-  2,
-  3,
-  4,
-  5,
-  1
-];
-var c256 = [
-  20,
-  21,
-  26,
-  27,
-  32,
-  33,
-  38,
-  39,
-  40,
-  41,
-  42,
-  43,
-  44,
-  45,
-  56,
-  57,
-  62,
-  63,
-  68,
-  69,
-  74,
-  75,
-  76,
-  77,
-  78,
-  79,
-  80,
-  81,
-  92,
-  93,
-  98,
-  99,
-  112,
-  113,
-  129,
-  134,
-  135,
-  148,
-  149,
-  160,
-  161,
-  162,
-  163,
-  164,
-  165,
-  166,
-  167,
-  168,
-  169,
-  170,
-  171,
-  172,
-  173,
-  178,
-  179,
-  184,
-  185,
-  196,
-  197,
-  198,
-  199,
-  200,
-  201,
-  202,
-  203,
-  204,
-  205,
-  206,
-  207,
-  208,
-  209,
-  214,
-  215,
-  220,
-  221
-];
-var LoggerService = class LoggerService2 {
-  bufferSize = 1e3;
-  buffer = [];
-  ctx;
-  _snMessage = 0;
-  _snExporter = 0;
-  exporters = /* @__PURE__ */ new Map();
-  constructor(ctx) {
-    const tracker = {
-      property: "ctx",
-      noShadow: true
-    };
-    const self = createCallable("logger", joinPrototype(Object.getPrototypeOf(this), Function.prototype), tracker);
-    Object.assign(self, this);
-    self.ctx = ctx;
-    defineProperty(self, symbols.tracker, tracker);
-    self.exporter({
-      colors: 3,
-      export: (message) => {
-        self.buffer.push(message);
-        if (self.buffer.length > self.bufferSize) self.buffer = self.buffer.slice(-self.bufferSize);
-      }
-    });
-    return self;
-  }
-  /**
-  * Register an exporter and dispose it with the current fiber.
-  *
-  * @param exporter — the sink that receives structured log messages.
-  * @returns a disposer that removes the exporter.
-  */
-  exporter(exporter) {
-    return this.ctx.effect(() => {
-      const id = ++this._snExporter;
-      this.exporters.set(id, exporter);
-      return () => this.exporters.delete(id);
-    }, "ctx.logger.exporter()");
-  }
-  _resolveConfig() {
-    let intercept = this.ctx[symbols.intercept];
-    const configs = [];
-    while ("logger" in intercept) {
-      if (Object.hasOwn(intercept, "logger")) configs.unshift(intercept["logger"]);
-      intercept = Object.getPrototypeOf(intercept);
-    }
-    return Object.assign({}, ...configs);
-  }
-  [symbols.invoke](name2) {
-    const config = this._resolveConfig();
-    const fiber = (this.ctx[symbols.shadow] ?? this.ctx).fiber;
-    name2 ??= config.name;
-    name2 ??= hyphenate(fiber.name);
-    return new Logger({
-      name: name2,
-      level: config.level,
-      meta: { fiber: new WeakRef(fiber) }
-    }, this);
-  }
-  static {
-    for (const type of [
-      "error",
-      "info",
-      "warn",
-      "debug"
-    ]) LoggerService2.prototype[type] = function(...args) {
-      return this()[type](...args);
-    };
-  }
-};
-function enhanceError(error) {
-  const lines = error.stack.split("\n");
-  lines.splice(0, 2, `Error: ${error.message}`);
-  error.stack = lines.join("\n");
-  return error;
-}
-var RESERVED_WORDS = ["prototype", "then"];
-function isSpecialProperty(prop) {
-  return typeof prop === "symbol" || RESERVED_WORDS.includes(prop) || parseInt(prop).toString() === prop || prop.startsWith("_");
-}
-var ReflectService = class {
-  ctx;
-  /** Proxy traps implementing service resolution for every context object. */
-  static handler = {
-    get: (target, prop, ctx) => {
-      if (isSpecialProperty(prop)) return Reflect.get(target, prop, ctx);
-      if (Reflect.has(target, prop)) return getTraceable(ctx, Reflect.get(target, prop, ctx));
-      const error = /* @__PURE__ */ new Error(`cannot get property "${prop}" without inject`);
-      try {
-        const def = target.reflect.props[prop];
-        if (def?.type === "accessor") return def.get.call(ctx, ctx[symbols.receiver], error);
-        if (!ctx.fiber.runtime) return ctx.reflect.get(prop, false);
-        return ctx.events.waterfall("internal/get", ctx, prop, error, () => {
-          const key = target[symbols.isolate][prop];
-          let fiber = (ctx[symbols.shadow] ?? ctx).fiber;
-          while (true) {
-            const impl = fiber.store?.[prop];
-            if (impl) return getTraceable(ctx, impl.value);
-            if (prop in fiber.inject) {
-              error.message = `cannot get required service "${prop}" in inactive context`;
-              throw error;
-            }
-            if (!fiber.runtime) throw error;
-            if (fiber.parent[symbols.isolate][prop] !== key) throw error;
-            fiber = fiber.parent.fiber;
-          }
-        });
-      } catch (e) {
-        throw e === error ? enhanceError(e) : e;
-      }
-    },
-    set: (target, prop, value, ctx) => {
-      if (isSpecialProperty(prop)) return Reflect.set(target, prop, value, ctx);
-      const error = /* @__PURE__ */ new Error(`cannot set property "${prop}" without provide`);
-      const def = target.reflect.props[prop];
-      if (!def) {
-        if (!ctx.fiber.runtime) return Reflect.set(target, prop, value, ctx);
-        throw enhanceError(error);
-      }
-      try {
-        if (def.type === "accessor") {
-          if (!def.set) return false;
-          return def.set.call(ctx, value, ctx[symbols.receiver], error);
-        }
-        return ctx.events.waterfall("internal/set", ctx, prop, value, error, () => {
-          return ctx.reflect.set(prop, value, error);
-        });
-      } catch (e) {
-        throw e === error ? enhanceError(e) : e;
-      }
-    },
-    has: (target, prop) => {
-      if (isSpecialProperty(prop)) return Reflect.has(target, prop);
-      if (Reflect.has(target, prop)) return true;
-      return !!target.reflect.props[prop];
-    }
-  };
-  /** Service implementations, keyed by isolation label. */
-  store = /* @__PURE__ */ Object.create(null);
-  /** Declared context properties (services and accessors), by name. */
-  props = /* @__PURE__ */ Object.create(null);
-  constructor(ctx) {
-    this.ctx = ctx;
-    defineProperty(this, symbols.tracker, {
-      property: "ctx",
-      noShadow: true
-    });
-    this.mixin("reflect", [
-      "get",
-      "set",
-      "provide",
-      "accessor",
-      "mixin"
-    ]);
-    this.mixin("fiber", ["runtime", "effect"]);
-    this.mixin("registry", ["inject", "plugin"]);
-    this.mixin("events", [
-      "on",
-      "once",
-      "parallel",
-      "emit",
-      "serial",
-      "bail",
-      "waterfall"
-    ]);
-  }
-  /**
-  * Read a service from the store without the inject requirement.
-  *
-  * @param name — the service name.
-  * @param strict — when `true`, only return implementations whose providing
-  * fiber is currently active.
-  * @returns the service value, or `undefined` when not (yet) provided.
-  */
-  get(name2, strict = true) {
-    return getTraceable(this.ctx, this._getImpl(name2, strict)?.value);
-  }
-  _getImpl(name2, strict = true) {
-    const key = this.ctx[symbols.isolate][name2];
-    const impl = key && this.store[key];
-    if (!impl) return;
-    if (strict && impl.fiber.state !== 2) return;
-    return impl;
-  }
-  /**
-  * Overwrite a provided service's value.
-  *
-  * @param name — the service name.
-  * @param value — the new service value.
-  * @param error — carrier for the caller stack in diagnostics.
-  * @returns `true` on success.
-  * @throws when `name` was never provided, or was provided by another fiber.
-  */
-  set(name2, value, error) {
-    const key = this.ctx[symbols.isolate][name2];
-    const impl = this.store[key];
-    if (!impl) throw new Error(`cannot set property "${name2}" without provide`);
-    if (impl.fiber !== this.ctx.fiber) throw new Error(`cannot set property "${name2}" in multiple fibers`);
-    impl.value = value;
-    return true;
-  }
-  /**
-  * Register a service implementation owned by the current fiber.
-  *
-  * See the `ctx.provide()` overload above for the full contract.
-  *
-  * @param name — the service name.
-  * @param value — the service value.
-  * @param check — optional availability predicate for dependents.
-  * @returns a disposer that unregisters the service.
-  */
-  provide(name2, value, check) {
-    return this.ctx.fiber.effect(() => {
-      if (!this.props[name2]) this.props[name2] ??= { type: "service" };
-      else if (this.props[name2].type !== "service") throw new Error(`property "${name2}" is already declared as ${this.props[name2].type}`);
-      this.props[name2] = { type: "service" };
-      this.ctx.root[symbols.isolate][name2] ??= Symbol(name2);
-      const key = this.ctx[symbols.isolate][name2];
-      const impl = {
-        name: name2,
-        value,
-        fiber: this.ctx.fiber,
-        check
-      };
-      if (this.store[key]) throw new Error(`service "${name2}" has been registered at <${this.store[key].fiber.name}>`);
-      this.store[key] = impl;
-      this.ctx.fiber.store[name2] = impl;
-      if (this.ctx.fiber.state === 2) this.notify([name2]);
-      return async () => {
-        delete this.store[key];
-        const fibers = this.notify([name2]);
-        await Promise.allSettled(fibers.map((fiber) => fiber.await()));
-        delete this.ctx.fiber.store[name2];
-      };
-    }, `ctx.provide(${JSON.stringify(name2)})`);
-  }
-  /**
-  * Re-evaluate every fiber that requires one of the given services.
-  *
-  * @param names — the service names that changed.
-  * @param filter — restricts notification to matching isolation scopes.
-  * @returns the fibers whose dependency state was refreshed.
-  */
-  notify(names, filter = (ctx, name2) => ctx[symbols.isolate][name2] === this.ctx[symbols.isolate][name2]) {
-    const fibers = [];
-    for (const runtime of this.ctx.registry.values()) for (const fiber of runtime.fibers) {
-      let hasUpdate = false;
-      for (const name2 of names) {
-        if (!(name2 in fiber.inject)) continue;
-        if (!filter(fiber.ctx, name2)) continue;
-        hasUpdate = true;
-        fiber._checkImpl(name2);
-      }
-      if (!hasUpdate) continue;
-      fiber._refresh();
-      fibers.push(fiber);
-    }
-    for (const name2 of names) {
-      const self = Object.create(this.ctx);
-      self[symbols.filter] = (target) => filter(target, name2);
-      this.ctx.events.emit(self, "internal/service", name2, this._getImpl(name2, false)?.value);
-    }
-    return fibers;
-  }
-  /**
-  * Define a computed context property backed by get/set hooks.
-  *
-  * @param name — the context property name.
-  * @param options — the `get` hook and optional `set` hook.
-  * @returns a disposer that removes the accessor.
-  */
-  accessor(name2, options) {
-    return this.ctx.fiber.effect(() => {
-      if (name2 in this.props) throw new Error(`property "${name2}" is already declared as ${this.props[name2].type}`);
-      this.props[name2] = {
-        type: "accessor",
-        ...options
-      };
-      return () => delete this.props[name2];
-    }, `ctx.accessor(${JSON.stringify(name2)})`);
-  }
-  /**
-  * Expose selected members of a service directly on `ctx`.
-  *
-  * See the `ctx.mixin()` overload above for the full contract.
-  *
-  * @param source — a context property name or a source object.
-  * @param mixins — keys to forward, or a source-key → ctx-key map.
-  * @returns a disposer that removes all created accessors.
-  */
-  mixin(source, mixins) {
-    const self = this;
-    return this.ctx.fiber.effect(function* () {
-      const entries = Array.isArray(mixins) ? mixins.map((key) => [key, key]) : Object.entries(mixins);
-      const getTarget = (ctx, error) => {
-        return ctx[source];
-      };
-      for (const [key, value] of entries) yield self.accessor(value, {
-        get(receiver, error) {
-          const service = getTarget(this, error);
-          if (isNullable(service)) return service;
-          const mixin = receiver ? withProps(receiver, service) : service;
-          const value2 = Reflect.get(service, key, mixin);
-          if (typeof value2 !== "function") return value2;
-          return value2.bind(mixin ?? service);
-        },
-        set(value2, receiver, error) {
-          const service = getTarget(this, error);
-          const mixin = receiver ? withProps(receiver, service) : service;
-          return Reflect.set(service, key, value2, mixin);
-        }
-      });
-    }, `ctx.mixin(${JSON.stringify(source)})`);
-  }
-  /**
-  * Attach this context's tracing wrapper to a value.
-  *
-  * @param value — the value to wrap.
-  * @returns the traceable wrapper (or the value itself when not applicable).
-  */
-  trace(value) {
-    return getTraceable(this.ctx, value);
-  }
-  /**
-  * Wrap a callback so calls trace `this` and arguments to this context.
-  *
-  * @param callback — the function to wrap.
-  * @returns a proxy delegating to `callback` with traced values.
-  */
-  bind(callback) {
-    return new Proxy(callback, {
-      apply: (target, thisArg, args) => {
-        return Reflect.apply(target, this.trace(thisArg), args.map((arg) => this.trace(arg)));
-      },
-      construct: (target, args, newTarget) => {
-        return Reflect.construct(target, args.map((arg) => this.trace(arg)), newTarget);
-      }
-    });
-  }
-};
 var kValidationError = /* @__PURE__ */ Symbol.for("ValidationError");
-var ValidationError = class extends TypeError {
+var ValidationError = class ValidationError2 extends TypeError {
+  issues;
   name = "ValidationError";
   /**
   * Build the aggregated message from schema issues.
@@ -5877,9 +5250,37 @@ var ValidationError = class extends TypeError {
   constructor(issues) {
     super(`invalid config:
 ` + issues.map((issue) => {
-      if (issue.path) return `  - ${issue.message} (at ${issue.path.join(".")})`;
+      if (issue.path?.length) return `  - ${issue.message} (at ${ValidationError2.formatPath(issue.path)})`;
       else return `  - ${issue.message}`;
     }).join("\n"));
+    this.issues = issues;
+  }
+  /**
+  * Test whether a value is a config `ValidationError`, including one from another copy of Cordis.
+  *
+  * @param error — the value to test.
+  * @returns `true` if `error` carries the global validation-error brand.
+  */
+  static is(error) {
+    return !!error?.[kValidationError];
+  }
+  /**
+  * Convert an issue path to plain property keys.
+  *
+  * @param path — the standard-schema issue path; segments may be `{ key }` objects.
+  * @returns the property keys, or an empty array when the issue has no path.
+  */
+  static normalizePath(path12 = []) {
+    return path12.map((segment) => typeof segment === "object" ? segment.key : segment);
+  }
+  /**
+  * Format an issue path as a dotted string.
+  *
+  * @param path — the standard-schema issue path.
+  * @returns the keys joined with `.`.
+  */
+  static formatPath(path12) {
+    return ValidationError2.normalizePath(path12).map(String).join(".");
   }
 };
 Object.defineProperty(ValidationError.prototype, kValidationError, { value: true });
@@ -5934,24 +5335,28 @@ var Fiber = class {
   uid;
   /** The context this fiber's plugin runs in (extends the parent context). */
   ctx;
-  /** The validated plugin config (updated by `update()`); read through {@link effectiveConfig}. */
+  /** Raw plugin input retained for the next activation. */
   config;
-  /** The raw plugin config, re-resolved before activation; use {@link rawConfig} to read or retain it. */
-  _config;
   /** Current lifecycle state; transitions emit `internal/status`. */
   state = 0;
   /** Dispose this fiber: unload the plugin, then settle once cleanup finished. */
   dispose;
-  /** Snapshot of required service implementations while loaded; `undefined` otherwise. */
-  store;
+  /** Required implementations retained through dependent teardown. */
+  committed;
+  /** Service implementations owned by this fiber, including isolated provisions. */
+  provisions = /* @__PURE__ */ new Set();
   /** The in-flight load/unload transition, if one is currently running. */
   inertia;
   _hooks = /* @__PURE__ */ Object.create(null);
   _disposables = new DisposableList();
   context;
   _error;
+  _revision = 0;
+  _configRevision = 0;
+  _effectiveConfig;
   _runner;
   _store = /* @__PURE__ */ Object.create(null);
+  _release;
   /**
   * Create a fiber. Plugin authors normally obtain fibers from `ctx.plugin()`
   * rather than constructing them directly.
@@ -5966,30 +5371,24 @@ var Fiber = class {
     this.parent = parent;
     this.inject = inject2;
     this.runtime = runtime;
-    this._config = config;
+    this.config = config;
     const collect = (dispose) => {
       this._disposables.push(dispose);
     };
     if (runtime) {
       this.uid = parent.registry.counter;
       this.ctx = this.context = parent.extend({ fiber: this });
-      const injectEntries = Object.entries(this.inject);
-      if (injectEntries.length) {
-        this.ctx[Context.intercept] = Object.create(parent[Context.intercept]);
-        for (const [name2, config2] of injectEntries) {
-          if (isNullable(config2)) continue;
-          this.ctx[Context.intercept][name2] = config2;
-        }
-      }
       this._runner = {
         epoch: INACTIVE,
         getOuterStack,
         execute: function() {
+          const config2 = this.resolveConfig(this.config);
+          this._effectiveConfig = config2;
           if (isConstructor(runtime.callback)) {
-            const instance = new runtime.callback(this.ctx, this.config);
+            const instance = new runtime.callback(this.ctx, config2);
             for (const hook of instance?.[symbols.initHooks] ?? []) hook();
             return instance?.[symbols.init]?.();
-          } else return runtime.callback(this.ctx, this.config);
+          } else return runtime.callback(this.ctx, config2);
         },
         collect
       };
@@ -6008,6 +5407,8 @@ var Fiber = class {
             return 5;
           });
           while (this.inertia) await this.inertia;
+          this._updateState(() => {
+          });
         };
       }, "ctx.plugin()");
       try {
@@ -6024,9 +5425,9 @@ var Fiber = class {
       this.uid = 0;
       this.ctx = this.context = parent;
       this.state = 2;
-      this.store = /* @__PURE__ */ Object.create(null);
+      this.committed = /* @__PURE__ */ Object.create(null);
       this._runner = {
-        epoch: "",
+        epoch: "0",
         getOuterStack,
         execute: () => {
         },
@@ -6222,8 +5623,8 @@ var Fiber = class {
     if (oldState !== 2 && this.state !== 2) return;
     for (const key of Reflect.ownKeys(this.ctx.reflect.store)) {
       const impl = this.ctx.reflect.store[key];
-      if (impl.fiber !== this) continue;
-      this.ctx.reflect.notify([impl.name]);
+      if (impl.ctx.fiber !== this) continue;
+      this.ctx.isolate(impl.name, impl.isolate).reflect.notify([impl.name]);
     }
   }
   _checkImpl(name2) {
@@ -6232,27 +5633,27 @@ var Fiber = class {
     try {
       if (impl.check && !impl.check.call(getTraceable(this.ctx, impl.value))) return delete this._store[name2];
     } catch (error) {
-      impl.fiber.ctx.logger.error(error);
+      impl.ctx.logger.error(error);
       return delete this._store[name2];
     }
     this._store[name2] = impl;
   }
   _refresh() {
-    let epoch = false;
-    epoch = "";
+    let epoch = `${this._revision}`;
     for (const name2 of Object.keys(this.inject)) {
       const impl = this._store[name2];
       if (!impl) {
         epoch = INACTIVE;
         break;
       }
-      epoch += ":" + impl.fiber.uid;
+      epoch += ":" + impl.uid;
     }
     this._setEpoch(epoch);
   }
   _setEpoch(epoch) {
     const oldEpoch = this._runner.epoch;
     if (epoch === oldEpoch) return;
+    if (this._error) return;
     this._runner.epoch = epoch;
     if (this.inertia) return;
     this._updateState(() => {
@@ -6267,18 +5668,20 @@ var Fiber = class {
   }
   /** Raw input retained for the next activation, without evaluating expressions or validating it. */
   get rawConfig() {
-    return this.ctx.fiber._config;
+    return this.ctx.fiber.config;
   }
   /** Retain raw input without changing the running config or triggering an update. */
   set rawConfig(config) {
-    this.ctx.fiber._config = config;
+    this.ctx.fiber.config = config;
+    this.ctx.fiber._configRevision++;
   }
   /**
-  * The config object published by the existing activation/update lifecycle, without cloning or re-parsing.
-  * It is undefined before the first resolution and remains readable after unload; callers requiring a live instance check `state`.
+  * The object passed to plugin activation or the latest successful update that retained the instance.
+  * Candidate resolution does not publish it; volatile updates retain its references.
+  * Undefined before activation and readable after unload; callers requiring a live instance check `state`.
   */
   get effectiveConfig() {
-    return this.ctx.fiber.config;
+    return this.ctx.fiber._effectiveConfig;
   }
   /**
   * Evaluate and validate a candidate using this fiber's `internal/config` hooks and runtime schema.
@@ -6290,23 +5693,24 @@ var Fiber = class {
   */
   resolveConfig(config) {
     const fiber = this.ctx.fiber;
-    config = fiber.context.waterfall(fiber, "internal/config", config, () => config);
-    return fiber.runtime ? resolveConfig(fiber.runtime, config) : config;
+    return fiber.context.waterfall("internal/config", fiber, () => config);
   }
   async _reload() {
-    this.store = { ...this._store };
+    this.committed = { ...this._store };
+    for (const impl of Object.values(this.committed)) {
+      if (impl.ctx.fiber === this) continue;
+      impl.dependents.add(this);
+    }
     const oldEpoch = this._runner.epoch;
     try {
       await Promise.resolve();
-      if (this._runner.epoch === oldEpoch) {
-        this.config = this.resolveConfig(this._config);
-        await this._execute(this._runner);
-        this._error = void 0;
-      }
+      if (this._runner.epoch === oldEpoch) await this._execute(this._runner);
     } catch (reason3) {
       this.ctx.logger.error(reason3);
-      this._error = reason3;
-      this._runner.epoch = INACTIVE;
+      if (this._runner.epoch === oldEpoch) {
+        this._error = reason3;
+        this._runner.epoch = INACTIVE;
+      }
     }
     this._updateState(() => {
       if (this._runner.epoch === oldEpoch) this.inertia = void 0;
@@ -6317,6 +5721,8 @@ var Fiber = class {
     });
   }
   async _unload() {
+    while ([...this.provisions].some((impl) => impl.dependents.size)) await new Promise((resolve) => this._release = resolve);
+    this._release = void 0;
     await Promise.all(this._disposables.clear().map(async (dispose) => {
       try {
         await composeError(async (info) => {
@@ -6328,7 +5734,12 @@ var Fiber = class {
         this.ctx.logger.error(reason3);
       }
     }));
-    this.store = void 0;
+    for (const impl of Object.values(this.committed ?? {})) {
+      if (!impl.dependents.delete(this) || impl.dependents.size) continue;
+      impl.release?.();
+      impl.ctx.fiber._release?.();
+    }
+    this.committed = void 0;
     this._updateState(() => {
       if (this._runner.epoch === INACTIVE) this.inertia = void 0;
       else {
@@ -6357,37 +5768,902 @@ var Fiber = class {
   async restart() {
     const fiber = this.ctx.fiber;
     fiber.assertActive();
-    fiber._setEpoch(INACTIVE);
+    fiber._revision++;
     fiber._refresh();
     await fiber.await();
   }
   /**
-  * Validate and apply new config, then restart the plugin.
-  *
-  * Runs the `internal/update` waterfall first, so update hooks (and HMR)
-  * can veto or replace the restart.
-  *
-  * @param config — the new raw config; validated before anything restarts.
-  * @param noSave — hint for persistence hooks not to write the change back.
-  * @returns nothing; the restart runs behind the `internal/update` waterfall.
-  * @throws {ValidationError} when the new config fails validation.
+  * Resolve a candidate, retain its raw config and apply it through the update waterfall.
+  * @param config Raw config; pending fibers defer resolution until activation.
+  * @param noSave Suppress the persistence notification when true.
+  * @returns The awaited update/restart result, or undefined when a synchronous listener handles it.
+  * @throws {ValidationError} when an active fiber's candidate is invalid.
   */
   update(config, noSave = false) {
     const fiber = this.ctx.fiber;
     fiber.assertActive();
-    fiber._config = config;
-    if (fiber.state !== 2) {
-      fiber._error = void 0;
-      fiber._setEpoch(INACTIVE);
-      fiber._refresh();
+    const loaded = fiber._runner.epoch !== INACTIVE;
+    const resolved = loaded ? fiber.resolveConfig(config) : void 0;
+    if (!noSave) fiber.context.emit("internal/commit", fiber, config);
+    fiber.config = config;
+    fiber._error = void 0;
+    const configRevision = ++fiber._configRevision;
+    const epoch = fiber._runner.epoch;
+    const committed = fiber.committed;
+    let restarted = false;
+    const restart = () => {
+      restarted = true;
+      return fiber.restart();
+    };
+    const publish = () => {
+      if (!restarted && fiber.uid !== null && fiber._configRevision === configRevision && fiber._runner.epoch === epoch && fiber.committed === committed) fiber._effectiveConfig = resolved;
+    };
+    const result = loaded ? fiber.context.waterfall(fiber, "internal/update", resolved, restart) : restart();
+    if (result === void 0) {
+      publish();
       return;
     }
-    config = fiber.resolveConfig(config);
-    fiber.context.waterfall(fiber, "internal/update", config, noSave, () => {
-      fiber.config = config;
-      fiber._error = void 0;
-      return fiber.restart();
+    const task = Promise.resolve(result).then(publish);
+    task.catch(() => {
     });
+    return task;
+  }
+};
+function isBailed(value) {
+  return value !== null && value !== false && value !== void 0;
+}
+function aggregate(name2, errors) {
+  if (!errors.length) return;
+  const label = typeof name2 === "symbol" ? String(name2) : `"${name2}"`;
+  throw new AggregateError(errors, `one or more listeners of event ${label} failed`);
+}
+var EventsService = class {
+  ctx;
+  _hooks = /* @__PURE__ */ Object.create(null);
+  constructor(ctx) {
+    this.ctx = ctx;
+    defineProperty(this, symbols.tracker, {
+      property: "ctx",
+      noShadow: true
+    });
+    this.on("internal/listener", function(name2, listener, options) {
+      if (name2 === "internal/update" && !options.global) {
+        const hooks = this.fiber._hooks["internal/update"] ??= new DisposableList();
+        const method = options.prepend ? "unshift" : "push";
+        return this.fiber.effect(() => {
+          let removed = false;
+          const dispose = hooks[method](function(config, next) {
+            return removed ? next() : listener.call(this, config, next);
+          });
+          return () => {
+            removed = true;
+            return dispose();
+          };
+        }, 'ctx.on("internal/update")');
+      }
+    });
+    this.on("internal/update", function(config, next) {
+      const cbs = [...this._hooks["internal/update"] || []];
+      const _next = () => {
+        return (cbs.shift() ?? next).call(this, config, _next);
+      };
+      return _next();
+    }, {
+      global: true,
+      prepend: true
+    });
+    this.on("internal/config", (fiber, next) => {
+      const config = next();
+      return fiber.runtime ? resolveConfig(fiber.runtime, config) : config;
+    });
+  }
+  _resolve(type, args) {
+    const thisArg = typeof args[0] === "object" || typeof args[0] === "function" ? args.shift() : null;
+    const name2 = args.shift();
+    if ((typeof name2 !== "string" || !name2.startsWith("internal/")) && this._hooks["internal/dispatch"]?.length) this.emit("internal/dispatch", type, name2, args, thisArg);
+    const filter = thisArg?.[Context.filter];
+    return [
+      thisArg,
+      (this._hooks[name2] || []).filter((hook) => hook.global || !filter || filter.call(thisArg, hook.ctx)),
+      name2
+    ];
+  }
+  /**
+  * Resolve bound callbacks using the event's context filter.
+  *
+  * DSH retains callback enumeration so a caller can contain each observer
+  * failure separately. A callback whose listener was unregistered before it
+  * is called does not run; in `waterfall` mode it calls `next` instead.
+  *
+  * @param type Dispatch mode reported to observers.
+  * @param args Dispatch arguments, consumed through the event name.
+  * @returns Matching callbacks bound to the dispatch receiver.
+  */
+  dispatch(type, args) {
+    const [thisArg, hooks] = this._resolve(type, args);
+    return hooks.map((hook) => (...args2) => {
+      if (hook.removed) {
+        if (type === "waterfall") return args2.at(-1)();
+        return;
+      }
+      return Reflect.apply(hook.callback, thisArg, args2);
+    });
+  }
+  /**
+  * Run listeners concurrently and wait for all of them.
+  *
+  * @param args — optional `this`, the event name, then listener arguments.
+  * @returns a promise resolving once every listener has settled.
+  */
+  async parallel(...args) {
+    const [thisArg, hooks, name2] = this._resolve("parallel", args);
+    aggregate(name2, (await Promise.allSettled(hooks.map(async (hook) => {
+      if (!hook.removed) return Reflect.apply(hook.callback, thisArg, args);
+    }))).filter((result) => result.status === "rejected").map((error) => error.reason));
+  }
+  /**
+  * Run listeners synchronously without waiting for returned promises.
+  *
+  * Every listener runs: a synchronous throw is collected and rethrown as one
+  * {@link AggregateError} after the remaining listeners, while a rejected
+  * promise returned by a listener is logged through that listener's logger.
+  *
+  * @param args — optional `this`, the event name, then listener arguments.
+  */
+  emit(...args) {
+    const [thisArg, hooks, name2] = this._resolve("emit", args);
+    const errors = [];
+    for (const hook of hooks) {
+      if (hook.removed) continue;
+      try {
+        const result = Reflect.apply(hook.callback, thisArg, args);
+        if (isObject(result)) Promise.resolve(result).catch((error) => hook.ctx.logger.error(error));
+      } catch (error) {
+        errors.push(error);
+      }
+    }
+    aggregate(name2, errors);
+  }
+  /**
+  * Run listeners in order, awaiting each, until one returns a bail value.
+  *
+  * @param args — optional `this`, the event name, then listener arguments.
+  * @returns the first bail value (see {@link isBailed}), if any.
+  */
+  async serial(...args) {
+    const [thisArg, hooks] = this._resolve("serial", args);
+    for (const hook of hooks) {
+      if (hook.removed) continue;
+      const result = await Reflect.apply(hook.callback, thisArg, args);
+      if (isBailed(result)) return result;
+    }
+  }
+  /**
+  * Run listeners synchronously until one returns a bail value.
+  *
+  * @param args — optional `this`, the event name, then listener arguments.
+  * @returns the first bail value (see {@link isBailed}), if any.
+  */
+  bail(...args) {
+    const [thisArg, hooks] = this._resolve("bail", args);
+    for (const hook of hooks) {
+      if (hook.removed) continue;
+      const result = Reflect.apply(hook.callback, thisArg, args);
+      if (isBailed(result)) return result;
+    }
+  }
+  /**
+  * Compose listeners around the final `next` callback.
+  *
+  * The last dispatch argument is treated as the innermost `next`. Listeners
+  * run outermost-first; a listener that does not call `next()` vetoes the
+  * rest of the chain, including the built-in behavior.
+  *
+  * @param args — optional `this`, the event name, listener arguments, then `next`.
+  * @returns the outermost listener's return value.
+  */
+  waterfall(...args) {
+    const [thisArg, hooks] = this._resolve("waterfall", args);
+    const inner = args.pop();
+    let index = 0;
+    const dispatch = () => {
+      while (hooks[index]?.removed) index++;
+      const hook = hooks[index++];
+      if (!hook) return inner();
+      let called = false;
+      const next = () => {
+        if (called) throw new Error("next() called multiple times");
+        called = true;
+        return dispatch();
+      };
+      return Reflect.apply(hook.callback, thisArg, [...args, next]);
+    };
+    return dispatch();
+  }
+  register(label, name2, callback, options) {
+    const method = options.prepend ? "unshift" : "push";
+    return this.ctx.fiber.effect(() => {
+      const hooks = this._hooks[name2] ??= [];
+      const hook = {
+        ctx: this.ctx,
+        callback,
+        ...options
+      };
+      hooks[method](hook);
+      return () => this.unregister(name2, hook);
+    }, label);
+  }
+  unregister(name2, hook) {
+    hook.removed = true;
+    const hooks = this._hooks[name2];
+    if (!hooks) return;
+    const index = hooks.indexOf(hook);
+    if (index >= 0) {
+      hooks.splice(index, 1);
+      if (!hooks.length) delete this._hooks[name2];
+      return true;
+    }
+  }
+  /**
+  * Register an event listener owned by the current fiber.
+  *
+  * The listener is removed automatically when the fiber unloads. Throws
+  * `CordisError('INACTIVE_EFFECT')` if the fiber is already disposed.
+  *
+  * @param name — the event name to listen for.
+  * @param listener — called with the dispatch arguments.
+  * @param options — listener options; a boolean is shorthand for `prepend`.
+  * @returns a disposer removing the listener; `true` if it was still registered.
+  */
+  on(name2, listener, options) {
+    if (typeof options !== "object") options = { prepend: options };
+    this.ctx.fiber.assertActive();
+    listener = this.ctx.reflect.bind(listener);
+    const result = this.bail(this.ctx, "internal/listener", name2, listener, options);
+    if (result) return result;
+    const label = `ctx.on(${typeof name2 === "string" ? JSON.stringify(name2) : name2.toString()})`;
+    return this.register(label, name2, listener, options);
+  }
+  /**
+  * Register an event listener that disposes itself after the first call.
+  *
+  * @param name — the event name to listen for.
+  * @param listener — called at most once with the dispatch arguments.
+  * @param options — listener options; a boolean is shorthand for `prepend`.
+  * @returns a disposer removing the listener; `true` if it was still registered.
+  */
+  once(name2, listener, options) {
+    const dispose = this.on(name2, function(...args) {
+      dispose();
+      return listener.apply(this, args);
+    }, options);
+    return dispose;
+  }
+};
+function enhanceAccessError(placeholder) {
+  const error = new Error(placeholder.message);
+  const lines = error.stack.split("\n");
+  lines.splice(0, 3, `Error: ${error.message}`);
+  error.stack = lines.join("\n");
+  return error;
+}
+function createAccessError(message) {
+  const error = Object.create(Error.prototype);
+  error.message = message;
+  return error;
+}
+var RESERVED_WORDS = ["prototype", "then"];
+function isSpecialProperty(prop) {
+  return typeof prop === "symbol" || RESERVED_WORDS.includes(prop) || parseInt(prop).toString() === prop || prop.startsWith("_");
+}
+function locate(ctx, name2) {
+  const key = ctx[symbols.isolate][name2];
+  let table = ctx[symbols.isolate];
+  let fiber = ctx.fiber;
+  while (true) {
+    let impl;
+    for (const provision of fiber.provisions) if (provision.name === name2 && provision.ctx[symbols.isolate][name2] === key) impl = provision;
+    if (impl) return { impl };
+    while (table !== fiber.ctx[symbols.isolate]) {
+      if (!table || Object.hasOwn(table, name2)) return;
+      table = Object.getPrototypeOf(table);
+    }
+    impl = fiber.committed?.[name2];
+    if (impl || name2 in fiber.inject) return {
+      fiber,
+      impl
+    };
+    if (!fiber.runtime) return;
+    fiber = fiber.parent.fiber;
+  }
+}
+var ReflectService = class {
+  ctx;
+  /** Proxy traps implementing service resolution for every context object. */
+  static handler = {
+    get: (target, prop, ctx) => {
+      if (isSpecialProperty(prop)) return Reflect.get(target, prop, ctx);
+      if (Reflect.has(target, prop)) return getTraceable(ctx, Reflect.get(target, prop, ctx));
+      const error = createAccessError(`cannot get property "${prop}" without inject`);
+      try {
+        const def = target.reflect.props[prop];
+        if (def?.type === "accessor") return def.get.call(ctx, ctx[symbols.receiver], error);
+        const defSite = ctx[symbols.shadow] ?? ctx;
+        if (!defSite.fiber.runtime) return ctx.reflect.get(prop, false);
+        return ctx.events.waterfall("internal/get", ctx, prop, error, () => {
+          const result = locate(defSite, prop);
+          if (!result) throw error;
+          if (result.impl) return getTraceable(ctx, result.impl.value);
+          error.message = `cannot get required service "${prop}" in inactive context`;
+          throw error;
+        });
+      } catch (e) {
+        throw e === error ? enhanceAccessError(e) : e;
+      }
+    },
+    set: (target, prop, value, ctx) => {
+      if (isSpecialProperty(prop)) return Reflect.set(target, prop, value, ctx);
+      const error = createAccessError(`cannot set property "${prop}" without provide`);
+      const def = target.reflect.props[prop];
+      if (!def) {
+        if (!ctx.fiber.runtime) return Reflect.set(target, prop, value, ctx);
+        throw enhanceAccessError(error);
+      }
+      try {
+        if (def.type === "accessor") {
+          if (!def.set) return false;
+          return def.set.call(ctx, value, ctx[symbols.receiver], error);
+        }
+        return ctx.events.waterfall("internal/set", ctx, prop, value, error, () => {
+          return ctx.reflect.set(prop, value, error);
+        });
+      } catch (e) {
+        throw e === error ? enhanceAccessError(e) : e;
+      }
+    },
+    has: (target, prop) => {
+      if (isSpecialProperty(prop)) return Reflect.has(target, prop);
+      if (Reflect.has(target, prop)) return true;
+      return !!target.reflect.props[prop];
+    }
+  };
+  /** Service implementations, keyed by isolation label. */
+  store = /* @__PURE__ */ Object.create(null);
+  /** Declared context properties (services and accessors), by name. */
+  props = /* @__PURE__ */ Object.create(null);
+  _implCounter = 0;
+  constructor(ctx) {
+    this.ctx = ctx;
+    defineProperty(this, symbols.tracker, {
+      property: "ctx",
+      noShadow: true
+    });
+    this.mixin("reflect", [
+      "get",
+      "set",
+      "provide",
+      "accessor",
+      "mixin"
+    ]);
+    this.mixin("fiber", ["runtime", "effect"]);
+    this.mixin("registry", ["inject", "plugin"]);
+    this.mixin("events", [
+      "on",
+      "once",
+      "parallel",
+      "emit",
+      "serial",
+      "bail",
+      "waterfall"
+    ]);
+  }
+  /**
+  * Read a service from the store without the inject requirement.
+  *
+  * @param name — the service name.
+  * @param strict — when `true`, only return implementations whose providing
+  * fiber is currently active.
+  * @returns the service value, or `undefined` when not (yet) provided.
+  */
+  get(name2, strict = true) {
+    return getTraceable(this.ctx, this._getImpl(name2, strict)?.value);
+  }
+  _getImpl(name2, strict = true) {
+    const key = this.ctx[symbols.isolate][name2];
+    const impl = key && this.store[key];
+    if (!impl) return;
+    if (strict && impl.ctx.fiber.state !== 2) return;
+    return impl;
+  }
+  /**
+  * Overwrite a provided service's value.
+  *
+  * @param name — the service name.
+  * @param value — the new service value.
+  * @param error — the context proxy's stack-less access-failure placeholder; unused.
+  * @returns `true` on success.
+  * @throws when `name` was never provided, or was provided by another fiber.
+  */
+  set(name2, value, error) {
+    const key = this.ctx[symbols.isolate][name2];
+    const impl = this.store[key];
+    if (!impl) throw new Error(`cannot set property "${name2}" without provide`);
+    if (impl.ctx.fiber !== this.ctx.fiber) throw new Error(`cannot set property "${name2}" in multiple fibers`);
+    impl.value = value;
+    return true;
+  }
+  /**
+  * Register a service implementation owned by the current fiber.
+  *
+  * See the `ctx.provide()` overload above for the full contract.
+  *
+  * @param name — the service name.
+  * @param value — the service value.
+  * @param check — optional availability predicate for dependents.
+  * @returns a disposer that unregisters the service.
+  */
+  provide(name2, value, check) {
+    return this.ctx.fiber.effect(() => {
+      if (!this.props[name2]) this.props[name2] ??= { type: "service" };
+      else if (this.props[name2].type !== "service") throw new Error(`property "${name2}" is already declared as ${this.props[name2].type}`);
+      this.props[name2] = { type: "service" };
+      this.ctx[symbols.root][symbols.isolate][name2] ??= Symbol(name2);
+      const key = this.ctx[symbols.isolate][name2];
+      const impl = {
+        uid: ++this._implCounter,
+        name: name2,
+        value,
+        ctx: this.ctx,
+        check,
+        isolate: key,
+        dependents: /* @__PURE__ */ new Set()
+      };
+      if (this.store[key]) throw new Error(`service "${name2}" has been registered at <${this.store[key].ctx.fiber.name}>`);
+      this.store[key] = impl;
+      this.ctx.fiber.provisions.add(impl);
+      if (this.ctx.fiber.state === 2) this.notify([name2]);
+      return async () => {
+        if (this.store[impl.isolate] === impl) delete this.store[impl.isolate];
+        this.ctx.isolate(name2, impl.isolate).reflect.notify([name2]);
+        await new Promise((resolve) => {
+          impl.release = resolve;
+          if (!impl.dependents.size) resolve();
+        });
+        impl.release = void 0;
+        this.ctx.fiber.provisions.delete(impl);
+      };
+    }, `ctx.provide(${JSON.stringify(name2)})`);
+  }
+  /**
+  * Re-evaluate every fiber that requires one of the given services.
+  *
+  * @param names — the service names that changed.
+  * @param filter — restricts notification to matching isolation scopes.
+  */
+  notify(names, filter = (ctx, name2) => ctx[symbols.isolate][name2] === this.ctx[symbols.isolate][name2]) {
+    for (const runtime of this.ctx.registry.values()) for (const fiber of runtime.fibers) {
+      let hasUpdate = false;
+      for (const name2 of names) {
+        if (!(name2 in fiber.inject)) continue;
+        if (!filter(fiber.ctx, name2)) continue;
+        hasUpdate = true;
+        fiber._checkImpl(name2);
+      }
+      if (!hasUpdate) continue;
+      fiber._refresh();
+    }
+    for (const name2 of names) {
+      const self = Object.create(this.ctx);
+      self[symbols.filter] = (target) => filter(target, name2);
+      this.ctx.events.emit(self, "internal/service", name2, this._getImpl(name2, false)?.value);
+    }
+  }
+  /**
+  * Define a computed context property backed by get/set hooks.
+  *
+  * @param name — the context property name.
+  * @param options — the `get` hook and optional `set` hook.
+  * @returns a disposer that removes the accessor.
+  */
+  accessor(name2, options) {
+    return this.ctx.fiber.effect(() => {
+      if (name2 in this.props) throw new Error(`property "${name2}" is already declared as ${this.props[name2].type}`);
+      this.props[name2] = {
+        type: "accessor",
+        ...options
+      };
+      return () => delete this.props[name2];
+    }, `ctx.accessor(${JSON.stringify(name2)})`);
+  }
+  /**
+  * Expose selected members of a service directly on `ctx`.
+  *
+  * See the `ctx.mixin()` overload above for the full contract.
+  *
+  * @param source — a context property name or a source object.
+  * @param mixins — keys to forward, or a source-key → ctx-key map.
+  * @returns a disposer that removes all created accessors.
+  */
+  mixin(source, mixins) {
+    const self = this;
+    return this.ctx.fiber.effect(function* () {
+      const entries = Array.isArray(mixins) ? mixins.map((key) => [key, key]) : Object.entries(mixins);
+      const getTarget = (ctx, error) => {
+        return ctx[source];
+      };
+      for (const [key, value] of entries) yield self.accessor(value, {
+        get(receiver, error) {
+          const service = getTarget(this, error);
+          if (isNullable(service)) return service;
+          const mixin = receiver ? withProps(receiver, service) : service;
+          const value2 = Reflect.get(service, key, mixin);
+          if (typeof value2 !== "function") return value2;
+          return value2.bind(mixin ?? service);
+        },
+        set(value2, receiver, error) {
+          const service = getTarget(this, error);
+          const mixin = receiver ? withProps(receiver, service) : service;
+          return Reflect.set(service, key, value2, mixin);
+        }
+      });
+    }, `ctx.mixin(${JSON.stringify(source)})`);
+  }
+  /**
+  * Attach this context's tracing wrapper to a value.
+  *
+  * @param value — the value to wrap.
+  * @returns the traceable wrapper (or the value itself when not applicable).
+  */
+  trace(value) {
+    return getTraceable(this.ctx, value);
+  }
+  /**
+  * Wrap a callback so calls trace `this` and arguments to this context.
+  *
+  * @param callback — the function to wrap.
+  * @returns a proxy delegating to `callback` with traced values.
+  */
+  bind(callback) {
+    return new Proxy(callback, {
+      apply: (target, thisArg, args) => {
+        return Reflect.apply(target, this.trace(thisArg), args.map((arg) => this.trace(arg)));
+      },
+      construct: (target, args, newTarget) => {
+        return Reflect.construct(target, args.map((arg) => this.trace(arg)), newTarget);
+      }
+    });
+  }
+};
+var Service = class Service2 {
+  ctx;
+  /** Symbol key of an instance method run after construction (class plugins). */
+  static init = symbols.init;
+  /** Symbol key of the availability predicate passed to `ctx.provide()`. */
+  static check = symbols.check;
+  /** Symbol key of the call body making a service callable (e.g. `ctx.logger()`). */
+  static invoke = symbols.invoke;
+  /** Symbol key of the phantom intercept-metadata type parameter. */
+  static metadata = symbols.metadata;
+  /** Symbol key of the helper deriving an extended service instance. */
+  static extend = symbols.extend;
+  /** Symbol key of the tracker metadata used for context tracing. */
+  static tracker = symbols.tracker;
+  /** Symbol key of the intercept-metadata merge hook below. */
+  static mergeIntercept = symbols.mergeIntercept;
+  /** Symbol key of the intercept-metadata resolution helper below. */
+  static resolveIntercept = symbols.resolveIntercept;
+  /** The service name this instance is registered under. */
+  name;
+  /**
+  * Register this instance as `name` in the current context.
+  *
+  * Calls `ctx.reflect.provide(name, this, this[Service.check])`, so the
+  * service is unregistered automatically when the owning fiber unloads.
+  * Services with a `[Service.invoke]` body return a callable instance.
+  *
+  * @param ctx — the context to register in (stored as `this.ctx`).
+  * @param name — the service name; defaults to the static `provide` field.
+  */
+  constructor(ctx, name2) {
+    this.ctx = ctx;
+    name2 ??= this.constructor["provide"];
+    let self = this;
+    const tracker = {
+      associate: name2,
+      property: "ctx"
+    };
+    if (self[symbols.invoke]) self = createCallable(name2, joinPrototype(Object.getPrototypeOf(this), Function.prototype), tracker);
+    self.ctx = ctx;
+    self.name = name2;
+    defineProperty(self, symbols.tracker, tracker);
+    self.ctx.reflect.provide(name2, self, this[symbols.check]);
+    return self;
+  }
+  [symbols.filter](ctx) {
+    return ctx[symbols.isolate][this.name] === this.ctx[symbols.isolate][this.name];
+  }
+  [symbols.extend](props) {
+    let self;
+    if (this[Service2.invoke]) self = createCallable(this.name, this, this[symbols.tracker]);
+    else self = Object.create(this);
+    return Object.assign(self, props);
+  }
+  /**
+  * Merge intercept metadata values, lowest precedence first.
+  *
+  * Override to customize merging; the default is a shallow `Object.assign`.
+  *
+  * @param values — the metadata values in increasing precedence.
+  * @returns the merged metadata.
+  */
+  [symbols.mergeIntercept](...values) {
+    return Object.assign({}, ...values);
+  }
+  /**
+  * Resolve the intercept metadata visible to the current caller.
+  *
+  * The metadata injected by the fiber that admits the access applies first,
+  * then intercepts added by ancestor contexts, closest to the root first.
+  * The values are combined with `[Service.mergeIntercept]`.
+  *
+  * @returns the merged metadata.
+  */
+  [symbols.resolveIntercept]() {
+    const values = [];
+    let intercept = this.ctx[Context.intercept];
+    while (this.name in intercept) {
+      if (Object.hasOwn(intercept, this.name)) values.unshift(intercept[this.name]);
+      intercept = Object.getPrototypeOf(intercept);
+    }
+    const value = locate(this[symbols.caller] ?? this.ctx, this.name)?.fiber?.inject[this.name];
+    if (!isNullable(value)) values.unshift(value);
+    return (this[symbols.mergeIntercept] ?? Service2.prototype[symbols.mergeIntercept]).apply(this, values);
+  }
+  static [Symbol.hasInstance](instance) {
+    if (!instance) return false;
+    let constructor = instance.constructor;
+    while (constructor) {
+      constructor = constructor.prototype?.constructor;
+      if (constructor === this) return true;
+      constructor &&= Object.getPrototypeOf(constructor);
+    }
+    return false;
+  }
+};
+var defaultFormatters = {
+  s: (value) => String(value),
+  d: (value) => Math.trunc(Number(value)),
+  i: (value) => Math.trunc(Number(value)),
+  f: (value) => Number(value),
+  o: (value) => JSON.stringify(value),
+  O: (value) => JSON.stringify(value),
+  c: () => "",
+  C: (value, exporter, message) => {
+    return Logger.color(exporter, Logger.code(message.name, exporter.colors), value);
+  }
+};
+function isAggregateError(error) {
+  return error instanceof Error && Array.isArray(error["errors"]);
+}
+var Logger = class {
+  service;
+  static color(exporter, code, value, decoration = "") {
+    if (!exporter.colors) return "" + value;
+    return `\x1B[3${code < 8 ? code : "8;5;" + code}${exporter.colors >= 2 ? decoration : ""}m${value}\x1B[0m`;
+  }
+  static code(name2, level) {
+    let hash = 0;
+    for (let i = 0; i < name2.length; i++) {
+      hash = (hash << 3) - hash + name2.charCodeAt(i) + 13;
+      hash |= 0;
+    }
+    const colors = !level ? [] : level >= 2 ? c256 : c16;
+    return colors[Math.abs(hash) % colors.length];
+  }
+  static format(exporter, message) {
+    const args = message.args.slice();
+    if (args[0] instanceof Error) {
+      args[0] = args[0].stack || args[0].message;
+      args.unshift("%s");
+    } else if (typeof args[0] !== "string") args.unshift("%o");
+    let format = args.shift();
+    format = format.replace(/%([a-zA-Z%])/g, (match, char) => {
+      if (match === "%%") return "%";
+      const formatter = exporter.formatters?.[char] ?? defaultFormatters[char];
+      if (typeof formatter === "function") return formatter(args.shift(), exporter, message);
+      return match;
+    });
+    const oFormatter = exporter.formatters?.o ?? defaultFormatters.o;
+    for (let arg of args) {
+      if (typeof arg === "object" && arg) arg = oFormatter(arg, exporter, message);
+      format += " " + arg;
+    }
+    const { maxLength = 10240 } = exporter;
+    return format.split(/\r?\n/g).map((line) => {
+      return line.slice(0, maxLength) + (line.length > maxLength ? "..." : "");
+    }).join("\n");
+  }
+  constructor(options, service) {
+    this.service = service;
+    Object.assign(this, options);
+    this.error = this._method("error", 0);
+    this.info = this._method("info", 2);
+    this.warn = this._method("warn", 1);
+    this.debug = this._method("debug", 3);
+  }
+  _method(type, level) {
+    return (...args) => {
+      if (args.length === 1 && args[0] instanceof Error) {
+        if (args[0].cause) this[type](args[0].cause);
+        else if (isAggregateError(args[0]) && args[0].errors.length) {
+          args[0].errors.forEach((error) => this[type](error));
+          return;
+        }
+      }
+      const sn = ++this.service._snMessage;
+      const ts = Date.now();
+      for (const exporter of this.service.exporters.values()) {
+        if ((exporter.levels?.[this.name] ?? exporter.levels?.default ?? this.level ?? 2) < level) continue;
+        const message = {
+          sn,
+          ts,
+          type,
+          level,
+          name: this.name,
+          ...this.meta,
+          args
+        };
+        exporter.export(message);
+      }
+    };
+  }
+};
+var c16 = [
+  6,
+  2,
+  3,
+  4,
+  5,
+  1
+];
+var c256 = [
+  20,
+  21,
+  26,
+  27,
+  32,
+  33,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  56,
+  57,
+  62,
+  63,
+  68,
+  69,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  92,
+  93,
+  98,
+  99,
+  112,
+  113,
+  129,
+  134,
+  135,
+  148,
+  149,
+  160,
+  161,
+  162,
+  163,
+  164,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171,
+  172,
+  173,
+  178,
+  179,
+  184,
+  185,
+  196,
+  197,
+  198,
+  199,
+  200,
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  207,
+  208,
+  209,
+  214,
+  215,
+  220,
+  221
+];
+var LoggerService = class LoggerService2 {
+  bufferSize = 1e3;
+  buffer = [];
+  ctx;
+  _snMessage = 0;
+  _snExporter = 0;
+  exporters = /* @__PURE__ */ new Map();
+  constructor(ctx) {
+    const tracker = {
+      property: "ctx",
+      noShadow: true
+    };
+    const self = createCallable("logger", joinPrototype(Object.getPrototypeOf(this), Function.prototype), tracker);
+    Object.assign(self, this);
+    self.ctx = ctx;
+    defineProperty(self, symbols.tracker, tracker);
+    self.exporter({
+      colors: 3,
+      export: (message) => {
+        self.buffer.push(message);
+        const overflow = self.buffer.length - self.bufferSize;
+        if (overflow === 1) self.buffer.shift();
+        else if (overflow > 1) self.buffer.splice(0, overflow);
+      }
+    });
+    return self;
+  }
+  /**
+  * Register an exporter and dispose it with the current fiber.
+  *
+  * @param exporter — the sink that receives structured log messages.
+  * @returns a disposer that removes the exporter.
+  */
+  exporter(exporter) {
+    return this.ctx.effect(() => {
+      const id = ++this._snExporter;
+      this.exporters.set(id, exporter);
+      return () => this.exporters.delete(id);
+    }, "ctx.logger.exporter()");
+  }
+  [symbols.invoke](name2) {
+    const caller = this[symbols.caller];
+    const config = Service.prototype[Service.resolveIntercept].call(this);
+    const fiber = (caller ?? this.ctx).fiber;
+    name2 ??= config.name;
+    name2 ??= hyphenate(fiber.name);
+    return new Logger({
+      name: name2,
+      level: config.level,
+      meta: { fiber: new WeakRef(fiber) }
+    }, this);
+  }
+  static {
+    for (const type of [
+      "error",
+      "info",
+      "warn",
+      "debug"
+    ]) LoggerService2.prototype[type] = function(...args) {
+      return this()[type](...args);
+    };
   }
 };
 function isApplicable(object) {
@@ -6402,7 +6678,7 @@ function Inject(name2, config) {
       }
       value.inject[name2] = config;
     } else if (decorator.kind === "method") {
-      const inject2 = (value[symbols.metadata] ??= {}).inject ??= /* @__PURE__ */ Object.create(null);
+      const inject2 = (value[symbols.decorator] ??= {}).inject ??= /* @__PURE__ */ Object.create(null);
       inject2[name2] = config;
       decorator.addInitializer(function() {
         const property = this[symbols.tracker]?.property;
@@ -6564,13 +6840,15 @@ var RegistryService = class {
   }
 };
 var Context = class Context2 {
+  /** Symbol key of the root context: `ctx[Context.root]` is the application's root context, shared by every child context. */
+  static root = symbols.root;
   /** Symbol key under which a disposer exposes its {@link EffectMeta} diagnostics tree. */
   static effect = symbols.effect;
   /** Symbol key for a context's listener filter, consulted on every event dispatch. */
   static filter = symbols.filter;
-  /** Symbol key of the isolation map (see the `Context[symbols.isolate]` property). */
+  /** Symbol key of the isolation map: `ctx[Context.isolate]` maps each service name to its scope label. */
   static isolate = symbols.isolate;
-  /** Symbol key of the intercept map (see the `Context[symbols.intercept]` property). */
+  /** Symbol key of the intercept map: `ctx[Context.intercept]` maps each service name to its intercept metadata. */
   static intercept = symbols.intercept;
   /**
   * Returns true for Cordis context proxies and context prototypes.
@@ -6593,7 +6871,7 @@ var Context = class Context2 {
     this[symbols.isolate] = /* @__PURE__ */ Object.create(null);
     this[symbols.intercept] = /* @__PURE__ */ Object.create(null);
     const self = new Proxy(this, ReflectService.handler);
-    this.root = self;
+    this[symbols.root] = self;
     this.baseUrl = void 0;
     this.fiber = new Fiber(self, {}, /* @__PURE__ */ Object.create(null), null, () => []);
     this.reflect = new ReflectService(self);
@@ -6629,6 +6907,9 @@ var Context = class Context2 {
   * resolve against the new label instead of the parent's, so a different
   * implementation can be provided without affecting the parent scope.
   * Passing the same `label` to two `isolate()` calls joins their scopes.
+  * The returned context and plugins started below it never fall back to the
+  * enclosing plugin's injected `name`, even when `label` equals the parent's
+  * label; until a provider in the new scope supplies `name`, reading it throws.
   *
   * @param name — the service name to isolate.
   * @param label — scope label to join; defaults to a fresh unique symbol.
@@ -6645,92 +6926,628 @@ var Context = class Context2 {
     return this.extend({ [symbols.intercept]: intercept });
   }
 };
-var Service = class Service2 {
-  ctx;
-  /** Symbol key of an instance method run after construction (class plugins). */
-  static init = symbols.init;
-  /** Symbol key of the availability predicate passed to `ctx.provide()`. */
-  static check = symbols.check;
-  /** Symbol key of the phantom intercept-config type parameter. */
-  static config = symbols.config;
-  /** Symbol key of the call body making a service callable (e.g. `ctx.logger()`). */
-  static invoke = symbols.invoke;
-  /** Symbol key of the helper deriving an extended service instance. */
-  static extend = symbols.extend;
-  /** Symbol key of the tracker metadata used for context tracing. */
-  static tracker = symbols.tracker;
-  /** Symbol key of the intercept-config resolution helper below. */
-  static resolveConfig = symbols.resolveConfig;
-  /** The service name this instance is registered under. */
-  name;
+
+// node_modules/@deepseek-ai/dsh-util-values/lib/index.js
+var SIMPLE_ESCAPES = {
+  '"': '"',
+  "\\": "\\",
+  "/": "/",
+  b: "\b",
+  f: "\f",
+  n: "\n",
+  r: "\r",
+  t: "	"
+};
+var CONTENT_ESCAPE = /[\\\u0000-\u001f]/u;
+function isWhitespace(c) {
+  return c === " " || c === "\n" || c === "\r" || c === "	";
+}
+function isHex(c) {
+  return c >= "0" && c <= "9" || c >= "a" && c <= "f" || c >= "A" && c <= "F";
+}
+var PartialArguments = class PartialArguments2 {
+  /** The view of a call with no arguments available. */
+  static EMPTY = PartialArguments2.fromObject({});
   /**
-  * Register this instance as `name` in the current context.
-  *
-  * Calls `ctx.reflect.provide(name, this, this[Service.check])`, so the
-  * service is unregistered automatically when the owning fiber unloads.
-  * Services with a `[Service.invoke]` body return a callable instance.
-  *
-  * @param ctx — the context to register in (stored as `this.ctx`).
-  * @param name — the service name; defaults to the static `provide` field.
+  * View finished argument text without scanning it until a reader asks.
+  * @param text - the complete argument JSON text.
+  * @returns a sealed view.
   */
-  constructor(ctx, name2) {
-    this.ctx = ctx;
-    name2 ??= this.constructor["provide"];
-    let self = this;
-    const tracker = {
-      associate: name2,
-      property: "ctx"
+  static fromText(text) {
+    const view = new PartialArguments2();
+    view.append(text);
+    view.sealed = true;
+    return view;
+  }
+  /**
+  * View an already parsed argument payload, such as a PTC dispatch object.
+  * @param value - the parsed argument value.
+  * @returns a sealed view; a non-object payload has no fields.
+  */
+  static fromObject(value) {
+    const view = new PartialArguments2();
+    view.object = typeof value === "object" && value !== null && !Array.isArray(value) ? value : {};
+    view.sealed = true;
+    return view;
+  }
+  /**
+  * The source: text so far or a parsed object, plus whether it can still grow.
+  * These are the only enumerable fields, so two views over the same source
+  * compare equal structurally however far each has been read.
+  */
+  chunks = [];
+  object;
+  sealed = false;
+  #ends = [];
+  #size = 0;
+  #consumed = 0;
+  #mode = "root";
+  #escape = false;
+  #keyStart = 0;
+  #keyEscaped = false;
+  #key = "";
+  #current = null;
+  #nestedEnds = [];
+  #nestedInString = false;
+  #invalidAt;
+  #invalidValue = false;
+  #entries = /* @__PURE__ */ new Map();
+  #order = [];
+  #reads = /* @__PURE__ */ new Map();
+  /** Whether this view rejects further appends; does not scan text or register reads. */
+  get isSealed() {
+    return this.sealed;
+  }
+  /** Whether indexing or a content read found invalid JSON; unread value contents are not validated. */
+  get invalid() {
+    this.scan();
+    return this.#mode === "invalid" || this.#invalidValue;
+  }
+  /**
+  * Retain streamed argument text without scanning or comparing observed answers.
+  * @param fragment - the text following every fragment appended before.
+  */
+  append(fragment) {
+    if (this.sealed) throw new Error("PartialArguments: cannot append to a sealed view");
+    if (fragment.length === 0) return;
+    this.chunks.push(fragment);
+    this.#size += fragment.length;
+    this.#ends.push(this.#size);
+  }
+  /**
+  * Reconcile a streamed prefix with authoritative complete text without joining the fragments.
+  * @param text - the final argument text, which replaces missing or conflicting deltas.
+  * @returns this view sealed with its caches retained when every character matches; otherwise a new sealed view.
+  */
+  settle(text) {
+    if (this.object !== void 0 || text.length !== this.#size) return PartialArguments2.fromText(text);
+    let offset = 0;
+    for (const chunk of this.chunks) {
+      if (!text.startsWith(chunk, offset)) return PartialArguments2.fromText(text);
+      offset += chunk.length;
+    }
+    this.chunks = text.length === 0 ? [] : [text];
+    this.#ends = text.length === 0 ? [] : [text.length];
+    this.sealed = true;
+    return this;
+  }
+  /**
+  * Compare observed answers and advance their publication baseline. Unread views remain unscanned.
+  * @returns whether any observed answer changed since its first read or the preceding refresh.
+  */
+  refresh() {
+    if (this.#reads.size === 0) return false;
+    this.scan();
+    let changed = false;
+    let completions = false;
+    for (const read of this.#reads.values()) {
+      if (read.completion) {
+        completions = true;
+        continue;
+      }
+      changed = this.refreshRead(read) || changed;
+    }
+    if (completions) {
+      for (const read of this.#reads.values()) if (read.completion) changed = this.refreshRead(read) || changed;
+    }
+    if (this.sealed) this.#reads.clear();
+    return changed;
+  }
+  refreshRead(read) {
+    const now = read.answer();
+    if (Object.is(now, read.last)) return false;
+    read.last = now;
+    return true;
+  }
+  /**
+  * Check whether no further fields can arrive.
+  * @returns whether the outer object closed, indexing failed, or the view is sealed; unread values are not validated.
+  */
+  closed() {
+    return this.remember("closed", "", () => this.closedNow());
+  }
+  /**
+  * List discovered fields in first-appearance order.
+  * @returns top-level keys seen so far, in first-appearance order.
+  */
+  keys() {
+    return this.remember("keys", "", () => this.keysNow(), (keys) => keys.length);
+  }
+  /**
+  * Check whether a top-level field has appeared.
+  * @param key - argument name.
+  * @returns whether the field has appeared (a string opened or another value began).
+  */
+  has(key) {
+    return this.remember("has", key, () => this.hasNow(key));
+  }
+  /**
+  * Check whether a field's closing delimiter has arrived, without validating its contents.
+  * @param key - argument name.
+  * @returns whether its delimiter arrived and no content reader has reported an error for this value.
+  */
+  complete(key) {
+    return this.remember("complete", key, () => this.completeNow(key));
+  }
+  /**
+  * Read string length without materializing its text.
+  * @param key - argument name.
+  * @param options - change granularity for a streaming string.
+  * @returns decoded UTF-16 length of the string field so far; undefined when absent or not a string.
+  */
+  stringLength(key, options) {
+    const step = Math.max(1, Math.floor(options?.step ?? 1));
+    const offset = options?.offset ?? 0;
+    return this.remember(`length:${step}:${offset}`, key, () => this.lengthNow(key), (length) => length === void 0 ? void 0 : Math.ceil((length + offset) / step));
+  }
+  /**
+  * Check a string against a decoded UTF-16 length limit without materializing it.
+  * @param key - argument name.
+  * @param maxLength - decoded UTF-16 limit, floored to at least zero.
+  * @returns whether the string is longer than the limit; false when absent or not a string.
+  */
+  stringExceeds(key, maxLength) {
+    const limit = Math.max(0, Math.floor(maxLength));
+    return this.remember(`exceeds:${limit}`, key, () => (this.lengthNow(key, limit + 1) ?? 0) > limit);
+  }
+  /**
+  * Read a decoded string, including a streaming prefix.
+  * @param key - argument name.
+  * @returns the string field's decoded text so far; undefined when absent or not a string.
+  */
+  text(key) {
+    return this.remember("text", key, () => this.textNow(key));
+  }
+  /**
+  * Read at most the first decoded UTF-16 units of a string.
+  * @param key - argument name.
+  * @param maxLength - maximum decoded UTF-16 length, floored to at least one.
+  * @returns the bounded string prefix; undefined when absent or not a string.
+  */
+  textPrefix(key, maxLength) {
+    const limit = Math.max(1, Math.floor(maxLength));
+    return this.remember(`prefix:${limit}`, key, () => this.textPrefixNow(key, limit));
+  }
+  /**
+  * Read a completed non-string argument.
+  * @param key - argument name.
+  * @returns the parsed non-string value once it closed; undefined while open, absent, or a string.
+  */
+  value(key) {
+    return this.remember("value", key, () => this.valueNow(key));
+  }
+  /** Answer a question and, on a streaming view, remember it for change detection. */
+  remember(kind, key, read, comparison) {
+    this.scan();
+    const result = read();
+    if (!this.sealed) {
+      const id = `${kind}/${key}`;
+      if (!this.#reads.has(id)) this.#reads.set(id, {
+        completion: kind === "complete",
+        answer: comparison === void 0 ? read : () => comparison(read()),
+        last: comparison === void 0 ? result : comparison(result)
+      });
+    }
+    return result;
+  }
+  closedNow() {
+    return this.sealed || this.#mode === "closed" || this.#mode === "invalid";
+  }
+  keysNow() {
+    return this.object === void 0 ? this.#order : Object.keys(this.object);
+  }
+  hasNow(key) {
+    return this.object === void 0 ? this.#entries.has(key) : Object.hasOwn(this.object, key);
+  }
+  completeNow(key) {
+    if (this.object !== void 0) return Object.hasOwn(this.object, key);
+    const entry = this.#entries.get(key);
+    return entry !== void 0 && entry.end >= 0 && (entry.kind === "string" ? entry.invalidAt === void 0 : !entry.invalid);
+  }
+  lengthNow(key, limit = Number.POSITIVE_INFINITY) {
+    if (this.object !== void 0) {
+      const field = Object.hasOwn(this.object, key) ? this.object[key] : void 0;
+      return typeof field === "string" ? field.length : void 0;
+    }
+    const entry = this.#entries.get(key);
+    if (entry?.kind !== "string") return void 0;
+    if (entry.text !== void 0 && entry.text.at === entry.end) return entry.text.length;
+    const read = entry.length ??= {
+      at: entry.start,
+      length: 0,
+      text: ""
     };
-    if (self[symbols.invoke]) self = createCallable(name2, joinPrototype(Object.getPrototypeOf(this), Function.prototype), tracker);
-    self.ctx = ctx;
-    self.name = name2;
-    defineProperty(self, symbols.tracker, tracker);
-    self.ctx.reflect.provide(name2, self, this[symbols.check]);
-    return self;
+    this.readString(entry, read, limit, false);
+    return read.length;
   }
-  [symbols.filter](ctx) {
-    return ctx[symbols.isolate][this.name] === this.ctx[symbols.isolate][this.name];
-  }
-  [symbols.extend](props) {
-    let self;
-    if (this[Service2.invoke]) self = createCallable(this.name, this, this[symbols.tracker]);
-    else self = Object.create(this);
-    return Object.assign(self, props);
-  }
-  /**
-  * Merge intercept config from ancestors with optional base and head values.
-  *
-  * Entries added closer to the root apply first; `base` is prepended and
-  * `head` appended. Uses `Config.merge` when the service declares one,
-  * otherwise a shallow `Object.assign`.
-  *
-  * @param base — lowest-precedence config merged before all intercepts.
-  * @param head — highest-precedence config merged after all intercepts.
-  * @returns the merged config.
-  */
-  [symbols.resolveConfig](base, head) {
-    let intercept = this.ctx[Context.intercept];
-    const configs = [];
-    while (this.name in intercept) {
-      if (Object.hasOwn(intercept, this.name)) configs.unshift(intercept[this.name]);
-      intercept = Object.getPrototypeOf(intercept);
+  textNow(key) {
+    if (this.object !== void 0) {
+      const field = Object.hasOwn(this.object, key) ? this.object[key] : void 0;
+      return typeof field === "string" ? field : void 0;
     }
-    if (base) configs.unshift(base);
-    if (head) configs.push(head);
-    if (this["Config"]?.merge) return this["Config"].merge(...configs);
-    else return Object.assign({}, ...configs);
-  }
-  static [Symbol.hasInstance](instance) {
-    if (!instance) return false;
-    let constructor = instance.constructor;
-    while (constructor) {
-      constructor = constructor.prototype?.constructor;
-      if (constructor === this) return true;
-      constructor &&= Object.getPrototypeOf(constructor);
+    const entry = this.#entries.get(key);
+    if (entry?.kind !== "string") return void 0;
+    if (entry.text === void 0 && entry.end >= 0 && entry.needsDecoding && entry.invalidAt === void 0) {
+      let text;
+      try {
+        text = JSON.parse(`"${this.slice(entry.start, entry.end)}"`);
+      } catch (_error) {
+      }
+      if (text !== void 0) entry.text = {
+        at: entry.end,
+        length: text.length,
+        text
+      };
     }
-    return false;
+    const read = entry.text ??= {
+      at: entry.start,
+      length: 0,
+      text: ""
+    };
+    this.readString(entry, read, Number.POSITIVE_INFINITY, true);
+    return read.text;
+  }
+  textPrefixNow(key, maxLength) {
+    if (this.object !== void 0) {
+      const field = Object.hasOwn(this.object, key) ? this.object[key] : void 0;
+      return typeof field === "string" ? field.slice(0, maxLength) : void 0;
+    }
+    const entry = this.#entries.get(key);
+    if (entry?.kind !== "string") return void 0;
+    const prefixes = entry.prefixes ??= /* @__PURE__ */ new Map();
+    let read = prefixes.get(maxLength);
+    if (read === void 0) {
+      read = {
+        at: entry.start,
+        length: 0,
+        text: ""
+      };
+      prefixes.set(maxLength, read);
+    }
+    this.readString(entry, read, maxLength, true);
+    return read.text;
+  }
+  valueNow(key) {
+    if (this.object !== void 0) {
+      if (!Object.hasOwn(this.object, key)) return void 0;
+      const field = this.object[key];
+      return typeof field === "string" ? void 0 : field;
+    }
+    const entry = this.#entries.get(key);
+    if (entry?.kind !== "value" || entry.end < 0 || entry.invalid) return void 0;
+    if (entry.parsed === void 0) try {
+      entry.parsed = JSON.parse(this.slice(entry.start, entry.end));
+    } catch (_error) {
+      entry.invalid = true;
+      this.#invalidValue = true;
+    }
+    return entry.parsed;
+  }
+  chunkAt(at) {
+    let low = 0;
+    let high = this.#ends.length;
+    while (low < high) {
+      const mid = low + high >>> 1;
+      if (this.#ends[mid] <= at) low = mid + 1;
+      else high = mid;
+    }
+    return low;
+  }
+  /** Materialize only a requested range, never the cumulative source. */
+  slice(start, end) {
+    if (start >= end) return "";
+    const first = this.chunkAt(start);
+    const last = this.chunkAt(end - 1);
+    const base = first === 0 ? 0 : this.#ends[first - 1];
+    if (first === last) return this.chunks[first].slice(start - base, end - base);
+    const parts = [this.chunks[first].slice(start - base)];
+    for (let i = first + 1; i < last; i++) parts.push(this.chunks[i]);
+    parts.push(this.chunks[last].slice(0, end - this.#ends[last - 1]));
+    return parts.join("");
+  }
+  readString(entry, read, limit, materialize) {
+    const end = Math.min(entry.end < 0 ? this.#consumed : entry.end, entry.invalidAt ?? Number.POSITIVE_INFINITY, this.#invalidAt ?? Number.POSITIVE_INFINITY);
+    if (!entry.needsDecoding) {
+      const length = Math.min(end - read.at, limit - read.length);
+      if (length <= 0) return;
+      if (materialize) read.text += this.slice(read.at, read.at + length);
+      read.at += length;
+      read.length += length;
+      return;
+    }
+    let chunkIndex = this.chunkAt(read.at);
+    while (read.at < end && read.length < limit) {
+      const base = chunkIndex === 0 ? 0 : this.#ends[chunkIndex - 1];
+      const chunk = this.chunks[chunkIndex];
+      const remaining = chunk.slice(read.at - base, Math.min(chunk.length, end - base));
+      const boundary = remaining.search(CONTENT_ESCAPE);
+      const length = Math.min(boundary < 0 ? remaining.length : boundary, limit - read.length);
+      if (length > 0) {
+        if (materialize) read.text += remaining.slice(0, length);
+        read.at += length;
+        read.length += length;
+        if (read.at === base + chunk.length) chunkIndex++;
+        continue;
+      }
+      const type = remaining.length > 1 ? remaining[1] : read.at + 1 < end ? this.chunks[chunkIndex + 1][0] : void 0;
+      let decoded;
+      let width = 2;
+      if (remaining[0] === "\\" && type === void 0 && entry.end < 0) return;
+      if (remaining[0] === "\\" && type === "u") {
+        const hex = this.slice(read.at + 2, Math.min(end, read.at + 6));
+        let valid = true;
+        for (let i = 0; i < hex.length; i++) if (!isHex(hex[i])) valid = false;
+        if (valid) {
+          if (hex.length < 4 && entry.end < 0) return;
+          if (hex.length === 4) decoded = String.fromCharCode(Number.parseInt(hex, 16));
+        }
+        width = 6;
+      } else if (remaining[0] === "\\" && type !== void 0) decoded = SIMPLE_ESCAPES[type];
+      if (decoded === void 0) {
+        entry.invalidAt = read.at;
+        this.#invalidValue = true;
+        return;
+      }
+      if (materialize) read.text += decoded;
+      read.length++;
+      read.at += width;
+      while (chunkIndex < this.chunks.length && read.at >= this.#ends[chunkIndex]) chunkIndex++;
+    }
+  }
+  /** Locate new field ranges without decoding or parsing their contents. */
+  scan() {
+    if (this.object !== void 0 || this.#consumed === this.#size) return;
+    for (let i = this.chunkAt(this.#consumed); i < this.chunks.length && this.#invalidAt === void 0; i++) {
+      const pending = this.chunks[i];
+      const base = i === 0 ? 0 : this.#ends[i - 1];
+      for (let index = this.#consumed - base; index < pending.length && this.#mode !== "invalid"; index++) {
+        if (this.#mode === "string" || this.#mode === "nested" && this.#nestedInString) {
+          const end = this.stringBoundary(pending, index);
+          this.#consumed += end - index;
+          index = end;
+          if (index === pending.length) break;
+        }
+        this.step(pending[index], this.#consumed);
+        this.#consumed++;
+      }
+    }
+  }
+  /** Only raw quotes and their preceding backslash runs can terminate a string. */
+  stringBoundary(fragment, start) {
+    let at = start;
+    while (true) {
+      const quote = fragment.indexOf('"', at);
+      const end = quote < 0 ? fragment.length : quote;
+      if (this.#mode === "string") {
+        const entry = this.#current;
+        if (!entry.needsDecoding && CONTENT_ESCAPE.test(fragment.slice(at, end))) entry.needsDecoding = true;
+      }
+      let slashStart = end;
+      while (slashStart > at && fragment[slashStart - 1] === "\\") slashStart--;
+      const escaped = (end - slashStart) % 2 === 1 !== (slashStart === at && this.#escape);
+      this.#escape = quote < 0 && escaped;
+      if (quote < 0 || !escaped) return end;
+      at = quote + 1;
+    }
+  }
+  step(c, at) {
+    switch (this.#mode) {
+      case "root":
+        if (isWhitespace(c)) return;
+        if (c === "{") {
+          this.#mode = "key-or-end";
+          return;
+        }
+        this.fail();
+        return;
+      case "key-or-end":
+        if (isWhitespace(c)) return;
+        if (c === "}") {
+          this.#mode = "closed";
+          return;
+        }
+        if (c === '"') {
+          this.beginKey(at);
+          return;
+        }
+        this.fail();
+        return;
+      case "key-only":
+        if (isWhitespace(c)) return;
+        if (c === '"') {
+          this.beginKey(at);
+          return;
+        }
+        this.fail();
+        return;
+      case "key":
+        this.stepKey(c, at);
+        return;
+      case "colon":
+        if (isWhitespace(c)) return;
+        if (c === ":") {
+          this.#mode = "value";
+          return;
+        }
+        this.fail();
+        return;
+      case "value":
+        this.beginValue(c, at);
+        return;
+      case "string": {
+        const entry = this.#current;
+        entry.end = at;
+        this.#current = null;
+        this.#mode = "comma-or-end";
+        return;
+      }
+      case "scalar":
+        this.stepScalar(c, at);
+        return;
+      case "nested":
+        this.stepNested(c, at);
+        return;
+      case "comma-or-end":
+        if (isWhitespace(c)) return;
+        if (c === ",") {
+          this.#mode = "key-only";
+          return;
+        }
+        if (c === "}") {
+          this.#mode = "closed";
+          return;
+        }
+        this.fail();
+        return;
+      case "closed":
+        if (isWhitespace(c)) return;
+        this.fail();
+        return;
+      /* v8 ignore next 2 -- scan() stops stepping once the view is invalid. */
+      case "invalid":
+        return;
+      /* v8 ignore next 2 -- Every scanner mode has a handler above. */
+      default:
+        assertNever(this.#mode);
+    }
+  }
+  fail() {
+    this.#invalidAt = this.#consumed;
+    this.#mode = "invalid";
+    this.#current = null;
+  }
+  beginKey(at) {
+    this.#mode = "key";
+    this.#keyStart = at + 1;
+    this.#keyEscaped = false;
+    this.#escape = false;
+  }
+  stepKey(c, at) {
+    if (c < " ") {
+      this.fail();
+      return;
+    }
+    if (this.#escape) {
+      this.#escape = false;
+      return;
+    }
+    if (c === "\\") {
+      this.#escape = true;
+      this.#keyEscaped = true;
+      return;
+    }
+    if (c !== '"') return;
+    const raw = this.slice(this.#keyStart, at);
+    if (this.#keyEscaped) try {
+      this.#key = JSON.parse(`"${raw}"`);
+    } catch (_error) {
+      this.fail();
+      return;
+    }
+    else this.#key = raw;
+    this.#mode = "colon";
+  }
+  open(entry) {
+    if (!this.#entries.has(this.#key)) this.#order.push(this.#key);
+    this.#entries.set(this.#key, entry);
+    this.#current = entry;
+  }
+  beginValue(c, at) {
+    if (isWhitespace(c)) return;
+    if (c === '"') {
+      this.open({
+        kind: "string",
+        start: at + 1,
+        end: -1,
+        needsDecoding: false,
+        invalidAt: void 0,
+        length: void 0,
+        text: void 0,
+        prefixes: void 0
+      });
+      this.#escape = false;
+      this.#mode = "string";
+      return;
+    }
+    if (c === "}" || c === "," || c === ":" || c === "]") {
+      this.fail();
+      return;
+    }
+    this.open({
+      kind: "value",
+      start: at,
+      end: -1,
+      parsed: void 0,
+      invalid: false
+    });
+    if (c === "{" || c === "[") {
+      this.#mode = "nested";
+      this.#nestedEnds = [c === "{" ? "}" : "]"];
+      this.#nestedInString = false;
+      this.#escape = false;
+      return;
+    }
+    this.#mode = "scalar";
+  }
+  stepScalar(c, at) {
+    if (c !== "," && c !== "}" && !isWhitespace(c)) return;
+    this.closeValue(at);
+    this.#mode = c === "," ? "key-only" : c === "}" ? "closed" : "comma-or-end";
+  }
+  stepNested(c, at) {
+    if (this.#nestedInString) {
+      this.#nestedInString = false;
+      return;
+    }
+    if (c === '"') {
+      this.#nestedInString = true;
+      return;
+    }
+    if (c === "{" || c === "[") {
+      this.#nestedEnds.push(c === "{" ? "}" : "]");
+      return;
+    }
+    if (c === "}" || c === "]") {
+      if (this.#nestedEnds.pop() !== c) {
+        this.fail();
+        return;
+      }
+      if (this.#nestedEnds.length === 0) {
+        this.closeValue(at + 1);
+        this.#mode = "comma-or-end";
+      }
+    }
+  }
+  closeValue(end) {
+    const entry = this.#current;
+    entry.end = end;
+    this.#current = null;
   }
 };
+function assertNever(value, context) {
+  const rendered = JSON.stringify(value) ?? String(value);
+  throw new Error(`unreachable variant${context ? ` in ${context}` : ""}: ${rendered}`);
+}
 
 // node_modules/@deepseek-ai/dsh-typert-protocol/lib/index.js
 var TYPERT_REMOTE_SEGMENT_PATTERN = /^[A-Za-z0-9_$.-]+$/;
@@ -6765,8 +7582,8 @@ var TypertRemoteService = class extends Service {
   }
 };
 function provideInvocationAccessor(ctx) {
-  if (Object.hasOwn(ctx.root.reflect.props, "invocation")) return;
-  ctx.root.accessor("invocation", { get: () => void 0 });
+  if (Object.hasOwn(ctx[Context.root].reflect.props, "invocation")) return;
+  ctx[Context.root].accessor("invocation", { get: () => void 0 });
 }
 function Remote(methodExportOrOptions, context) {
   if (typeof methodExportOrOptions === "string") {
@@ -6812,8 +7629,8 @@ function readRemoteMethodDescriptor(prototype) {
   if (property === void 0) return void 0;
   const descriptor = property.value;
   if (descriptor === null || typeof descriptor !== "object") throw new TypeError("typert-protocol: Remote method descriptor must be an object");
-  const version = Reflect.get(descriptor, "version");
-  if (version !== 1) throw new TypeError(`typert-protocol: unsupported Remote method descriptor version ${String(version)}`);
+  const version2 = Reflect.get(descriptor, "version");
+  if (version2 !== 1) throw new TypeError(`typert-protocol: unsupported Remote method descriptor version ${String(version2)}`);
   const methods = Reflect.get(descriptor, "methods");
   if (!Array.isArray(methods)) throw new TypeError("typert-protocol: Remote method descriptor methods must be an array");
   return descriptor;
@@ -6859,14 +7676,22 @@ function validateName(subject, value) {
 }
 
 // src/brand.ts
-var _vote_dec, _writeTableRow_dec, _insertFormRow_dec, _webLink_dec, _openDesktopUpdate_dec, _downloadDesktopUpdate_dec, _desktopUpdate_dec, _updatePlugin_dec, _saveServer_dec, _testServer_dec, _serverSettings_dec, _doctor_dec, _login_dec, _overview_dec, _turnWrites_dec, _kbDoc_dec, _setChecklist_dec, _checklists_dec, _board_dec, _workbenchData_dec, _unbindApp_dec, _bindApp_dec, _appBindings_dec, _setSubscription_dec, _center_dec, _disableApp_dec, _enableApp_dec, _availableApps_dec, _apps_dec, _brand_dec, _a, _init;
-var DshEEClientService = class extends (_a = TypertRemoteService, _brand_dec = [Remote], _apps_dec = [Remote], _availableApps_dec = [Remote], _enableApp_dec = [Remote], _disableApp_dec = [Remote], _center_dec = [Remote], _setSubscription_dec = [Remote], _appBindings_dec = [Remote], _bindApp_dec = [Remote], _unbindApp_dec = [Remote], _workbenchData_dec = [Remote], _board_dec = [Remote], _checklists_dec = [Remote], _setChecklist_dec = [Remote], _kbDoc_dec = [Remote], _turnWrites_dec = [Remote], _overview_dec = [Remote], _login_dec = [Remote], _doctor_dec = [Remote], _serverSettings_dec = [Remote], _testServer_dec = [Remote], _saveServer_dec = [Remote], _updatePlugin_dec = [Remote], _desktopUpdate_dec = [Remote], _downloadDesktopUpdate_dec = [Remote], _openDesktopUpdate_dec = [Remote], _webLink_dec = [Remote], _insertFormRow_dec = [Remote], _writeTableRow_dec = [Remote], _vote_dec = [Remote], _a) {
+function remoteContext(ctx) {
+  const host = ctx;
+  if (host[Context.root]) return host;
+  return host.extend({ [Context.root]: ctx.root });
+}
+var _vote_dec, _writeTableRow_dec, _insertFormRow_dec, _webLink_dec, _openDesktopUpdate_dec, _downloadDesktopUpdate_dec, _desktopUpdate_dec, _updatePlugin_dec, _saveServer_dec, _testServer_dec, _serverSettings_dec, _doctor_dec, _logout_dec, _login_dec, _overview_dec, _turnWrites_dec, _kbDoc_dec, _setChecklist_dec, _checklists_dec, _board_dec, _workbenchData_dec, _unbindApp_dec, _bindApp_dec, _appBindings_dec, _setSubscription_dec, _center_dec, _disableApp_dec, _enableApp_dec, _availableApps_dec, _apps_dec, _brand_dec, _home_dec, _a, _init;
+var DshEEClientService = class extends (_a = TypertRemoteService, _home_dec = [Remote], _brand_dec = [Remote], _apps_dec = [Remote], _availableApps_dec = [Remote], _enableApp_dec = [Remote], _disableApp_dec = [Remote], _center_dec = [Remote], _setSubscription_dec = [Remote], _appBindings_dec = [Remote], _bindApp_dec = [Remote], _unbindApp_dec = [Remote], _workbenchData_dec = [Remote], _board_dec = [Remote], _checklists_dec = [Remote], _setChecklist_dec = [Remote], _kbDoc_dec = [Remote], _turnWrites_dec = [Remote], _overview_dec = [Remote], _login_dec = [Remote], _logout_dec = [Remote], _doctor_dec = [Remote], _serverSettings_dec = [Remote], _testServer_dec = [Remote], _saveServer_dec = [Remote], _updatePlugin_dec = [Remote], _desktopUpdate_dec = [Remote], _downloadDesktopUpdate_dec = [Remote], _openDesktopUpdate_dec = [Remote], _webLink_dec = [Remote], _insertFormRow_dec = [Remote], _writeTableRow_dec = [Remote], _vote_dec = [Remote], _a) {
   constructor(ctx, actions) {
-    super(ctx, "dshEE");
+    super(remoteContext(ctx), "dshEE");
     this.actions = actions;
     __runInitializers(_init, 5, this);
   }
   actions;
+  async home(request) {
+    return this.actions.home(request);
+  }
   async brand() {
     return this.actions.readBrand();
   }
@@ -6921,6 +7746,9 @@ var DshEEClientService = class extends (_a = TypertRemoteService, _brand_dec = [
   async login() {
     return this.actions.login();
   }
+  async logout(request) {
+    return this.actions.logout(typeof request?.sessionId === "string" ? request.sessionId : "");
+  }
   async doctor() {
     return this.actions.doctor();
   }
@@ -6959,6 +7787,7 @@ var DshEEClientService = class extends (_a = TypertRemoteService, _brand_dec = [
   }
 };
 _init = __decoratorStart(_a);
+__decorateElement(_init, 1, "home", _home_dec, DshEEClientService);
 __decorateElement(_init, 1, "brand", _brand_dec, DshEEClientService);
 __decorateElement(_init, 1, "apps", _apps_dec, DshEEClientService);
 __decorateElement(_init, 1, "availableApps", _availableApps_dec, DshEEClientService);
@@ -6977,6 +7806,7 @@ __decorateElement(_init, 1, "kbDoc", _kbDoc_dec, DshEEClientService);
 __decorateElement(_init, 1, "turnWrites", _turnWrites_dec, DshEEClientService);
 __decorateElement(_init, 1, "overview", _overview_dec, DshEEClientService);
 __decorateElement(_init, 1, "login", _login_dec, DshEEClientService);
+__decorateElement(_init, 1, "logout", _logout_dec, DshEEClientService);
 __decorateElement(_init, 1, "doctor", _doctor_dec, DshEEClientService);
 __decorateElement(_init, 1, "serverSettings", _serverSettings_dec, DshEEClientService);
 __decorateElement(_init, 1, "testServer", _testServer_dec, DshEEClientService);
@@ -7011,6 +7841,17 @@ async function bridgeJson(bridge, name2, args) {
   if (typeof text !== "string") throw new Error(t("overview.toolNoJson"));
   return JSON.parse(text);
 }
+async function readMemberDepartments(bridge) {
+  if (!bridge.hasTool("ee_stats")) throw new Error("当前设备无权读取部门统计");
+  const stats = await bridgeJson(bridge, "ee_stats", { action: "query", days: 1 });
+  if (!Array.isArray(stats?.departments)) throw new Error("部门统计暂不可用");
+  const names = /* @__PURE__ */ new Set();
+  for (const row of stats.departments) {
+    const name2 = typeof row?.department === "string" ? row.department.trim() : "";
+    if (name2 && typeof row?.users === "number" && row.users > 0) names.add(name2);
+  }
+  return [...names].sort((a, b) => a.localeCompare(b, "zh-CN"));
+}
 async function readEnterpriseOverview(config, http, bridge, desktopUpdate) {
   const me = await http.json("/api/dsh/whoami");
   const [usage, modelList, doctor] = await Promise.all([
@@ -7024,6 +7865,8 @@ async function readEnterpriseOverview(config, http, bridge, desktopUpdate) {
     models: modelList?.data?.map((model) => model.id) ?? [],
     default_model: doctor?.default_model,
     version: config.version,
+    home_protocol: 1,
+    home_base: config.base,
     latest_version: doctor?.connect_version,
     desktop_update: desktopUpdate?.status()
   };
@@ -7031,9 +7874,9 @@ async function readEnterpriseOverview(config, http, bridge, desktopUpdate) {
 
 // src/server-settings.ts
 import fs4 from "node:fs";
-import path6 from "node:path";
+import path5 from "node:path";
 function serverSettingsPath() {
-  return path6.join(dshHome(), "dsh-ee", "server.json");
+  return path5.join(dshHome(), "dsh-ee", "server.json");
 }
 function normalizeBase(input) {
   const raw = String(input ?? "").trim().replace(/\/+$/, "");
@@ -7059,7 +7902,7 @@ function writeBaseOverride(base) {
     fs4.rmSync(file, { force: true });
     return;
   }
-  fs4.mkdirSync(path6.dirname(file), { recursive: true, mode: 448 });
+  fs4.mkdirSync(path5.dirname(file), { recursive: true, mode: 448 });
   fs4.writeFileSync(file, `${JSON.stringify({ base }, null, 2)}
 `, { mode: 384 });
 }
@@ -7183,8 +8026,8 @@ async function updateConnect(ctx, config, http) {
 
 // src/upload.ts
 import fs5 from "node:fs";
-import os4 from "node:os";
-import path7 from "node:path";
+import os3 from "node:os";
+import path6 from "node:path";
 var MAX_BYTES = 100 * 1024 * 1024;
 function fail(text) {
   return { content: [{ type: "text", text }], isError: true };
@@ -7192,7 +8035,7 @@ function fail(text) {
 async function uploadPackage(http, args) {
   const raw = String(args.path ?? "").trim();
   if (!raw) return fail(t("upload.missingPath"));
-  const file = path7.resolve(raw.startsWith("~") ? path7.join(os4.homedir(), raw.slice(1)) : raw);
+  const file = path6.resolve(raw.startsWith("~") ? path6.join(os3.homedir(), raw.slice(1)) : raw);
   if (!/\.(tgz|tar\.gz)$/i.test(file)) return fail(t("upload.notTarball"));
   let stat2;
   try {
@@ -7220,9 +8063,9 @@ async function uploadPackage(http, args) {
 
 // src/app-bindings.ts
 import fs6 from "node:fs";
-import path8 from "node:path";
+import path7 from "node:path";
 var AppBindings = class {
-  constructor(file = path8.join(dshHome(), "dsh-ee", "apps.json")) {
+  constructor(file = path7.join(dshHome(), "dsh-ee", "apps.json")) {
     this.file = file;
   }
   file;
@@ -7268,7 +8111,7 @@ var AppBindings = class {
     }
   }
   write(bindings) {
-    fs6.mkdirSync(path8.dirname(this.file), { recursive: true, mode: 448 });
+    fs6.mkdirSync(path7.dirname(this.file), { recursive: true, mode: 448 });
     const temp = `${this.file}.${process.pid}.${++this.sequence}.tmp`;
     try {
       fs6.writeFileSync(temp, JSON.stringify({ version: 1, bindings }, null, 2) + "\n", { mode: 384 });
@@ -7322,8 +8165,8 @@ async function exchangeWebLink(base, http, url) {
 
 // src/workbench-host.ts
 import fs7 from "node:fs";
-import path9 from "node:path";
-import { createHash as createHash4 } from "node:crypto";
+import path8 from "node:path";
+import { createHash as createHash3 } from "node:crypto";
 
 // src/workbench.ts
 var checklistKey = (pane, widget) => `${pane}:${widget}`;
@@ -7462,7 +8305,7 @@ async function verifyCitations(tools, blocks) {
   let results;
   if (tools?.hasTool(kbTool("verify"))) {
     try {
-      const value = toolValue(await tools.callTool(kbTool("verify"), { citations: all.map(({ doc, version, from, to, quote }) => ({ doc, version, from, to, quote })) }));
+      const value = toolValue(await tools.callTool(kbTool("verify"), { citations: all.map(({ doc, version: version2, from, to, quote }) => ({ doc, version: version2, from, to, quote })) }));
       if (Array.isArray(value?.results)) results = value.results;
     } catch {
     }
@@ -7491,8 +8334,8 @@ var safeName2 = /^[A-Za-z0-9_-]{1,80}$/;
 function sessionFile(dir, app, sessionId) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(app) || app.length > 48) throw new Error(t("workbenchHost.invalidAppName"));
   if (typeof sessionId !== "string" || !sessionId) throw new Error(t("workbenchHost.invalidSessionId"));
-  const session = safeName2.test(sessionId) ? sessionId : createHash4("sha256").update(sessionId).digest("hex").slice(0, 32);
-  return path9.join(dir, `${app}--${session}.json`);
+  const session = safeName2.test(sessionId) ? sessionId : createHash3("sha256").update(sessionId).digest("hex").slice(0, 32);
+  return path8.join(dir, `${app}--${session}.json`);
 }
 function writeAtomic(dir, file, value, sequence) {
   fs7.mkdirSync(dir, { recursive: true, mode: 448 });
@@ -7505,7 +8348,7 @@ function writeAtomic(dir, file, value, sequence) {
   }
 }
 var BoardStore = class {
-  constructor(dir = path9.join(dshHome(), "dsh-ee", "boards")) {
+  constructor(dir = path8.join(dshHome(), "dsh-ee", "boards")) {
     this.dir = dir;
   }
   dir;
@@ -7531,7 +8374,7 @@ var BoardStore = class {
 };
 var maxChecked = 100;
 var ChecklistStore = class {
-  constructor(dir = path9.join(dshHome(), "dsh-ee", "checklists")) {
+  constructor(dir = path8.join(dshHome(), "dsh-ee", "checklists")) {
     this.dir = dir;
   }
   dir;
@@ -7665,13 +8508,13 @@ function registerWorkbenchTool(ctx, deps) {
 
 // src/local-mcp.ts
 import fs8 from "node:fs";
-import path10 from "node:path";
+import path9 from "node:path";
 var PACKAGE_RE = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;
 var VERSION_RE = /^[0-9A-Za-z][0-9A-Za-z.+_-]*$/;
 var EXTENSION_ID_RE = /^[a-z0-9][a-z0-9._-]{0,40}\/[a-z0-9][a-z0-9._-]{0,60}$/;
 var SERVER_NAME_RE = /^[A-Za-z0-9_-]{1,32}$/;
 function localMcpStorePath() {
-  return path10.join(dshHome(), "dsh-ee", "local-mcp.json");
+  return path9.join(dshHome(), "dsh-ee", "local-mcp.json");
 }
 function parsePackageSpec(raw) {
   const text = String(raw ?? "").trim();
@@ -7680,10 +8523,10 @@ function parsePackageSpec(raw) {
   const at = text.lastIndexOf("@");
   const hasVersion = at > 0;
   const pkg = hasVersion ? text.slice(0, at) : text;
-  const version = hasVersion ? text.slice(at + 1) : "";
+  const version2 = hasVersion ? text.slice(at + 1) : "";
   if (!PACKAGE_RE.test(pkg)) return { error: t("localMcp.invalidPackage", { pkg }) };
-  if (hasVersion && !VERSION_RE.test(version)) return { error: t("localMcp.invalidVersion", { version }) };
-  return { package: pkg, version };
+  if (hasVersion && !VERSION_RE.test(version2)) return { error: t("localMcp.invalidVersion", { version: version2 }) };
+  return { package: pkg, version: version2 };
 }
 function parseExtensionId(raw) {
   const text = String(raw ?? "").trim();
@@ -7757,7 +8600,7 @@ function readLocalExtensions(file = localMcpStorePath()) {
   }
 }
 function writeLocalExtensions(extensions, file = localMcpStorePath()) {
-  fs8.mkdirSync(path10.dirname(file), { recursive: true, mode: 448 });
+  fs8.mkdirSync(path9.dirname(file), { recursive: true, mode: 448 });
   const tmp = `${file}.tmp`;
   fs8.writeFileSync(tmp, `${JSON.stringify({ version: 1, extensions }, null, 2)}
 `, { mode: 384 });
@@ -8050,7 +8893,7 @@ function registerLocalMcpCommand(ctx, local) {
 
 // src/mirrors.ts
 import fs9 from "node:fs";
-import path11 from "node:path";
+import path10 from "node:path";
 var xml = (value) => value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]);
 var DependencyMirrors = class {
   dir;
@@ -8058,7 +8901,7 @@ var DependencyMirrors = class {
   disposed = false;
   constructor(ctx) {
     const profile = ctx.get("profileContext")?.dir;
-    this.dir = path11.join(typeof profile === "string" && profile ? profile : dshHome(), "dsh-ee");
+    this.dir = path10.join(typeof profile === "string" && profile ? profile : dshHome(), "dsh-ee");
   }
   hosts() {
     return [...this.active].map(([kind, value]) => ({ kind, host: value.host }));
@@ -8067,7 +8910,7 @@ var DependencyMirrors = class {
     if (mirrors === void 0 || this.disposed) return;
     for (const kind of ["pypi", "maven"]) {
       const mirror = mirrors[kind];
-      const file = path11.join(this.dir, kind === "pypi" ? "pip.conf" : "settings.xml");
+      const file = path10.join(this.dir, kind === "pypi" ? "pip.conf" : "settings.xml");
       if (!mirror?.url) {
         fs9.rmSync(file, { force: true });
         this.restore(kind);
@@ -8133,6 +8976,292 @@ ${mirror.username ? `  <servers><server><id>dsh-ee-mirror</id><username>${xml(mi
   }
 };
 
+// src/desktop-update.ts
+import { execFile as execFile2 } from "node:child_process";
+import { createHash as createHash4, randomUUID as randomUUID2 } from "node:crypto";
+import { createReadStream, createWriteStream } from "node:fs";
+import { mkdir, mkdtemp, rename, rm, stat } from "node:fs/promises";
+import os4 from "node:os";
+import path11 from "node:path";
+function normalizeSha512(expected) {
+  const raw = expected.trim().replace(/^sha512:/i, "").replace(/\s+/g, "");
+  if (!raw) return null;
+  const b64 = Buffer.from(raw, "base64");
+  if (b64.length === 64 && b64.toString("base64").replace(/=+$/, "") === raw.replace(/=+$/, "")) {
+    return b64;
+  }
+  if (/^[0-9a-fA-F]{128}$/.test(raw)) {
+    return Buffer.from(raw, "hex");
+  }
+  return null;
+}
+function safeFileName(file) {
+  const base = path11.basename(file);
+  if (!base || base === "." || base === "..") return "dsh-installer";
+  return base;
+}
+function safeVersionDir(version2) {
+  const cleaned = version2.trim().replace(/[^a-zA-Z0-9._-]+/g, "_");
+  return cleaned && cleaned !== "." && cleaned !== ".." ? cleaned : "latest";
+}
+async function fileMatchesSha512(filePath, expected) {
+  try {
+    const info = await stat(filePath);
+    if (!info.isFile()) return null;
+    const hash = createHash4("sha512");
+    await new Promise((resolve, reject) => {
+      const stream = createReadStream(filePath);
+      stream.on("data", (chunk) => hash.update(chunk));
+      stream.on("end", resolve);
+      stream.on("error", reject);
+    });
+    return hash.digest().equals(expected) ? info.size : null;
+  } catch {
+    return null;
+  }
+}
+async function resolveNonOverwritingPath(dir, fileName) {
+  const ext = path11.extname(fileName);
+  const stem = ext ? fileName.slice(0, -ext.length) : fileName;
+  for (let i = 0; i < 100; i++) {
+    const candidate = path11.join(dir, i === 0 ? fileName : `${stem}-${i + 1}${ext}`);
+    try {
+      await stat(candidate);
+    } catch {
+      return candidate;
+    }
+  }
+  return path11.join(dir, `${stem}-${randomUUID2()}${ext}`);
+}
+var DesktopUpdateManager = class {
+  constructor(config, http, options = {}) {
+    this.config = config;
+    this.http = http;
+    const platform = options.platform ?? process.platform;
+    const arch = options.arch ?? process.arch;
+    this.target = detectDesktopTarget(platform, arch);
+    this.currentVersion = detectDesktopVersion(options.versions, options.env);
+    this.downloadsDir = options.downloadsDir ?? path11.join(os4.homedir(), "Downloads");
+    this.openFileImpl = options.openFile ?? ((filePath) => {
+      if (platform === "darwin") execFile2("open", ["-R", filePath], () => {
+      });
+      else if (platform === "win32") execFile2("explorer", [`/select,${filePath}`], () => {
+      });
+      else execFile2("xdg-open", [path11.dirname(filePath)], () => {
+      });
+    });
+  }
+  config;
+  http;
+  target;
+  currentVersion;
+  downloadsDir;
+  openFileImpl;
+  mode = "off";
+  note = "";
+  available;
+  downloadState = "idle";
+  downloaded = 0;
+  total = 0;
+  localPath;
+  error;
+  downloadedKey = "";
+  activeDownload = null;
+  releaseKey(rel) {
+    return rel ? `${rel.target}:${rel.version}:${rel.sha512}:${rel.file}` : "";
+  }
+  isUpdateAvailable(rel) {
+    if (!rel || this.mode === "off") return false;
+    if (!this.currentVersion) return false;
+    return compareVersions(rel.version, this.currentVersion) > 0;
+  }
+  applyCatalog(catalog) {
+    if (!catalog || catalog.mode === "off") {
+      this.mode = "off";
+      this.note = "";
+      this.available = void 0;
+      return;
+    }
+    this.mode = catalog.mode === "auto_download" ? "auto_download" : "notify";
+    this.note = (catalog.note ?? "").trim();
+    const next = this.target ? catalog.releases?.[this.target] : void 0;
+    const prevKey = this.releaseKey(this.available);
+    const nextKey = this.releaseKey(next);
+    this.available = next;
+    if (prevKey !== nextKey && this.downloadedKey !== nextKey && !this.activeDownload) {
+      this.downloadState = "idle";
+      this.downloaded = 0;
+      this.total = next?.size ?? 0;
+      this.localPath = void 0;
+      this.error = void 0;
+    }
+    if (this.mode === "auto_download" && this.isUpdateAvailable(this.available) && this.downloadedKey !== nextKey && !this.activeDownload) {
+      void this.download().catch(() => void 0);
+    }
+  }
+  status() {
+    const updateAvailable = this.isUpdateAvailable(this.available);
+    return {
+      mode: this.mode,
+      note: this.note,
+      target: this.target,
+      currentVersion: this.currentVersion,
+      available: this.available,
+      updateAvailable,
+      downloadState: this.downloadState,
+      downloaded: this.downloaded,
+      total: this.total || this.available?.size || 0,
+      localPath: this.localPath,
+      error: this.error,
+      downloadPageUrl: `${this.config.base}/dsh`
+    };
+  }
+  async download() {
+    if (this.activeDownload) return this.activeDownload;
+    const rel = this.available;
+    if (!rel) {
+      this.downloadState = "error";
+      this.error = t("desktopUpdate.noRelease");
+      return this.status();
+    }
+    const key = this.releaseKey(rel);
+    if (this.downloadedKey === key && this.localPath) {
+      try {
+        await stat(this.localPath);
+        this.downloadState = "ready";
+        return this.status();
+      } catch {
+      }
+    }
+    const task = this.runDownload(rel, key).finally(() => {
+      this.activeDownload = null;
+    });
+    this.activeDownload = task;
+    return task;
+  }
+  async runDownload(rel, key) {
+    this.downloadState = "downloading";
+    this.downloaded = 0;
+    this.total = rel.size || 0;
+    this.error = void 0;
+    const fileName = safeFileName(rel.file);
+    let targetDir = path11.join(this.downloadsDir, "dsh-ee-updates", safeVersionDir(rel.version));
+    try {
+      await mkdir(targetDir, { recursive: true, mode: 448 });
+    } catch {
+      targetDir = await mkdtemp(path11.join(os4.tmpdir(), "dsh-ee-updates-"));
+    }
+    const expected = normalizeSha512(rel.sha512);
+    if (expected) {
+      const existingPath = path11.join(targetDir, fileName);
+      const existingSize = await fileMatchesSha512(existingPath, expected);
+      if (existingSize !== null) {
+        this.localPath = existingPath;
+        this.downloadedKey = key;
+        this.downloaded = existingSize;
+        this.total = existingSize;
+        this.downloadState = "ready";
+        this.error = void 0;
+        return this.status();
+      }
+    }
+    const finalPath = await resolveNonOverwritingPath(targetDir, fileName);
+    const partPath = path11.join(targetDir, `.dsh-${randomUUID2()}.part`);
+    try {
+      const dlPath = `/dl/${encodeURIComponent(rel.target)}/${encodeURIComponent(rel.file)}`;
+      const response = await this.http.fetch(dlPath, {}, 0);
+      if (!response.ok || !response.body) {
+        throw new Error(t("desktopUpdate.httpFailed", { status: response.status }));
+      }
+      const headerLen = Number(response.headers.get("content-length") || 0);
+      if (headerLen > 0) this.total = headerLen;
+      const hash = createHash4("sha512");
+      const out = createWriteStream(partPath, { flags: "wx", mode: 384 });
+      let streamErr = null;
+      out.on("error", (err) => {
+        streamErr = err;
+      });
+      const reader = response.body.getReader();
+      try {
+        while (true) {
+          if (streamErr) throw streamErr;
+          const { done, value } = await reader.read();
+          if (done) break;
+          if (!value?.byteLength) continue;
+          if (streamErr) throw streamErr;
+          hash.update(value);
+          this.downloaded += value.byteLength;
+          if (!out.write(value)) {
+            await new Promise((resolve, reject) => {
+              if (streamErr) return reject(streamErr);
+              const onDrain = () => {
+                out.off("error", onErr);
+                resolve();
+              };
+              const onErr = (err) => {
+                out.off("drain", onDrain);
+                reject(err);
+              };
+              out.once("drain", onDrain);
+              out.once("error", onErr);
+            });
+          }
+        }
+        if (streamErr) throw streamErr;
+        await new Promise((resolve, reject) => {
+          if (streamErr) return reject(streamErr);
+          const onFinish = () => {
+            out.off("error", onErr);
+            resolve();
+          };
+          const onErr = (err) => {
+            out.off("finish", onFinish);
+            reject(err);
+          };
+          out.once("finish", onFinish);
+          out.once("error", onErr);
+          out.end();
+        });
+      } catch (err) {
+        out.destroy();
+        throw err;
+      }
+      if (expected) {
+        const actual = hash.digest();
+        if (!actual.equals(expected)) {
+          throw new Error(t("desktopUpdate.checksumMismatch"));
+        }
+      }
+      await rename(partPath, finalPath);
+      this.localPath = finalPath;
+      this.downloadedKey = key;
+      this.downloadState = "ready";
+      this.error = void 0;
+      return this.status();
+    } catch (err) {
+      await rm(partPath, { force: true }).catch(() => void 0);
+      this.downloadState = "error";
+      this.error = err instanceof Error ? err.message : String(err);
+      return this.status();
+    }
+  }
+  async openInstaller() {
+    if (!this.localPath) {
+      return { ok: false, message: t("desktopUpdate.notDownloaded") };
+    }
+    try {
+      await stat(this.localPath);
+    } catch {
+      this.downloadState = "idle";
+      this.localPath = void 0;
+      this.downloadedKey = "";
+      return { ok: false, message: t("desktopUpdate.fileMissing") };
+    }
+    this.openFileImpl(this.localPath);
+    return { ok: true, path: this.localPath, message: t("desktopUpdate.opened", { path: this.localPath }) };
+  }
+};
+
 // src/index.ts
 var name = "dsh-ee-connect";
 var inject = {
@@ -8175,8 +9304,10 @@ function apply(ctx, input) {
     if (current?.value) await tokens.syncNpmrc(current.value).catch(() => false);
     let skills;
     const commands = registerCommands(ctx, config, tokens, async () => {
-      bridge.wake();
-      await Promise.all([bridge.sync().catch(() => void 0), skills?.refreshNow()]);
+      await Promise.all([bridge.restart().catch(() => void 0), skills?.refreshNow()]);
+    }, () => {
+      bridge.stop();
+      skills?.clear();
     });
     registerLocalMcpCommand(ctx, localMcp);
     const appBindings = new AppBindings();
@@ -8188,6 +9319,7 @@ function apply(ctx, input) {
       return skills = loaded;
     });
     registerBrand(ctx, {
+      home: (request) => homeRequest(http, config.base, request, () => readMemberDepartments(bridge)),
       readBrand: async () => (await skillsReady).readBrand(),
       readApps: async () => (await skillsReady).readApps(),
       readAvailableApps: async () => (await skillsReady).readAvailableApps(),
@@ -8243,8 +9375,20 @@ function apply(ctx, input) {
         base: config.base,
         writes: writes.between(String(request?.sessionId ?? ""), Number(request?.from), request?.to == null ? void 0 : Number(request.to))
       }),
-      readOverview: () => readEnterpriseOverview(config, http, bridge, desktopUpdate).catch((error) => ({ failure: overviewFailure(config, error) })),
+      readOverview: async () => {
+        const session = await commands.sessionId();
+        const signedOut = { failure: overviewFailure(config, new Error("HTTP 401")) };
+        if (!session) return signedOut;
+        try {
+          const data = await readEnterpriseOverview(config, http, bridge, desktopUpdate);
+          if (await commands.sessionId() !== session) return signedOut;
+          return { ...data, logout_session: session };
+        } catch (error) {
+          return { failure: overviewFailure(config, error) };
+        }
+      },
       login: () => commands.login(),
+      logout: (sessionId) => commands.logout(sessionId),
       doctor: () => runLocalDoctor(ctx, config, tokens, http, bridge, appBindings, mirrors, desktopUpdate),
       serverSettings: async () => server.read(),
       testServer: (request) => server.test(request?.base),

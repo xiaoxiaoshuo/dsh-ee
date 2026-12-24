@@ -269,6 +269,7 @@ func (c *Client) Lookup(ctx context.Context, openID string) (*User, error) {
 
 type Directory struct {
 	Departments map[string]string
+	Parents     map[string]string
 	Users       []User
 }
 
@@ -311,7 +312,7 @@ func (c *Client) Directory(ctx context.Context) (*Directory, error) {
 	if err != nil {
 		return nil, err
 	}
-	out := &Directory{Departments: map[string]string{"0": ""}, Users: []User{}}
+	out := &Directory{Departments: map[string]string{"0": ""}, Parents: map[string]string{}, Users: []User{}}
 	departments := []string{"0"}
 	seenDepartments := map[string]bool{"0": true}
 	seenUsers := map[string]bool{}
@@ -347,6 +348,7 @@ func (c *Client) Directory(ctx context.Context) (*Directory, error) {
 				}
 				seenDepartments[child.ID] = true
 				out.Departments[child.ID] = child.Name
+				out.Parents[child.ID] = dept
 				departments = append(departments, child.ID)
 			}
 			if !children.HasMore || children.PageToken == "" {

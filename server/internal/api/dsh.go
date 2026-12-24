@@ -442,6 +442,7 @@ func (s *Server) userCatalog(ctx context.Context, v viewer) (*dshCatalog, error)
 
 // GET /api/dsh/whoami：/ee-status 显示当前账号、令牌范围与设备信息。
 func (s *Server) handleDshWhoami(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "private, no-store")
 	p, ok := s.dshPrincipal(w, r)
 	if !ok {
 		return
@@ -452,7 +453,9 @@ func (s *Server) handleDshWhoami(w http.ResponseWriter, r *http.Request) {
 	}
 	sort.Strings(scopes)
 	writeJSON(w, http.StatusOK, map[string]any{
-		"username": p.User.Username, "department": p.User.Department, "scopes": scopes,
+		"username": p.User.Username, "display_name": p.User.DisplayName, "department": p.User.Department, "scopes": scopes,
+		"home_manager": p.Access.Has(rbac.SettingsManage),
+		"home_admin":   p.ClientKind == store.ClientKindDSH && p.Account != nil && p.Account.Has(rbac.SettingsManage),
 		"token_prefix": p.Prefix, "expires_at": p.ExpiresAt, "client_name": p.Client, "client_kind": p.ClientKind, "legacy": p.Legacy,
 		"legacy_scopes_restricted": s.opts.RestrictLegacyTokenScopes,
 		"agent":                    s.agentOn(r.Context(), p), "admin_live": p.AdminLive, "admin_until": p.AdminUntil,

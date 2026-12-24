@@ -25,6 +25,15 @@ function fakeHost(options: { send?: (text: string) => Promise<any>; current?: st
   return { ctx, sent };
 }
 
+test("首屏分流把本次原问题发一次，不能被示例问题替换", async () => {
+  const { ctx, sent } = fakeHost({ current: "hero" });
+  const target: string[] = [];
+  const launcher = createLauncher(ctx, { bind: async (_, id) => { target.push(id); } });
+  await launcher.launchHero(app, "核对本月报销单\n只检查重复发票");
+  assert.deepEqual(sent, ["/expense\n核对本月报销单\n只检查重复发票"]);
+  assert.deepEqual(target, ["hero"]);
+});
+
 test("首屏启动在当前会话发消息后记下绑定", async () => {
   const { ctx, sent } = fakeHost({ current: "hero" });
   const bound: string[] = [];

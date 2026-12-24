@@ -27,14 +27,7 @@ test("http resolves credentials per request and invalidates revoked token", asyn
 });
 
 test("Desktop 宿主上报版本，CLI 上报 cli", () => {
-  assert.equal(dshHost({}), "cli");
-  assert.equal(dshHost({ electron: "44.7.0" }), "desktop/44.7.0");
-  const previous = process.env.DSH_DESKTOP_VERSION;
-  process.env.DSH_DESKTOP_VERSION = "0.2.1-rc.5";
-  try {
-    assert.equal(dshHost({ electron: "44.7.0" }), "desktop/0.2.1-rc.5");
-  } finally {
-    if (previous === undefined) delete process.env.DSH_DESKTOP_VERSION;
-    else process.env.DSH_DESKTOP_VERSION = previous;
-  }
+  assert.equal(dshHost({}, "win32", "x64", {}, "web"), "cli");
+  assert.equal(dshHost({ electron: "44.7.0" }, "linux", "x64", {}), "desktop/44.7.0");
+  assert.equal(dshHost({ electron: "44.7.0" }, "win32", "x64", { DSH_DESKTOP_VERSION: "0.2.1-rc.5" }), "desktop/0.2.1-rc.5/win-x64");
 });

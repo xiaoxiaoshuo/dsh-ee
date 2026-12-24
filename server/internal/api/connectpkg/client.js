@@ -28,7 +28,7 @@ __export(client_exports, {
   inject: () => inject
 });
 module.exports = __toCommonJS(client_exports);
-var import_react6 = require("react");
+var import_react9 = require("react");
 
 // src/i18n/zh.ts
 var zh = {
@@ -312,7 +312,43 @@ var zh = {
     invalidKind: "能力类型不合法"
   },
   // apps-view.ts：企业应用侧栏/首屏横排/「查看更多」浮层/进行中
+  accountMenu: {
+    title: "账号菜单",
+    settings: "设置",
+    feedback: "意见反馈",
+    info: "企业账号信息",
+    logout: "退出企业登录",
+    login: "登录企业账号",
+    account: "企业账号",
+    confirm: "确认退出企业登录？",
+    message: "将退出本机的企业账号「{{name}}」。重新登录后才能使用企业应用和企业模型。已有会话会保留。",
+    cancel: "取消",
+    submit: "确认退出",
+    working: "正在退出…",
+    failed: "未能确认退出结果，请检查企业连接后重试。",
+    changed: "企业账号或服务地址已变化，请核对后再操作。",
+    pending: "正在处理另一次登录或退出，请稍后再试。",
+    noSession: "当前插件需要在会话中退出。请打开一个会话后重试，或使用 /ee-logout。",
+    noFeedback: "反馈表单暂不可用，请检查客户端设置。",
+    name: "姓名",
+    status: "连接状态",
+    plugin: "接入插件",
+    signedOut: "尚未登录"
+  },
   appsView: {
+    manager: "管理者",
+    employee: "普通员工",
+    managerMode: "管理模式",
+    employeeMode: "员工模式",
+    online: "dsh-ee 在线",
+    offline: "dsh-ee 离线",
+    unavailable: "dsh-ee 连接异常",
+    more: "查看更多",
+    leads: "CRM 待核线索",
+    portalLinks: "企业后台入口",
+    adminPortal: "dsh-ee 后台",
+    knowledgePortal: "知识库",
+    knowledgeGaps: "（{{count}} 缺口）",
     startersTitle: "从示例问题开始",
     confirmDisable: "确认停用",
     disable: "停用",
@@ -908,7 +944,43 @@ var en = {
     invalidKind: "Invalid capability type"
   },
   // apps-view.ts：企业应用侧栏/首屏横排/「查看更多」浮层/进行中
+  accountMenu: {
+    title: "Account menu",
+    settings: "Settings",
+    feedback: "Feedback",
+    info: "Enterprise account details",
+    logout: "Sign out of enterprise",
+    login: "Sign in to enterprise",
+    account: "Enterprise account",
+    confirm: "Sign out of enterprise?",
+    message: "This signs {{name}} out on this device. Sign in again to use enterprise apps and models. Existing conversations will stay.",
+    cancel: "Cancel",
+    submit: "Sign out",
+    working: "Signing out…",
+    failed: "Could not confirm sign-out. Check the enterprise connection and try again.",
+    changed: "The account or server has changed. Check it before continuing.",
+    pending: "Another sign-in or sign-out is in progress. Try again later.",
+    noSession: "This plugin version needs a conversation. Open one and try again or run /ee-logout.",
+    noFeedback: "The feedback form is unavailable. Check the client settings.",
+    name: "Name",
+    status: "Connection",
+    plugin: "Connector",
+    signedOut: "Signed out"
+  },
   appsView: {
+    manager: "Manager",
+    employee: "Employee",
+    managerMode: "Admin mode",
+    employeeMode: "Employee mode",
+    online: "dsh-ee online",
+    offline: "dsh-ee offline",
+    unavailable: "dsh-ee unavailable",
+    more: "View more",
+    leads: "CRM leads to review",
+    portalLinks: "Company portal",
+    adminPortal: "dsh-ee admin",
+    knowledgePortal: "Knowledge",
+    knowledgeGaps: " ({{count}} gaps)",
     startersTitle: "Start from an example question",
     confirmDisable: "Confirm disable",
     disable: "Disable",
@@ -1504,7 +1576,43 @@ var es = {
     invalidKind: "El tipo de capacidad no es válido"
   },
   // apps-view.ts：企业应用侧栏/首屏横排/「查看更多」浮层/进行中
+  accountMenu: {
+    title: "Menú de cuenta",
+    settings: "Configuración",
+    feedback: "Comentarios",
+    info: "Datos de la cuenta de empresa",
+    logout: "Cerrar sesión de empresa",
+    login: "Iniciar sesión de empresa",
+    account: "Cuenta de empresa",
+    confirm: "¿Cerrar sesión de empresa?",
+    message: "Se cerrará la sesión de {{name}} en este dispositivo. Vuelve a iniciar sesión para usar aplicaciones y modelos de la empresa. Se conservarán las conversaciones.",
+    cancel: "Cancelar",
+    submit: "Cerrar sesión",
+    working: "Cerrando sesión…",
+    failed: "No se pudo confirmar el cierre. Comprueba la conexión e inténtalo de nuevo.",
+    changed: "La cuenta o el servidor ha cambiado. Compruébalo antes de continuar.",
+    pending: "Otra sesión se está iniciando o cerrando. Inténtalo más tarde.",
+    noSession: "Esta versión requiere una conversación. Abre una e inténtalo de nuevo o usa /ee-logout.",
+    noFeedback: "El formulario de comentarios no está disponible. Comprueba la configuración del cliente.",
+    name: "Nombre",
+    status: "Conexión",
+    plugin: "Conector",
+    signedOut: "Sin sesión"
+  },
   appsView: {
+    manager: "Responsable",
+    employee: "Empleado",
+    managerMode: "Modo de gestión",
+    employeeMode: "Modo empleado",
+    online: "dsh-ee en línea",
+    offline: "dsh-ee sin conexión",
+    unavailable: "dsh-ee no disponible",
+    more: "Ver más",
+    leads: "Clientes potenciales del CRM por revisar",
+    portalLinks: "Portal de la empresa",
+    adminPortal: "Admin. dsh-ee",
+    knowledgePortal: "Biblioteca",
+    knowledgeGaps: " ({{count}} pendientes)",
     startersTitle: "Empieza con una pregunta de ejemplo",
     confirmDisable: "Confirmar deshabilitación",
     disable: "Deshabilitar",
@@ -2100,7 +2208,43 @@ var pt = {
     invalidKind: "Tipo de capacidade inválido"
   },
   // apps-view.ts: barra lateral de aplicativos da empresa, faixa da tela inicial, “Ver mais” e itens em andamento
+  accountMenu: {
+    title: "Menu da conta",
+    settings: "Configurações",
+    feedback: "Enviar feedback",
+    info: "Dados da conta corporativa",
+    logout: "Sair da conta corporativa",
+    login: "Entrar na conta corporativa",
+    account: "Conta corporativa",
+    confirm: "Sair da conta corporativa?",
+    message: "A sessão de {{name}} será encerrada neste dispositivo. Entre novamente para usar os aplicativos e modelos da empresa. As conversas serão mantidas.",
+    cancel: "Cancelar",
+    submit: "Sair",
+    working: "Saindo…",
+    failed: "Não foi possível confirmar a saída. Verifique a conexão e tente novamente.",
+    changed: "A conta ou o servidor mudou. Verifique antes de continuar.",
+    pending: "Já há uma entrada ou saída em andamento. Tente mais tarde.",
+    noSession: "Esta versão precisa de uma conversa. Abra uma e tente novamente ou use /ee-logout.",
+    noFeedback: "O formulário de feedback não está disponível. Confira as configurações do cliente.",
+    name: "Nome",
+    status: "Conexão",
+    plugin: "Conector",
+    signedOut: "Sessão encerrada"
+  },
   appsView: {
+    manager: "Gestor",
+    employee: "Funcionário",
+    managerMode: "Modo de gestão",
+    employeeMode: "Modo funcionário",
+    online: "dsh-ee online",
+    offline: "dsh-ee offline",
+    unavailable: "dsh-ee indisponível",
+    more: "Ver mais",
+    leads: "Leads do CRM a revisar",
+    portalLinks: "Portal da empresa",
+    adminPortal: "Admin. dsh-ee",
+    knowledgePortal: "Biblioteca",
+    knowledgeGaps: " ({{count}} pendentes)",
     startersTitle: "Comece com uma pergunta de exemplo",
     confirmDisable: "Confirmar desativação",
     disable: "Desativar",
@@ -2696,7 +2840,43 @@ var hi = {
     invalidKind: "अमान्य क्षमता प्रकार"
   },
   // apps-view.ts: enterprise app sidebar / home row / "view more" flyout / in-progress
+  accountMenu: {
+    title: "खाता मेन्यू",
+    settings: "सेटिंग",
+    feedback: "फ़ीडबैक",
+    info: "कंपनी खाते का विवरण",
+    logout: "कंपनी खाते से साइन आउट करें",
+    login: "कंपनी खाते में साइन इन करें",
+    account: "कंपनी खाता",
+    confirm: "कंपनी खाते से साइन आउट करें?",
+    message: "इस डिवाइस पर {{name}} साइन आउट हो जाएगा। कंपनी के ऐप और मॉडल इस्तेमाल करने के लिए फिर साइन इन करें। आपकी चैट बनी रहेंगी।",
+    cancel: "रद्द करें",
+    submit: "साइन आउट करें",
+    working: "साइन आउट हो रहा है…",
+    failed: "साइन आउट की पुष्टि नहीं हुई। कनेक्शन जाँचें और फिर कोशिश करें।",
+    changed: "खाता या सर्वर बदल गया है। आगे बढ़ने से पहले जाँचें।",
+    pending: "साइन इन या साइन आउट जारी है। थोड़ी देर बाद फिर कोशिश करें।",
+    noSession: "इस संस्करण में चैट ज़रूरी है। चैट खोलकर फिर कोशिश करें या /ee-logout चलाएँ।",
+    noFeedback: "फ़ीडबैक फ़ॉर्म उपलब्ध नहीं है। क्लाइंट सेटिंग जाँचें।",
+    name: "नाम",
+    status: "कनेक्शन",
+    plugin: "कनेक्टर",
+    signedOut: "साइन आउट किया है"
+  },
   appsView: {
+    manager: "प्रबंधक",
+    employee: "कर्मचारी",
+    managerMode: "प्रबंधन मोड",
+    employeeMode: "कर्मचारी मोड",
+    online: "dsh-ee ऑनलाइन",
+    offline: "dsh-ee ऑफ़लाइन",
+    unavailable: "dsh-ee अनुपलब्ध",
+    more: "और देखें",
+    leads: "समीक्षा के लिए CRM लीड",
+    portalLinks: "कंपनी पोर्टल",
+    adminPortal: "dsh-ee प्रबंधन",
+    knowledgePortal: "ज्ञानकोष",
+    knowledgeGaps: " ({{count}} लंबित)",
     startersTitle: "उदाहरण प्रश्न से शुरू करें",
     confirmDisable: "अक्षम करने की पुष्टि करें",
     disable: "अक्षम करें",
@@ -3120,6 +3300,628 @@ function lookup(lang, key) {
     node2 = node2[part];
   }
   return typeof node2 === "string" ? node2 : void 0;
+}
+
+// node_modules/@deepseek-ai/dsh-util-values/lib/index.js
+var SIMPLE_ESCAPES = {
+  '"': '"',
+  "\\": "\\",
+  "/": "/",
+  b: "\b",
+  f: "\f",
+  n: "\n",
+  r: "\r",
+  t: "	"
+};
+var CONTENT_ESCAPE = /[\\\u0000-\u001f]/u;
+function isWhitespace(c) {
+  return c === " " || c === "\n" || c === "\r" || c === "	";
+}
+function isHex(c) {
+  return c >= "0" && c <= "9" || c >= "a" && c <= "f" || c >= "A" && c <= "F";
+}
+var PartialArguments = class PartialArguments2 {
+  /** The view of a call with no arguments available. */
+  static EMPTY = PartialArguments2.fromObject({});
+  /**
+  * View finished argument text without scanning it until a reader asks.
+  * @param text - the complete argument JSON text.
+  * @returns a sealed view.
+  */
+  static fromText(text) {
+    const view = new PartialArguments2();
+    view.append(text);
+    view.sealed = true;
+    return view;
+  }
+  /**
+  * View an already parsed argument payload, such as a PTC dispatch object.
+  * @param value - the parsed argument value.
+  * @returns a sealed view; a non-object payload has no fields.
+  */
+  static fromObject(value) {
+    const view = new PartialArguments2();
+    view.object = typeof value === "object" && value !== null && !Array.isArray(value) ? value : {};
+    view.sealed = true;
+    return view;
+  }
+  /**
+  * The source: text so far or a parsed object, plus whether it can still grow.
+  * These are the only enumerable fields, so two views over the same source
+  * compare equal structurally however far each has been read.
+  */
+  chunks = [];
+  object;
+  sealed = false;
+  #ends = [];
+  #size = 0;
+  #consumed = 0;
+  #mode = "root";
+  #escape = false;
+  #keyStart = 0;
+  #keyEscaped = false;
+  #key = "";
+  #current = null;
+  #nestedEnds = [];
+  #nestedInString = false;
+  #invalidAt;
+  #invalidValue = false;
+  #entries = /* @__PURE__ */ new Map();
+  #order = [];
+  #reads = /* @__PURE__ */ new Map();
+  /** Whether this view rejects further appends; does not scan text or register reads. */
+  get isSealed() {
+    return this.sealed;
+  }
+  /** Whether indexing or a content read found invalid JSON; unread value contents are not validated. */
+  get invalid() {
+    this.scan();
+    return this.#mode === "invalid" || this.#invalidValue;
+  }
+  /**
+  * Retain streamed argument text without scanning or comparing observed answers.
+  * @param fragment - the text following every fragment appended before.
+  */
+  append(fragment) {
+    if (this.sealed) throw new Error("PartialArguments: cannot append to a sealed view");
+    if (fragment.length === 0) return;
+    this.chunks.push(fragment);
+    this.#size += fragment.length;
+    this.#ends.push(this.#size);
+  }
+  /**
+  * Reconcile a streamed prefix with authoritative complete text without joining the fragments.
+  * @param text - the final argument text, which replaces missing or conflicting deltas.
+  * @returns this view sealed with its caches retained when every character matches; otherwise a new sealed view.
+  */
+  settle(text) {
+    if (this.object !== void 0 || text.length !== this.#size) return PartialArguments2.fromText(text);
+    let offset = 0;
+    for (const chunk of this.chunks) {
+      if (!text.startsWith(chunk, offset)) return PartialArguments2.fromText(text);
+      offset += chunk.length;
+    }
+    this.chunks = text.length === 0 ? [] : [text];
+    this.#ends = text.length === 0 ? [] : [text.length];
+    this.sealed = true;
+    return this;
+  }
+  /**
+  * Compare observed answers and advance their publication baseline. Unread views remain unscanned.
+  * @returns whether any observed answer changed since its first read or the preceding refresh.
+  */
+  refresh() {
+    if (this.#reads.size === 0) return false;
+    this.scan();
+    let changed = false;
+    let completions = false;
+    for (const read of this.#reads.values()) {
+      if (read.completion) {
+        completions = true;
+        continue;
+      }
+      changed = this.refreshRead(read) || changed;
+    }
+    if (completions) {
+      for (const read of this.#reads.values()) if (read.completion) changed = this.refreshRead(read) || changed;
+    }
+    if (this.sealed) this.#reads.clear();
+    return changed;
+  }
+  refreshRead(read) {
+    const now = read.answer();
+    if (Object.is(now, read.last)) return false;
+    read.last = now;
+    return true;
+  }
+  /**
+  * Check whether no further fields can arrive.
+  * @returns whether the outer object closed, indexing failed, or the view is sealed; unread values are not validated.
+  */
+  closed() {
+    return this.remember("closed", "", () => this.closedNow());
+  }
+  /**
+  * List discovered fields in first-appearance order.
+  * @returns top-level keys seen so far, in first-appearance order.
+  */
+  keys() {
+    return this.remember("keys", "", () => this.keysNow(), (keys) => keys.length);
+  }
+  /**
+  * Check whether a top-level field has appeared.
+  * @param key - argument name.
+  * @returns whether the field has appeared (a string opened or another value began).
+  */
+  has(key) {
+    return this.remember("has", key, () => this.hasNow(key));
+  }
+  /**
+  * Check whether a field's closing delimiter has arrived, without validating its contents.
+  * @param key - argument name.
+  * @returns whether its delimiter arrived and no content reader has reported an error for this value.
+  */
+  complete(key) {
+    return this.remember("complete", key, () => this.completeNow(key));
+  }
+  /**
+  * Read string length without materializing its text.
+  * @param key - argument name.
+  * @param options - change granularity for a streaming string.
+  * @returns decoded UTF-16 length of the string field so far; undefined when absent or not a string.
+  */
+  stringLength(key, options) {
+    const step = Math.max(1, Math.floor(options?.step ?? 1));
+    const offset = options?.offset ?? 0;
+    return this.remember(`length:${step}:${offset}`, key, () => this.lengthNow(key), (length) => length === void 0 ? void 0 : Math.ceil((length + offset) / step));
+  }
+  /**
+  * Check a string against a decoded UTF-16 length limit without materializing it.
+  * @param key - argument name.
+  * @param maxLength - decoded UTF-16 limit, floored to at least zero.
+  * @returns whether the string is longer than the limit; false when absent or not a string.
+  */
+  stringExceeds(key, maxLength) {
+    const limit = Math.max(0, Math.floor(maxLength));
+    return this.remember(`exceeds:${limit}`, key, () => (this.lengthNow(key, limit + 1) ?? 0) > limit);
+  }
+  /**
+  * Read a decoded string, including a streaming prefix.
+  * @param key - argument name.
+  * @returns the string field's decoded text so far; undefined when absent or not a string.
+  */
+  text(key) {
+    return this.remember("text", key, () => this.textNow(key));
+  }
+  /**
+  * Read at most the first decoded UTF-16 units of a string.
+  * @param key - argument name.
+  * @param maxLength - maximum decoded UTF-16 length, floored to at least one.
+  * @returns the bounded string prefix; undefined when absent or not a string.
+  */
+  textPrefix(key, maxLength) {
+    const limit = Math.max(1, Math.floor(maxLength));
+    return this.remember(`prefix:${limit}`, key, () => this.textPrefixNow(key, limit));
+  }
+  /**
+  * Read a completed non-string argument.
+  * @param key - argument name.
+  * @returns the parsed non-string value once it closed; undefined while open, absent, or a string.
+  */
+  value(key) {
+    return this.remember("value", key, () => this.valueNow(key));
+  }
+  /** Answer a question and, on a streaming view, remember it for change detection. */
+  remember(kind, key, read, comparison) {
+    this.scan();
+    const result = read();
+    if (!this.sealed) {
+      const id = `${kind}/${key}`;
+      if (!this.#reads.has(id)) this.#reads.set(id, {
+        completion: kind === "complete",
+        answer: comparison === void 0 ? read : () => comparison(read()),
+        last: comparison === void 0 ? result : comparison(result)
+      });
+    }
+    return result;
+  }
+  closedNow() {
+    return this.sealed || this.#mode === "closed" || this.#mode === "invalid";
+  }
+  keysNow() {
+    return this.object === void 0 ? this.#order : Object.keys(this.object);
+  }
+  hasNow(key) {
+    return this.object === void 0 ? this.#entries.has(key) : Object.hasOwn(this.object, key);
+  }
+  completeNow(key) {
+    if (this.object !== void 0) return Object.hasOwn(this.object, key);
+    const entry = this.#entries.get(key);
+    return entry !== void 0 && entry.end >= 0 && (entry.kind === "string" ? entry.invalidAt === void 0 : !entry.invalid);
+  }
+  lengthNow(key, limit = Number.POSITIVE_INFINITY) {
+    if (this.object !== void 0) {
+      const field = Object.hasOwn(this.object, key) ? this.object[key] : void 0;
+      return typeof field === "string" ? field.length : void 0;
+    }
+    const entry = this.#entries.get(key);
+    if (entry?.kind !== "string") return void 0;
+    if (entry.text !== void 0 && entry.text.at === entry.end) return entry.text.length;
+    const read = entry.length ??= {
+      at: entry.start,
+      length: 0,
+      text: ""
+    };
+    this.readString(entry, read, limit, false);
+    return read.length;
+  }
+  textNow(key) {
+    if (this.object !== void 0) {
+      const field = Object.hasOwn(this.object, key) ? this.object[key] : void 0;
+      return typeof field === "string" ? field : void 0;
+    }
+    const entry = this.#entries.get(key);
+    if (entry?.kind !== "string") return void 0;
+    if (entry.text === void 0 && entry.end >= 0 && entry.needsDecoding && entry.invalidAt === void 0) {
+      let text;
+      try {
+        text = JSON.parse(`"${this.slice(entry.start, entry.end)}"`);
+      } catch (_error) {
+      }
+      if (text !== void 0) entry.text = {
+        at: entry.end,
+        length: text.length,
+        text
+      };
+    }
+    const read = entry.text ??= {
+      at: entry.start,
+      length: 0,
+      text: ""
+    };
+    this.readString(entry, read, Number.POSITIVE_INFINITY, true);
+    return read.text;
+  }
+  textPrefixNow(key, maxLength) {
+    if (this.object !== void 0) {
+      const field = Object.hasOwn(this.object, key) ? this.object[key] : void 0;
+      return typeof field === "string" ? field.slice(0, maxLength) : void 0;
+    }
+    const entry = this.#entries.get(key);
+    if (entry?.kind !== "string") return void 0;
+    const prefixes = entry.prefixes ??= /* @__PURE__ */ new Map();
+    let read = prefixes.get(maxLength);
+    if (read === void 0) {
+      read = {
+        at: entry.start,
+        length: 0,
+        text: ""
+      };
+      prefixes.set(maxLength, read);
+    }
+    this.readString(entry, read, maxLength, true);
+    return read.text;
+  }
+  valueNow(key) {
+    if (this.object !== void 0) {
+      if (!Object.hasOwn(this.object, key)) return void 0;
+      const field = this.object[key];
+      return typeof field === "string" ? void 0 : field;
+    }
+    const entry = this.#entries.get(key);
+    if (entry?.kind !== "value" || entry.end < 0 || entry.invalid) return void 0;
+    if (entry.parsed === void 0) try {
+      entry.parsed = JSON.parse(this.slice(entry.start, entry.end));
+    } catch (_error) {
+      entry.invalid = true;
+      this.#invalidValue = true;
+    }
+    return entry.parsed;
+  }
+  chunkAt(at) {
+    let low = 0;
+    let high = this.#ends.length;
+    while (low < high) {
+      const mid = low + high >>> 1;
+      if (this.#ends[mid] <= at) low = mid + 1;
+      else high = mid;
+    }
+    return low;
+  }
+  /** Materialize only a requested range, never the cumulative source. */
+  slice(start, end) {
+    if (start >= end) return "";
+    const first = this.chunkAt(start);
+    const last = this.chunkAt(end - 1);
+    const base = first === 0 ? 0 : this.#ends[first - 1];
+    if (first === last) return this.chunks[first].slice(start - base, end - base);
+    const parts = [this.chunks[first].slice(start - base)];
+    for (let i = first + 1; i < last; i++) parts.push(this.chunks[i]);
+    parts.push(this.chunks[last].slice(0, end - this.#ends[last - 1]));
+    return parts.join("");
+  }
+  readString(entry, read, limit, materialize) {
+    const end = Math.min(entry.end < 0 ? this.#consumed : entry.end, entry.invalidAt ?? Number.POSITIVE_INFINITY, this.#invalidAt ?? Number.POSITIVE_INFINITY);
+    if (!entry.needsDecoding) {
+      const length = Math.min(end - read.at, limit - read.length);
+      if (length <= 0) return;
+      if (materialize) read.text += this.slice(read.at, read.at + length);
+      read.at += length;
+      read.length += length;
+      return;
+    }
+    let chunkIndex = this.chunkAt(read.at);
+    while (read.at < end && read.length < limit) {
+      const base = chunkIndex === 0 ? 0 : this.#ends[chunkIndex - 1];
+      const chunk = this.chunks[chunkIndex];
+      const remaining = chunk.slice(read.at - base, Math.min(chunk.length, end - base));
+      const boundary = remaining.search(CONTENT_ESCAPE);
+      const length = Math.min(boundary < 0 ? remaining.length : boundary, limit - read.length);
+      if (length > 0) {
+        if (materialize) read.text += remaining.slice(0, length);
+        read.at += length;
+        read.length += length;
+        if (read.at === base + chunk.length) chunkIndex++;
+        continue;
+      }
+      const type = remaining.length > 1 ? remaining[1] : read.at + 1 < end ? this.chunks[chunkIndex + 1][0] : void 0;
+      let decoded;
+      let width = 2;
+      if (remaining[0] === "\\" && type === void 0 && entry.end < 0) return;
+      if (remaining[0] === "\\" && type === "u") {
+        const hex3 = this.slice(read.at + 2, Math.min(end, read.at + 6));
+        let valid = true;
+        for (let i = 0; i < hex3.length; i++) if (!isHex(hex3[i])) valid = false;
+        if (valid) {
+          if (hex3.length < 4 && entry.end < 0) return;
+          if (hex3.length === 4) decoded = String.fromCharCode(Number.parseInt(hex3, 16));
+        }
+        width = 6;
+      } else if (remaining[0] === "\\" && type !== void 0) decoded = SIMPLE_ESCAPES[type];
+      if (decoded === void 0) {
+        entry.invalidAt = read.at;
+        this.#invalidValue = true;
+        return;
+      }
+      if (materialize) read.text += decoded;
+      read.length++;
+      read.at += width;
+      while (chunkIndex < this.chunks.length && read.at >= this.#ends[chunkIndex]) chunkIndex++;
+    }
+  }
+  /** Locate new field ranges without decoding or parsing their contents. */
+  scan() {
+    if (this.object !== void 0 || this.#consumed === this.#size) return;
+    for (let i = this.chunkAt(this.#consumed); i < this.chunks.length && this.#invalidAt === void 0; i++) {
+      const pending = this.chunks[i];
+      const base = i === 0 ? 0 : this.#ends[i - 1];
+      for (let index = this.#consumed - base; index < pending.length && this.#mode !== "invalid"; index++) {
+        if (this.#mode === "string" || this.#mode === "nested" && this.#nestedInString) {
+          const end = this.stringBoundary(pending, index);
+          this.#consumed += end - index;
+          index = end;
+          if (index === pending.length) break;
+        }
+        this.step(pending[index], this.#consumed);
+        this.#consumed++;
+      }
+    }
+  }
+  /** Only raw quotes and their preceding backslash runs can terminate a string. */
+  stringBoundary(fragment, start) {
+    let at = start;
+    while (true) {
+      const quote = fragment.indexOf('"', at);
+      const end = quote < 0 ? fragment.length : quote;
+      if (this.#mode === "string") {
+        const entry = this.#current;
+        if (!entry.needsDecoding && CONTENT_ESCAPE.test(fragment.slice(at, end))) entry.needsDecoding = true;
+      }
+      let slashStart = end;
+      while (slashStart > at && fragment[slashStart - 1] === "\\") slashStart--;
+      const escaped = (end - slashStart) % 2 === 1 !== (slashStart === at && this.#escape);
+      this.#escape = quote < 0 && escaped;
+      if (quote < 0 || !escaped) return end;
+      at = quote + 1;
+    }
+  }
+  step(c, at) {
+    switch (this.#mode) {
+      case "root":
+        if (isWhitespace(c)) return;
+        if (c === "{") {
+          this.#mode = "key-or-end";
+          return;
+        }
+        this.fail();
+        return;
+      case "key-or-end":
+        if (isWhitespace(c)) return;
+        if (c === "}") {
+          this.#mode = "closed";
+          return;
+        }
+        if (c === '"') {
+          this.beginKey(at);
+          return;
+        }
+        this.fail();
+        return;
+      case "key-only":
+        if (isWhitespace(c)) return;
+        if (c === '"') {
+          this.beginKey(at);
+          return;
+        }
+        this.fail();
+        return;
+      case "key":
+        this.stepKey(c, at);
+        return;
+      case "colon":
+        if (isWhitespace(c)) return;
+        if (c === ":") {
+          this.#mode = "value";
+          return;
+        }
+        this.fail();
+        return;
+      case "value":
+        this.beginValue(c, at);
+        return;
+      case "string": {
+        const entry = this.#current;
+        entry.end = at;
+        this.#current = null;
+        this.#mode = "comma-or-end";
+        return;
+      }
+      case "scalar":
+        this.stepScalar(c, at);
+        return;
+      case "nested":
+        this.stepNested(c, at);
+        return;
+      case "comma-or-end":
+        if (isWhitespace(c)) return;
+        if (c === ",") {
+          this.#mode = "key-only";
+          return;
+        }
+        if (c === "}") {
+          this.#mode = "closed";
+          return;
+        }
+        this.fail();
+        return;
+      case "closed":
+        if (isWhitespace(c)) return;
+        this.fail();
+        return;
+      /* v8 ignore next 2 -- scan() stops stepping once the view is invalid. */
+      case "invalid":
+        return;
+      /* v8 ignore next 2 -- Every scanner mode has a handler above. */
+      default:
+        assertNever(this.#mode);
+    }
+  }
+  fail() {
+    this.#invalidAt = this.#consumed;
+    this.#mode = "invalid";
+    this.#current = null;
+  }
+  beginKey(at) {
+    this.#mode = "key";
+    this.#keyStart = at + 1;
+    this.#keyEscaped = false;
+    this.#escape = false;
+  }
+  stepKey(c, at) {
+    if (c < " ") {
+      this.fail();
+      return;
+    }
+    if (this.#escape) {
+      this.#escape = false;
+      return;
+    }
+    if (c === "\\") {
+      this.#escape = true;
+      this.#keyEscaped = true;
+      return;
+    }
+    if (c !== '"') return;
+    const raw = this.slice(this.#keyStart, at);
+    if (this.#keyEscaped) try {
+      this.#key = JSON.parse(`"${raw}"`);
+    } catch (_error) {
+      this.fail();
+      return;
+    }
+    else this.#key = raw;
+    this.#mode = "colon";
+  }
+  open(entry) {
+    if (!this.#entries.has(this.#key)) this.#order.push(this.#key);
+    this.#entries.set(this.#key, entry);
+    this.#current = entry;
+  }
+  beginValue(c, at) {
+    if (isWhitespace(c)) return;
+    if (c === '"') {
+      this.open({
+        kind: "string",
+        start: at + 1,
+        end: -1,
+        needsDecoding: false,
+        invalidAt: void 0,
+        length: void 0,
+        text: void 0,
+        prefixes: void 0
+      });
+      this.#escape = false;
+      this.#mode = "string";
+      return;
+    }
+    if (c === "}" || c === "," || c === ":" || c === "]") {
+      this.fail();
+      return;
+    }
+    this.open({
+      kind: "value",
+      start: at,
+      end: -1,
+      parsed: void 0,
+      invalid: false
+    });
+    if (c === "{" || c === "[") {
+      this.#mode = "nested";
+      this.#nestedEnds = [c === "{" ? "}" : "]"];
+      this.#nestedInString = false;
+      this.#escape = false;
+      return;
+    }
+    this.#mode = "scalar";
+  }
+  stepScalar(c, at) {
+    if (c !== "," && c !== "}" && !isWhitespace(c)) return;
+    this.closeValue(at);
+    this.#mode = c === "," ? "key-only" : c === "}" ? "closed" : "comma-or-end";
+  }
+  stepNested(c, at) {
+    if (this.#nestedInString) {
+      this.#nestedInString = false;
+      return;
+    }
+    if (c === '"') {
+      this.#nestedInString = true;
+      return;
+    }
+    if (c === "{" || c === "[") {
+      this.#nestedEnds.push(c === "{" ? "}" : "]");
+      return;
+    }
+    if (c === "}" || c === "]") {
+      if (this.#nestedEnds.pop() !== c) {
+        this.fail();
+        return;
+      }
+      if (this.#nestedEnds.length === 0) {
+        this.closeValue(at + 1);
+        this.#mode = "comma-or-end";
+      }
+    }
+  }
+  closeValue(end) {
+    const entry = this.#current;
+    entry.end = end;
+    this.#current = null;
+  }
+};
+function assertNever(value, context) {
+  const rendered = JSON.stringify(value) ?? String(value);
+  throw new Error(`unreachable variant${context ? ` in ${context}` : ""}: ${rendered}`);
 }
 
 // node_modules/@deepseek-ai/dsh-typert-protocol/lib/index.js
@@ -3861,7 +4663,7 @@ __export(util_exports, {
   assert: () => assert,
   assertEqual: () => assertEqual,
   assertIs: () => assertIs,
-  assertNever: () => assertNever,
+  assertNever: () => assertNever2,
   assertNotEqual: () => assertNotEqual,
   assignProp: () => assignProp,
   attachSchema: () => attachSchema,
@@ -3940,7 +4742,7 @@ function toZod() {
 }
 function assertIs(_arg) {
 }
-function assertNever(_x) {
+function assertNever2(_x) {
   throw new Error("Unexpected value in exhaustive check");
 }
 function assert(_) {
@@ -5872,7 +6674,7 @@ ${content.join("\n")}
 var version = {
   major: 4,
   minor: 6,
-  patch: 7
+  patch: 6
 };
 
 // node_modules/zod/v4/core/schemas.js
@@ -22768,8 +23570,8 @@ function fromJSONSchema(schema, params) {
 var RESOLVING = /* @__PURE__ */ Symbol("z.visit/resolving");
 function visit(schema, fnOrHandlers) {
   const fn = typeof fnOrHandlers === "function" ? fnOrHandlers : (node2, rewritten) => {
-    const h = fnOrHandlers[node2._zod.def.type];
-    return h ? h(node2, rewritten) : node2;
+    const h4 = fnOrHandlers[node2._zod.def.type];
+    return h4 ? h4(node2, rewritten) : node2;
   };
   const cache = /* @__PURE__ */ new Map();
   function run(s) {
@@ -23094,9 +23896,9 @@ function createBrandStore(initial, read) {
       reader = next;
     },
     /** 在组件里读品牌，并在品牌变化时重绘。 */
-    use: (useState7, useEffect6) => {
-      const [, setTick] = useState7(0);
-      useEffect6(() => subscribe(() => setTick((n) => n + 1)), []);
+    use: (useState10, useEffect9) => {
+      const [, setTick] = useState10(0);
+      useEffect9(() => subscribe(() => setTick((n) => n + 1)), []);
       return current;
     },
     start: () => {
@@ -23154,23 +23956,23 @@ function pageBranding(doc, brand) {
   const MO = doc.defaultView?.MutationObserver;
   const observer = titleNode && MO ? new MO(apply2) : void 0;
   observer?.observe(titleNode, { childList: true, characterData: true, subtree: true });
-  let icon;
+  let icon2;
   const hidden = [];
   if (brand.logo_url) {
     for (const el of doc.querySelectorAll('link[rel~="icon"]')) {
       hidden.push({ el, rel: el.getAttribute("rel") || "icon" });
       el.setAttribute("rel", "dsh-ee-hidden-icon");
     }
-    icon = doc.createElement("link");
-    icon.rel = "icon";
-    icon.href = brand.logo_url;
-    icon.dataset.dshEe = "brand";
-    doc.head.appendChild(icon);
+    icon2 = doc.createElement("link");
+    icon2.rel = "icon";
+    icon2.href = brand.logo_url;
+    icon2.dataset.dshEe = "brand";
+    doc.head.appendChild(icon2);
   }
   return () => {
     observer?.disconnect();
-    icon?.remove();
-    for (const h of hidden) h.el.setAttribute("rel", h.rel);
+    icon2?.remove();
+    for (const h4 of hidden) h4.el.setAttribute("rel", h4.rel);
     if (doc.title === brand.name) doc.title = restoreTitle;
   };
 }
@@ -23180,17 +23982,17 @@ var BRAND_PRIORITY = -1e3;
 var BRAND_SLOTS = ["sidebar.brand.mark", "sidebar.brand.name", "conversation.hero.brand.mark"];
 var initials = (brand) => ({ ...brand, logo_url: "" });
 function registerBrand(ctx, store, react, doc = typeof document !== "undefined" ? document : void 0) {
-  const { createElement: createElement7, useState: useState7, useEffect: useEffect6 } = react;
+  const { createElement: createElement7, useState: useState10, useEffect: useEffect9 } = react;
   const Mark = (props) => {
-    const brand = store.use(useState7, useEffect6);
+    const brand = store.use(useState10, useEffect9);
     return safeRender(() => brandMark(createElement7, brand, props), () => brandMark(createElement7, initials(brand), props));
   };
   const Name = () => {
-    const brand = store.use(useState7, useEffect6);
+    const brand = store.use(useState10, useEffect9);
     return safeRender(() => brandName(createElement7, brand), () => createElement7("span", null, brand.name));
   };
   const Hero = (props) => {
-    const brand = store.use(useState7, useEffect6);
+    const brand = store.use(useState10, useEffect9);
     return safeRender(() => heroBrand(createElement7, brand, props), () => brandMark(createElement7, initials(brand), props));
   };
   const components = {
@@ -23462,7 +24264,7 @@ function registerEnterpriseStatus(ctx, org, EnterprisePanel, EnterpriseHeader) {
 }
 
 // src/apps-client.ts
-var import_react = require("react");
+var import_react3 = require("react");
 
 // src/apps-view.ts
 var buttonStyle = { border: 0, background: "transparent", color: "inherit", cursor: "pointer", padding: 0, textAlign: "left" };
@@ -23696,20 +24498,20 @@ function availableCard(createElement7, app, actions) {
 }
 var capButton = (primary) => ({ ...buttonStyle, border: primary ? "1px solid #4d6bfe" : "1px solid color-mix(in srgb, currentColor 18%, transparent)", color: primary ? "#4d6bfe" : "inherit", borderRadius: 8, padding: "3px 10px", fontSize: 12, fontWeight: 600, flex: "0 0 auto" });
 var capCardStyle = { display: "flex", flexDirection: "column", gap: 10, padding: 14, borderRadius: 14, border: "1px solid color-mix(in srgb, currentColor 11%, transparent)", background: "color-mix(in srgb, currentColor 1.5%, Canvas)", boxShadow: "0 1px 2px color-mix(in srgb, currentColor 5%, transparent)", minWidth: 0 };
-function capabilityCard(createElement7, key, ui, icon, badges, description, footer) {
+function capabilityCard(createElement7, key, ui, icon2, badges, description, footer) {
   return createElement7(
     "div",
     { key, "data-dsh-ee-ui": ui, className: "dshee-gcard", title: description, style: capCardStyle },
     createElement7(
       "div",
       { style: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 8 } },
-      appTileIcon(createElement7, icon, 40),
+      appTileIcon(createElement7, icon2, 40),
       createElement7("div", { style: { display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 4 } }, ...badges.filter(Boolean))
     ),
     createElement7(
       "div",
       { style: { minWidth: 0 } },
-      createElement7("div", { style: { fontSize: 14, fontWeight: 600, letterSpacing: "0.01em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, icon.title),
+      createElement7("div", { style: { fontSize: 14, fontWeight: 600, letterSpacing: "0.01em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, icon2.title),
       createElement7("div", { style: { marginTop: 4, fontSize: 12, lineHeight: 1.55, opacity: 0.62, minHeight: 37, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" } }, description)
     ),
     createElement7("div", { style: { display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginTop: "auto" } }, ...footer.filter(Boolean))
@@ -23719,12 +24521,12 @@ function capStatus(createElement7, enabled, delivery) {
   return enabled ? createElement7("span", { key: "status", style: badgeStyle("#16a34a") }, delivery === "auto" ? t("appsView.statusAuto") : t("appsView.statusEnabled")) : createElement7("span", { key: "status", style: badgeStyle("#737373") }, t("appsView.statusOff"));
 }
 function skillCard(createElement7, k, actions) {
-  const icon = { name: k.name, title: k.title, icon: k.kind === "prompt" ? "💬" : "🧩" };
+  const icon2 = { name: k.name, title: k.title, icon: k.kind === "prompt" ? "💬" : "🧩" };
   return capabilityCard(
     createElement7,
     k.name,
     "gallery-skill",
-    icon,
+    icon2,
     [k.featured ? createElement7("span", { key: "featured", style: badgeStyle("#d97706") }, t("appsView.featured")) : null, capStatus(createElement7, k.enabled, k.delivery)],
     k.description,
     [
@@ -23737,12 +24539,12 @@ function skillCard(createElement7, k, actions) {
 }
 function connectionCard(createElement7, c, actions) {
   const needsAuth = c.enabled && c.auth === "needs_auth";
-  const icon = { name: c.name, title: c.title, icon: "🔌" };
+  const icon2 = { name: c.name, title: c.title, icon: "🔌" };
   return capabilityCard(
     createElement7,
     c.name,
     "gallery-connection",
-    icon,
+    icon2,
     [
       c.featured ? createElement7("span", { key: "featured", style: badgeStyle("#d97706") }, t("appsView.featured")) : null,
       needsAuth ? createElement7("span", { key: "status", style: badgeStyle("#dc2626") }, t("appsView.statusNeedsAuth")) : capStatus(createElement7, c.enabled, c.delivery)
@@ -23852,6 +24654,80 @@ function appsGallery(createElement7, state, actions, filtered) {
         t("appsView.showInSidebar")
       ) : null
     )
+  );
+}
+function sidebarPicks(apps, crm) {
+  const groups = [
+    ["diagnosis", "enterprise-diagnosis", "industry-diagnosis", "business-diagnosis"],
+    crm ? [crm] : ["crm", "company-crm", "enterprise-crm"],
+    ["kb-qa", "knowledge-qa", "knowledge-base-qa"]
+  ];
+  const first = /* @__PURE__ */ new Set();
+  for (const group of groups) {
+    const found = apps.find((app) => group.includes(app.name));
+    if (found) first.add(found);
+  }
+  return [...first, ...apps.filter((app) => !first.has(app))].slice(0, 3);
+}
+function sidebarApps(h4, state, actions, crm) {
+  const query = state.query?.trim().toLowerCase() ?? "";
+  const expanded = !state.collapsed;
+  const toggle = t(expanded ? "appsView.collapseApps" : "appsView.expandApps");
+  const count = state.apps.length;
+  return h4(
+    "section",
+    { "data-dsh-ee-ui": "apps", "aria-label": t("apps.enterpriseApps") },
+    h4(
+      "div",
+      { className: "ee-app-head" },
+      h4(
+        "button",
+        { type: "button", onClick: actions.toggleCollapsed, title: toggle, "aria-expanded": expanded },
+        h4("span", { className: "ee-clip" }, t("apps.enterpriseApps"), " (dsh-ee)"),
+        h4("span", { className: "ee-fold", "aria-hidden": true })
+      ),
+      h4("button", {
+        type: "button",
+        className: "ee-gallery-open",
+        title: t("common.viewMoreCount", { n: count }),
+        "aria-haspopup": "dialog",
+        "aria-expanded": !!state.galleryOpen,
+        onClick: actions.toggleGallery
+      }, t("appsView.more"))
+    ),
+    expanded ? h4(
+      "div",
+      { className: "ee-app-list" },
+      ...sidebarPicks(state.apps, crm?.name).map((app) => {
+        const status = statusViewOf(state.statuses?.[app.name]);
+        return h4(
+          "div",
+          { key: app.name, "data-dsh-ee-app": app.name, className: "ee-app-row" },
+          h4(
+            "button",
+            { className: "ee-app-open", type: "button", title: app.description, "aria-label": app.title, onClick: () => actions.open(app) },
+            h4("span", {
+              className: "ee-dot",
+              title: status?.label,
+              "aria-label": status?.label,
+              style: { background: status?.color ?? tileHue(app.name) }
+            }),
+            appTileIcon(h4, app, 22),
+            h4("span", { className: "ee-clip" }, app.title)
+          ),
+          missingBadge(h4, app, actions),
+          crm?.name === app.name ? crm.button : null,
+          appMenu(h4, app, actions, state.confirmDisable === app.name, state.menuFor === app.name && !state.galleryOpen, state.menuAnchor)
+        );
+      }),
+      !count && state.available?.length ? h4(
+        "button",
+        { type: "button", onClick: actions.toggleGallery, className: "ee-available" },
+        t("appsView.availablePlus", { count: state.available.length })
+      ) : null,
+      state.notice ? h4("div", { role: "status" }, state.notice) : null
+    ) : null,
+    appsGallery(h4, state, actions, state.apps.filter((app) => matchesQuery(app, query)))
   );
 }
 function appsSection(createElement7, state, actions) {
@@ -24019,7 +24895,7 @@ function heroStrip(createElement7, apps, place, onOpen, onMore, notice = "") {
 }
 
 // src/sidebar-pref.ts
-var KEY = "dsh-ee:sidebar-apps";
+var KEY = "dsh-ee:sidebar-apps:compact";
 var listeners2 = /* @__PURE__ */ new Set();
 var memory;
 function readSidebarMode() {
@@ -24203,13 +25079,13 @@ function createLauncher(ctx, deps) {
     await sendOnce(ctx, id, startText(app, starter));
     await after(app, id);
   };
-  const launchHero = async (app) => {
+  const launchHero = async (app, question) => {
     const id = currentSessionOf(ctx.sessions?.list?.getSnapshot?.());
     if (!id) {
-      await launchNew(app);
+      await launchNew(app, question);
       return;
     }
-    await sendOnce(ctx, id, startText(app, app.starters?.[0]));
+    await sendOnce(ctx, id, startText(app, question ?? app.starters?.[0]));
     await bind(app, id);
     await after(app, id);
   };
@@ -24247,6 +25123,1475 @@ function singleFlight(fn) {
   };
 }
 
+// src/home-client.ts
+var import_react2 = require("react");
+
+// src/home-panels.ts
+var import_react = require("react");
+
+// src/home-model.ts
+function homeKey(me) {
+  return me?.username ? JSON.stringify([me.username, me.token_prefix, !!me.admin_live, me.home_base, me.home_admin, me.home_manager, me.department]) : "";
+}
+function createHomeStore(call, readLegacyBase) {
+  let state = { key: "", base: "" };
+  let generation = 0;
+  let dept = "";
+  let currentUser = "";
+  let legacyDutyHint;
+  let accountDepartment = "";
+  let live = false;
+  let localOnly = false;
+  const listeners3 = /* @__PURE__ */ new Set();
+  const set2 = (next) => {
+    state = next;
+    for (const fn of listeners3) fn();
+  };
+  const load = async (selected) => {
+    if (!state.key || localOnly || state.loading && selected === void 0) return;
+    const id = ++generation;
+    if (selected !== void 0) dept = selected;
+    const key = state.key;
+    set2({ ...state, loading: true, error: void 0 });
+    try {
+      let result = await call({ action: "load", department: dept });
+      if (id !== generation) return;
+      if (dept && (result.status === 400 || result.status === 403)) {
+        dept = "";
+        result = await call({ action: "load" });
+      }
+      if (id !== generation) return;
+      const base = result.base ?? "";
+      if (result.legacy) {
+        set2({ key, base, legacy: true, legacyDutyHint, accountDepartment, canReadMembers: live && result.memberSource === true });
+        return;
+      }
+      const data = result.payload;
+      if (!data || data.protocol !== 1 || data.username !== currentUser || !data.diagnosis || !Array.isArray(data.cards) || !Array.isArray(data.suggestions)) {
+        set2({ key, base: "", error: result.problem || "企业账号已变更，请刷新页面" });
+        return;
+      }
+      set2({ key, base, data });
+    } catch {
+      if (id === generation) set2({ key, base: "", error: "暂时无法获取首页数据" });
+    }
+  };
+  return {
+    get: () => state,
+    reload: load,
+    subscribe(fn) {
+      listeners3.add(fn);
+      return () => {
+        listeners3.delete(fn);
+      };
+    },
+    identify(me, oldBridge = false) {
+      const key = homeKey(me);
+      if (key === state.key && oldBridge === localOnly) return;
+      generation++;
+      dept = "";
+      currentUser = me?.username ?? "";
+      accountDepartment = me?.department?.trim() ?? "";
+      live = me?.admin_live === true;
+      legacyDutyHint = me?.home_manager === true ? true : me?.home_admin ?? (me?.admin_live === true ? true : void 0);
+      localOnly = oldBridge;
+      const base = me?.home_base ?? "";
+      set2(key && oldBridge ? { key, base, legacy: true, legacyDutyHint, accountDepartment } : { key, base });
+      if (key && oldBridge && !base && readLegacyBase) {
+        const id = generation;
+        void readLegacyBase().then((value) => {
+          if (id === generation && state.key === key && typeof value === "string") set2({ ...state, base: value });
+        }).catch(() => {
+        });
+      }
+      if (key) void load();
+    },
+    dispose() {
+      generation++;
+      listeners3.clear();
+      state = { key: "", base: "" };
+    }
+  };
+}
+function previewCard(a) {
+  return {
+    name: a.name,
+    title: a.title,
+    description: a.description,
+    icon: a.icon,
+    kind: a.form === "expert" ? "expert" : "app",
+    reason: a.featured ? "企业精选" : a.form === "expert" ? "企业专家" : "企业应用",
+    action: a.missing?.length ? "details" : "open",
+    target_id: a.asset_id
+  };
+}
+function hasDutyPreviewHint(skills) {
+  if (!Array.isArray(skills)) return false;
+  const has = (name) => skills.some((s) => s?.name === name && !s.path && s.modelInvocable === true);
+  return has("dsh-ee-guide") && (has("dsh-ee-access-config") || has("dsh-ee-admin"));
+}
+var dutyPatterns = /* @__PURE__ */ new Map([
+  [
+    "财务",
+    /财务|会计|成本核算|审计|现金流|应收账|应付账|报销|税务|票据|发票|资金|对账|开票|账期|expense|invoice|finance|agri-cash|ar-check/i
+  ],
+  ["采购加工", /采购|供应商|询价|招标|生产管理|加工|原粮|稻谷|出米率|购销|原料|procurement|grain-buy|rice-margin/i],
+  ["销售渠道", /销售|营销|客户|商机|拜访|渠道运营|回款|续约|跟单|售前|crm|buyer|renewal|sales/i],
+  ["品控合规", /质量管理|质量检测|认证审核|风控|合规|法务|合同|品控|质检|保密协议|contract|compliance|quality/i],
+  ["仓储物流", /仓储|仓库管理|库存|物流|入库|出库|运输|配送|补货|发货|inventory|warehouse|logistics|\bwms\b/i]
+]);
+var previewDuties = [...dutyPatterns.keys()];
+function enterpriseBase(raw) {
+  if (typeof raw !== "string" || !/^https?:\/\/[^/]/i.test(raw) || /[?#\\\s]/.test(raw)) return;
+  try {
+    const url2 = new URL(raw);
+    if (url2.username || url2.password || !url2.hostname) return;
+    return url2.href.replace(/\/+$/, "");
+  } catch {
+    return;
+  }
+}
+function departmentLinks(raw) {
+  const base = enterpriseBase(raw);
+  if (!base) return [];
+  return [
+    { name: "用户与部门", url: base + "/admin/users" },
+    { name: "部门统计", url: base + "/admin/stats" },
+    { name: "飞书组织同步", url: base + "/admin/auth#auth-oidc" },
+    { name: "设备管理模式", url: base + "/tokens" }
+  ];
+}
+function sidebarDestinations(state) {
+  if (!state.key) return;
+  const base = enterpriseBase(state.base);
+  if (!base) return;
+  const { gaps, knowledge_id: id } = state.data ?? {};
+  const count = typeof gaps === "number" && Number.isSafeInteger(gaps) && gaps >= 0 ? gaps : void 0;
+  const single = count !== void 0 && typeof id === "number" && Number.isSafeInteger(id) && id > 0;
+  return { admin: base + "/admin", knowledge: base + "/knowledge" + (single ? "/" + id : ""), count };
+}
+function dutyPattern(duty) {
+  if (dutyPatterns.has(duty)) return dutyPatterns.get(duty);
+  if (/财务|会计|审计/.test(duty)) return dutyPatterns.get("财务");
+  if (/销售|市场部|营销|渠道/.test(duty)) return dutyPatterns.get("销售渠道");
+  if (/采购|加工|供应链/.test(duty)) return dutyPatterns.get("采购加工");
+  if (/合规|法务|品控|质检/.test(duty)) return dutyPatterns.get("品控合规");
+  if (/仓储|物流/.test(duty)) return dutyPatterns.get("仓储物流");
+  if (/人力|人事|行政/.test(duty)) return /人力|人事|行政|招聘|面试|入职|考勤|薪酬|onboarding|recruit/i;
+  if (/信息技术|信息部|\bIT\b/i.test(duty)) return /服务台|电脑|运维|账号|信息安全|网络|it-service|helpdesk/i;
+  if (/研发|开发|技术部/.test(duty)) return /代码|工程师|开发|软件|编程|架构|python|engineering|develop/i;
+}
+function catalogPreview(apps, duty = "") {
+  const pattern = dutyPattern(duty);
+  const weight = (a) => {
+    if (!pattern || a.missing?.length) return 0;
+    const label = a.title + " " + a.name;
+    if (pattern.test(label)) return 4;
+    if (pattern === dutyPatterns.get("采购加工") && /合同|contract/i.test(label)) return pattern.test(a.description) ? 3 : 2;
+    if (pattern === dutyPatterns.get("销售渠道") && /电商/.test(label)) return 3;
+    if (pattern.test(a.description)) return 2;
+    return a.expertise?.some((term) => term.length <= 12 && pattern.test(term)) ? 1 : 0;
+  };
+  const sorted = apps.map((app) => ({ app, score: weight(app) })).sort(
+    (a, b) => b.score - a.score || Number(!!b.app.featured) - Number(!!a.app.featured) || Number(a.app.name === "workbench") - Number(b.app.name === "workbench")
+  );
+  const ranked = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const item of sorted) {
+    const label = item.app.title.trim() || item.app.name;
+    if (sorted[0]?.score && seen.has(label)) continue;
+    ranked.push(item);
+    seen.add(label);
+    if (ranked.length === 4) break;
+  }
+  const cards = ranked.map(({ app, score }) => score ? { ...previewCard(app), reason: "职责匹配" } : previewCard(app));
+  const suggestions = ranked.map(({ app }) => app).filter((a) => !a.missing?.length).slice(0, 3).map((a) => {
+    const starters = a.starters?.filter((item) => item.trim() && !/^[/@]/.test(item.trim()) && item.length <= 100) ?? [];
+    return { name: a.name, text: starters.find((item) => pattern?.test(item)) || starters[0] || "使用" + a.title };
+  });
+  return { cards, suggestions, matched: ranked.some(({ score }) => score > 0) };
+}
+function findDeliveredApps(apps, text) {
+  const normalize = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const question = normalize(text);
+  if (question.length < 2) return [];
+  const rank = (a) => {
+    const title = normalize(a.title);
+    if (question === title || question === normalize(a.name)) return 100;
+    if (title.length > 1 && question.includes(title)) return 95;
+    const terms = [title, ...(a.expertise ?? []).map(normalize)];
+    let best = 0;
+    for (const term of terms) {
+      if (term.includes(question)) best = Math.max(best, 50 + question.length);
+      for (let n = Math.min(6, term.length); n > best && n >= 2; n--) {
+        for (let i = 0; i <= term.length - n; i++) {
+          const part = term.slice(i, i + n);
+          if (!["企业", "助手", "专家", "管理", "应用", "使用", "工具", "帮我", "查询"].includes(part) && question.includes(part)) {
+            best = n;
+            break;
+          }
+        }
+      }
+    }
+    return best;
+  };
+  return apps.map((app) => ({ app, score: rank(app) })).filter(({ score }) => score > 0).sort((a, b) => b.score - a.score).slice(0, 2).map(({ app }) => previewCard(app));
+}
+function departmentOptions(depts) {
+  const map2 = new Map(depts.map((d) => [d.id, d]));
+  return depts.map((dept) => {
+    let item = dept;
+    const seen = /* @__PURE__ */ new Set([dept.id]);
+    const path = [dept.name];
+    while (item.parent && !seen.has(item.parent)) {
+      const parent = map2.get(item.parent);
+      if (!parent) break;
+      seen.add(parent.id);
+      path.unshift(parent.name);
+      item = parent;
+    }
+    return { id: dept.id, title: path.join(" / ") };
+  }).sort((a, b) => a.title.localeCompare(b.title, "zh-CN"));
+}
+function readHomeDraft(ctx) {
+  const current = () => currentSessionOf(ctx.sessions?.list?.getSnapshot?.());
+  const id = current();
+  if (!id) return;
+  const scope = ctx.sessions?.scope?.(id);
+  if (!scope) return;
+  const input2 = ctx.conversation?.input?.for?.(scope);
+  const state = input2?.state?.getSnapshot?.();
+  if (!state || typeof state.draft !== "string" || !Number.isInteger(state.draftRev)) return;
+  const { draft, draftRev } = state;
+  const plain = (s) => s?.phase === "plain" && Array.isArray(s.attachmentIds) && !s.attachmentIds.length && Array.isArray(s.occurrences) && !s.occurrences.length && !s.quotes?.length;
+  const valid = () => {
+    const next = input2.state.getSnapshot();
+    return current() === id && plain(next) && next.draftRev === draftRev && next.draft === draft;
+  };
+  const text = draft.trim();
+  const supported = plain(state) && !/^[/@]/.test(text) && Array.from(text).length <= 600;
+  return {
+    id,
+    text,
+    supported,
+    valid,
+    clear() {
+      if (text && supported && valid()) {
+        input2.actions?.setDraft?.("");
+        input2.actions?.persistDraft?.();
+      }
+    }
+  };
+}
+
+// src/home-panels.ts
+var questions = [
+  ["年营收增速与老客复购", "增速放缓或下滑", "增速 10–25%", "增速超过 25% 且复购稳定"],
+  ["主品标准化与毛利稳定", "纯代加工，毛利低", "加工和品牌并行", "自有品牌占比超过 40%"],
+  ["产能利用率与扩产诉求", "低于 60%", "60–80%", "超过 80%，拟扩产"],
+  ["收粮现款和下游账期差", "错配 45–90 天", "账期差 15–45 天", "账期差小于 15 天"],
+  ["旺季峰值垫资授信覆盖", "缺口超过 400 万元", "覆盖 60–80%", "完全覆盖"],
+  ["原粮、加工、成品三账分算", "未分账", "月底手工拆分", "独立分账日结"],
+  ["财务、采购、销售、品控齐备", "多岗兼职", "缺一个专业部门", "四部门专人齐备"],
+  ["关键岗位缺口与顶岗", "缺品控合规岗", "计划补招，兼岗过渡", "已配专人或数字员工"],
+  ["日常审批与台账协作", "纸质或口头审批", "部分群聊流转", "线上 OA 全流程"],
+  ["含水折粮与出米率波动", "低于 63%，损耗高", "手工折价", "自动折粮，稳定在 65% 以上"],
+  ["上游种植合作社集中度", "单一来源", "依赖区域粮贩", "多点签约采购"],
+  ["下游渠道结构均衡度", "急需拓新买家", "单一渠道为主", "多渠道均衡"],
+  ["绿色认证与商超检测报告", "尚未取证", "部分报告缺项", "认证齐全，未临期"],
+  ["购销合同异议期规范度", "无书面合同", "缺少复检异议期", "法务模板全覆盖"],
+  ["工艺与制度知识库沉淀", "依赖老员工传授", "散落在电脑或网盘", "已入库并按权限管理"]
+];
+var btn = (label, click, cls = "", disabled = false, extra = {}) => (0, import_react.createElement)("button", { type: "button", className: cls, onClick: click, disabled, ...extra }, label);
+function renderCards(cards, busy, open2) {
+  return (0, import_react.createElement)(
+    "div",
+    { className: "ee-grid" },
+    ...cards.map((c) => {
+      const label = { open: "马上用", enable: "启用", authorize: "去授权", request: "申请使用", details: "查看详情" }[c.action];
+      const tag2 = {
+        open: c.reason ?? "企业应用",
+        enable: "自主启用",
+        authorize: "待授权",
+        request: "需申请权限",
+        details: "缺少依赖"
+      }[c.action];
+      return (0, import_react.createElement)(
+        "article",
+        { className: "ee-card", key: c.kind + "/" + c.name, "data-ee-card": c.name },
+        appTileIcon(import_react.createElement, c, 34),
+        (0, import_react.createElement)(
+          "div",
+          { className: "ee-card-main" },
+          (0, import_react.createElement)(
+            "div",
+            { className: "ee-card-name", title: c.title + "　/" + c.name },
+            (0, import_react.createElement)("span", { className: "ee-cut" }, c.title),
+            (0, import_react.createElement)("span", { className: "ee-muted ee-cut", dir: "ltr" }, "/" + c.name)
+          ),
+          (0, import_react.createElement)("div", { className: "ee-card-desc ee-cut", title: c.description }, c.description || "/" + c.name),
+          (0, import_react.createElement)(
+            "div",
+            { className: "ee-card-action" },
+            (0, import_react.createElement)("span", { className: "ee-tag ee-cut" + (["request", "authorize"].includes(c.action) ? " ee-caution" : "") }, tag2),
+            btn(label, () => open2(c), c.action === "open" ? "ee-go" : "", busy, { "aria-label": label + " " + c.title })
+          )
+        )
+      );
+    })
+  );
+}
+function memberSelect(members2, selected, choose, busy) {
+  if (!members2.length) return null;
+  const active2 = members2.some((d) => d.id === selected);
+  return (0, import_react.createElement)(
+    "select",
+    {
+      className: "ee-members",
+      "aria-label": "成员部门",
+      "data-active": active2 ? "" : void 0,
+      value: active2 ? selected : "",
+      disabled: busy,
+      title: "按成员资料中的部门名称筛选推荐，不变更人员归属",
+      onChange: (event) => choose(event.target.value)
+    },
+    (0, import_react.createElement)("option", { value: "", disabled: true }, "成员部门"),
+    ...members2.map((d) => (0, import_react.createElement)("option", { key: d.id, value: d.id }, d.name))
+  );
+}
+function DepartmentLinks({ accountDepartment, readBase }) {
+  const [links, setLinks] = (0, import_react.useState)(void 0);
+  (0, import_react.useEffect)(() => {
+    let active2 = true;
+    void readBase().then(departmentLinks).catch(() => []).then((destinations) => {
+      if (active2) setLinks(destinations);
+    });
+    return () => {
+      active2 = false;
+    };
+  }, []);
+  return (0, import_react.createElement)(
+    "div",
+    { className: "ee-dept-links", "data-ee-department-links": "" },
+    (0, import_react.createElement)(
+      "div",
+      { className: "ee-flex" },
+      (0, import_react.createElement)("strong", null, "账号部门 · " + (accountDepartment || "未分配")),
+      !links ? (0, import_react.createElement)("span", null, "正在读取后台地址…") : links.length ? links.map(
+        ({ name, url: url2 }) => (0, import_react.createElement)("a", { key: name, href: url2, target: "_blank", rel: "noopener noreferrer", title: "在后台打开" + name }, name)
+      ) : (0, import_react.createElement)("span", null, "未获取到后台地址，请检查企业连接设置。")
+    ),
+    (0, import_react.createElement)(
+      "div",
+      { className: "ee-muted" },
+      "后台使用浏览器登录的账号，飞书同步需在后台确认。此处筛选只调整本页推荐，保存职责和企业诊断需要新版首页接口。"
+    )
+  );
+}
+function DutyPreview({
+  selected,
+  choose,
+  busy,
+  accountDepartment,
+  readBase,
+  readMembers
+}) {
+  const [added, setAdded] = (0, import_react.useState)([]);
+  const [explain, setExplain] = (0, import_react.useState)(false);
+  const [members2, setMembers] = (0, import_react.useState)([]);
+  const [pending, setPending] = (0, import_react.useState)(false);
+  const [message, setMessage] = (0, import_react.useState)("");
+  const loadMembers = async () => {
+    if (!readMembers || pending) return;
+    setPending(true);
+    setMessage("");
+    try {
+      const names = await readMembers();
+      const rows = names.map((name) => ({ id: "member/" + name, name }));
+      setMembers(rows);
+      if (!rows.length) setMessage("部门统计中没有已分配的部门。");
+      if (selected.startsWith("member/") && !rows.some((d) => d.id === selected)) choose("");
+    } catch {
+      setMembers([]);
+      if (selected.startsWith("member/")) choose("");
+      setMessage("读取失败，请检查设备管理模式和部门统计权限。");
+    } finally {
+      setPending(false);
+    }
+  };
+  const duties = [...previewDuties.slice(0, 3), ...added];
+  return (0, import_react.createElement)(
+    "div",
+    { "data-ee-departments": "", "data-ee-duty-preview": "" },
+    (0, import_react.createElement)(
+      "div",
+      { className: "ee-dept ee-flex", role: "group", "aria-label": "职责部门" },
+      (0, import_react.createElement)("span", { className: "ee-muted" }, "职责部门"),
+      ...["", ...duties].map(
+        (name) => btn(name || "全部", () => choose(name), "ee-chip", busy, { key: name, "aria-pressed": selected === name })
+      ),
+      ...previewDuties.filter((name) => !duties.includes(name)).map(
+        (name) => btn(
+          "＋ " + name,
+          () => {
+            setAdded((prev) => prev.includes(name) ? prev : [...prev, name]);
+            choose(name);
+          },
+          "ee-chip ee-add",
+          busy,
+          { key: name, title: "临时添加到本页，不修改企业设置" }
+        )
+      ),
+      readMembers ? memberSelect(members2, selected, choose, busy || pending) : null,
+      readMembers && (!members2.length || explain) ? btn(
+        pending ? "读取中…" : members2.length ? "刷新部门" : "读取成员部门",
+        () => void loadMembers(),
+        "ee-text",
+        busy || pending
+      ) : null,
+      !readMembers ? (0, import_react.createElement)("span", { className: "ee-muted ee-preview-note", title: "切换只调整本页推荐，刷新后恢复" }, "本页筛选") : null,
+      btn("部门与同步" + (explain ? " ▴" : " ▾"), () => setExplain(!explain), "ee-text ee-portal", false, {
+        "aria-expanded": explain,
+        style: readMembers ? { marginLeft: "auto" } : void 0,
+        title: "查看账号部门、成员管理和飞书同步入口"
+      })
+    ),
+    message ? (0, import_react.createElement)("div", { className: "ee-muted ee-preview-info", role: "status" }, message) : null,
+    explain ? (0, import_react.createElement)(DepartmentLinks, { accountDepartment, readBase }) : null
+  );
+}
+function DepartmentPanel(props) {
+  const { data, busy } = props;
+  const [panel, setPanel] = (0, import_react.useState)("");
+  const [answers, setAnswers] = (0, import_react.useState)([]);
+  const [version2, setVersion] = (0, import_react.useState)(0);
+  const start = (next) => {
+    setAnswers(data.answers?.slice() || []);
+    setPanel(next === panel ? "" : next);
+    setVersion(data.diagnosis.version);
+  };
+  const save = async (payload) => {
+    const sync = panel === "sync";
+    if (await props.save(sync ? "sync" : "profile", sync ? { confirm: true } : { ...payload, version: version2 })) setPanel("");
+  };
+  if (!data.manage && !data.needs_admin) return null;
+  const stale = version2 !== data.diagnosis.version;
+  const external = data.mode === "feishu";
+  const depts = external && !data.manage ? [] : data.departments ?? [];
+  const selected = data.department;
+  const close = btn("取消", () => setPanel(""), "ee-text", busy);
+  const choose = external && depts.length ? (0, import_react.createElement)(
+    "select",
+    { "aria-label": "飞书职责部门", value: selected, onChange: (e) => props.choose(e.target.value), disabled: busy },
+    ...departmentOptions(depts).map((d) => (0, import_react.createElement)("option", { key: d.id, value: d.id }, d.title))
+  ) : [
+    ...!external ? [btn("全部", () => props.choose("all"), "ee-chip", busy, { key: "all", "aria-pressed": !selected })] : [],
+    ...depts.map(
+      (d) => btn(d.name, () => props.choose(d.id), "ee-chip", busy, { key: d.id, "aria-pressed": selected === d.id })
+    )
+  ];
+  if (!data.manage) {
+    return (0, import_react.createElement)(
+      "div",
+      { "data-ee-departments": "", "data-ee-readonly": "" },
+      (0, import_react.createElement)(
+        "div",
+        { className: "ee-dept ee-flex", role: "group", "aria-label": external ? "飞书部门" : "职责部门" },
+        (0, import_react.createElement)("span", { className: "ee-muted" }, external ? "飞书部门" : "职责部门"),
+        depts.length ? choose : (0, import_react.createElement)("span", null, selected || "未分配部门"),
+        (0, import_react.createElement)("span", { className: "ee-muted ee-preview-note" }, depts.length ? "仅调整推荐" : "开启管理模式后可切换部门")
+      )
+    );
+  }
+  let edit = null;
+  if (panel && stale) {
+    edit = (0, import_react.createElement)("div", { className: "ee-panel ee-flex", role: "status" }, "其他管理者已更新诊断，请重新打开。", close);
+  } else if (panel === "diagnosis") {
+    edit = (0, import_react.createElement)(
+      "div",
+      { className: "ee-panel" },
+      (0, import_react.createElement)("strong", null, "企业诊断 · " + answers.filter(Boolean).length + "/15"),
+      (0, import_react.createElement)("p", { className: "ee-muted" }, "保存后将更新全公司的首页推荐。没有确认的项目请保留「未确认」。"),
+      (0, import_react.createElement)(
+        "div",
+        { className: "ee-diagnosis" },
+        ...questions.map(
+          ([question, ...options], i) => (0, import_react.createElement)(
+            "label",
+            { key: i },
+            "Q" + (i + 1) + "　" + question,
+            (0, import_react.createElement)(
+              "select",
+              {
+                value: answers[i] || 0,
+                disabled: busy,
+                onChange: (e) => {
+                  const next = answers.slice();
+                  next[i] = Number(e.target.value);
+                  setAnswers(next);
+                }
+              },
+              ...["未确认", ...options].map((label, value) => (0, import_react.createElement)("option", { key: value, value }, label))
+            )
+          )
+        )
+      ),
+      (0, import_react.createElement)(
+        "div",
+        { className: "ee-flex" },
+        btn("保存并重算", () => void save({ answers }), "ee-go", busy || answers.length !== 15),
+        close
+      )
+    );
+  } else if (panel === "sync") {
+    edit = (0, import_react.createElement)(
+      "div",
+      { className: "ee-panel" },
+      (0, import_react.createElement)("strong", null, "确认完整同步飞书通讯录？"),
+      (0, import_react.createElement)("p", null, "将按后台配置更新企业账号、组织和角色映射。启用离职禁用策略时，确认离职的账号将被停用。"),
+      (0, import_react.createElement)(
+        "div",
+        { className: "ee-flex" },
+        btn("确认同步", () => void save({}), "ee-go", busy),
+        close
+      )
+    );
+  } else if (panel) {
+    edit = (0, import_react.createElement)(
+      "div",
+      { className: "ee-panel" },
+      (0, import_react.createElement)("strong", null, "添加「" + panel + "」职责部门"),
+      (0, import_react.createElement)(
+        "p",
+        null,
+        "只调整企业推荐，不会授予成员权限。" + (panel === "品控合规" ? "确认已配专人或数字员工后，才会更新诊断 Q8。" : "")
+      ),
+      (0, import_react.createElement)(
+        "div",
+        { className: "ee-flex" },
+        btn("只添加部门", () => void save({ department: panel }), "", busy),
+        panel === "品控合规" ? btn("已配岗，添加并更新 Q8", () => void save({ department: panel, staffed: true }), "ee-go", busy) : null,
+        close
+      )
+    );
+  }
+  return (0, import_react.createElement)(
+    "div",
+    { "data-ee-departments": "" },
+    (0, import_react.createElement)(
+      "div",
+      { className: "ee-dept ee-flex", role: "group", "aria-label": external ? "飞书部门" : "职责部门" },
+      (0, import_react.createElement)("span", { className: "ee-muted" }, external ? "飞书部门" : "职责部门"),
+      choose,
+      !external ? (data.addable ?? []).map((name) => btn("＋ " + name, () => start(name), "ee-chip ee-add", busy, { key: name })) : null,
+      !external ? memberSelect(data.member_departments ?? [], selected, props.choose, busy) : null,
+      external || data.can_sync_feishu ? btn("同步飞书", () => start("sync"), "ee-text", busy) : null,
+      btn("企业诊断 " + data.diagnosis.confirmed + "/15", () => start("diagnosis"), "ee-text", busy, {
+        style: { marginLeft: "auto" },
+        "aria-expanded": panel === "diagnosis"
+      })
+    ),
+    edit
+  );
+}
+function portalRow(state, compact = false) {
+  const dest = sidebarDestinations(state);
+  if (!dest) return null;
+  const target = { target: "_blank", rel: "noopener noreferrer" };
+  const admin = t("appsView.adminPortal");
+  const knowledge = t("appsView.knowledgePortal");
+  const count = dest.count === void 0 ? "" : t("appsView.knowledgeGaps", { count: dest.count });
+  if (compact) {
+    const iconLink = (href, label, path) => (0, import_react.createElement)(
+      "a",
+      { ...target, href, title: label, "aria-label": label },
+      (0, import_react.createElement)(
+        "svg",
+        {
+          "aria-hidden": true,
+          width: 18,
+          height: 18,
+          viewBox: "0 0 24 24",
+          fill: "none",
+          stroke: "currentColor",
+          strokeWidth: 1.7,
+          strokeLinecap: "round",
+          strokeLinejoin: "round"
+        },
+        (0, import_react.createElement)("path", { d: path })
+      )
+    );
+    return (0, import_react.createElement)(
+      "nav",
+      { "data-ee-links": "compact", "data-ee-portal": "compact", "aria-label": t("appsView.portalLinks") },
+      iconLink(dest.admin, admin, "M3 4h18v16H3z M3 9h18 M9 9v11 M13 13h4 M13 16h2"),
+      iconLink(dest.knowledge, knowledge + count, "M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Z M12 6v14")
+    );
+  }
+  return (0, import_react.createElement)(
+    "nav",
+    { "data-ee-portal": "", "aria-label": t("appsView.portalLinks") },
+    (0, import_react.createElement)(
+      "a",
+      { ...target, href: dest.admin, title: admin },
+      (0, import_react.createElement)("span", { className: "ee-portal-icon", "aria-hidden": true }, "⚙︎"),
+      (0, import_react.createElement)("span", { className: "ee-clip" }, admin)
+    ),
+    (0, import_react.createElement)("span", { "aria-hidden": true, className: "ee-portal-sep" }, "·"),
+    (0, import_react.createElement)(
+      "a",
+      { ...target, href: dest.knowledge, title: knowledge + count },
+      (0, import_react.createElement)("span", { className: "ee-clip" }, knowledge + count),
+      (0, import_react.createElement)("span", { className: "ee-portal-arrow", "aria-hidden": true }, "↗")
+    )
+  );
+}
+function HomeLinks({
+  state,
+  collapsed,
+  inbox,
+  render,
+  apps
+}) {
+  const [items, setItems] = (0, import_react.useState)(void 0);
+  const [busy, setBusy] = (0, import_react.useState)(false);
+  const [notice, setNotice] = (0, import_react.useState)("");
+  const data = state.data;
+  const portal = portalRow(state);
+  const crm = collapsed ? void 0 : data?.crm;
+  if (!portal && !crm) return render();
+  const fetchItems = async (id) => {
+    setBusy(true);
+    setNotice("");
+    try {
+      setItems(await inbox(id));
+    } catch {
+      setNotice("无法读取待核线索，请刷新后重试");
+      setItems(void 0);
+    } finally {
+      setBusy(false);
+    }
+  };
+  const inline3 = crm && apps.some((a) => a.name === crm.name);
+  const label = t("appsView.leads");
+  const trigger = crm ? (0, import_react.createElement)(
+    "button",
+    {
+      type: "button",
+      className: inline3 ? "ee-inbox-toggle" : "ee-link",
+      disabled: busy,
+      "aria-expanded": !!items,
+      title: label,
+      "aria-label": label + "（" + crm.unread + "）",
+      onClick: () => items ? setItems(void 0) : void fetchItems()
+    },
+    inline3 ? null : label,
+    crm.unread > 0 ? (0, import_react.createElement)("span", { className: "ee-unread" }, crm.unread > 99 ? "99+" : String(crm.unread)) : (0, import_react.createElement)("span", { "aria-hidden": true, className: "ee-fold" })
+  ) : null;
+  return (0, import_react.createElement)(
+    "div",
+    null,
+    render(inline3 ? { name: crm.name, button: trigger } : void 0),
+    (0, import_react.createElement)(
+      "section",
+      { "data-ee-links": "" },
+      inline3 ? null : trigger,
+      crm && items ? (0, import_react.createElement)(
+        "div",
+        { className: "ee-inbox" },
+        items.length ? items.map(
+          (i) => (0, import_react.createElement)(
+            "div",
+            { key: i.id, className: "ee-lead" },
+            (0, import_react.createElement)("div", null, i.question),
+            btn("标为已读", () => void fetchItems(i.id), "ee-text", busy)
+          )
+        ) : (0, import_react.createElement)("div", { className: "ee-muted" }, "暂无未读线索")
+      ) : null,
+      notice ? (0, import_react.createElement)("div", { role: "status" }, notice) : null,
+      portal
+    )
+  );
+}
+
+// src/home-style.ts
+var homeCSS = `
+[data-content-phase=hero] [data-conversation-scroll]:has([data-ee-home]){
+  justify-content:flex-start!important; padding-block:clamp(12px,4vh,52px) 16px; overflow-y:auto;
+}
+[data-content-phase=hero] [data-composer-seat] :has(> [data-slot="conversation.input.dock"] [data-ee-home]) > :first-child {
+  order:-2;
+}
+[data-ee-profile]{order:-1; align-self:center; text-align:center; padding:1px 16px; font-size:13px; line-height:1.5; color:inherit; opacity:.77; overflow-wrap:anywhere}
+[data-ee-home],[data-ee-links]{
+  --ee-ink:currentColor; --ee-line:color-mix(in srgb,currentColor 13%,transparent);
+  --ee-dim:color-mix(in srgb,currentColor 66%,transparent);
+  --ee-soft:color-mix(in srgb,currentColor 3%,transparent);
+  --ee-blue:light-dark(#3453c2,#a9bfff);
+  --ee-tint:color-mix(in srgb,var(--ee-blue) 8%,transparent);
+  line-height:1.55;font-size:13px;color:inherit;text-align:left;
+}
+[data-ee-home]{order:1;margin:0 var(--dsh-composer-side-clearance,16px);min-width:0;container:eehome / inline-size;}
+[data-ee-home] *,[data-ee-links] *{box-sizing:border-box}
+:is([data-ee-home],[data-ee-links]) button{
+  font:inherit;color:inherit;line-height:1.5;cursor:pointer;padding:4px 10px;border:1px solid var(--ee-line);border-radius:8px;
+  background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:background-color .14s;
+}
+:is([data-ee-home],[data-ee-links]) button:not(:disabled):hover{background:var(--ee-tint);color:var(--ee-blue);border-color:color-mix(in srgb,var(--ee-blue) 38%,transparent)}
+:is([data-ee-home],[data-ee-links]) button:disabled{opacity:.55;cursor:default}
+:is([data-ee-home],[data-ee-links]) :is(button,select,summary,a):focus-visible{outline:2px solid var(--ee-blue);outline-offset:2px}
+:is([data-ee-home],[data-ee-links]) button.ee-go{background:#405fd8;color:white;border-color:transparent}
+:is([data-ee-home],[data-ee-links]) button.ee-go:not(:disabled):hover{background:#2d4bbc;color:white}
+:is([data-ee-home],[data-ee-links]) button.ee-text{color:var(--ee-blue);border-color:transparent;padding:3px 5px}
+[data-ee-home] .ee-flex{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+[data-ee-home] .ee-between{justify-content:space-between}
+[data-ee-home] .ee-muted,[data-ee-links] .ee-muted{color:var(--ee-dim);font-size:12px}
+[data-ee-home] .ee-guess{margin-top:4px;display:flex;align-items:center;gap:7px;min-width:0}
+[data-ee-home] .ee-guess .ee-muted{white-space:nowrap}
+[data-ee-home] button.ee-chip{border-radius:20px;min-width:0;font-size:12px;padding:4px 10px;max-width:100%;background:var(--ee-soft)}
+[data-ee-home] .ee-guess .ee-chip{max-width:31%}
+[data-ee-home] .ee-guess .ee-go{margin-left:auto;flex:none;white-space:nowrap;font-weight:550;padding:5px 12px}
+[data-ee-home] .ee-cut{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;min-width:0}
+[data-ee-home] .ee-dept{border:1px solid var(--ee-line);background:var(--ee-soft);border-radius:12px;padding:8px 10px;margin-top:12px;gap:6px}
+[data-ee-home] .ee-dept [aria-pressed=true]{background:#405fd8;color:white;border-color:transparent}
+[data-ee-home] .ee-dept .ee-add{border-style:dashed}
+[data-ee-home] .ee-dept .ee-preview-note{margin-left:auto;font-size:12px}
+[data-ee-home] .ee-dept .ee-portal{white-space:nowrap}
+@container eehome (max-width:750px){[data-ee-home] .ee-dept button.ee-chip{padding-inline:7px}}
+[data-ee-home] .ee-dept-links{margin:5px 0 0;padding:8px 12px 10px;border:1px solid var(--ee-line);border-radius:11px;overflow-wrap:anywhere}
+[data-ee-home] .ee-dept-links a{color:var(--ee-blue);border-radius:5px;padding:3px 5px;text-decoration:none}
+[data-ee-home] .ee-dept-links a:hover{text-decoration:underline;background:var(--ee-tint)}
+[data-ee-home] .ee-dept-links .ee-muted{font-size:12px;margin-top:4px}
+[data-ee-home] .ee-dept .ee-members{max-width:min(200px,100%);font:inherit;background:var(--ee-soft);color:inherit;border:1px solid var(--ee-line);border-radius:8px;padding:4px 6px}
+[data-ee-home] .ee-dept .ee-members[data-active]{color:var(--ee-blue);border-color:currentColor;background:var(--ee-tint)}
+[data-ee-home] .ee-preview-info{margin:6px 2px}
+[data-ee-home] .ee-dept select{max-width:100%}
+[data-ee-home] .ee-dept{overflow-wrap:anywhere}
+[data-ee-home] .ee-dept button.ee-chip[aria-pressed=true]:hover{color:white;background:#304cb9}
+[data-ee-home] .ee-heading{margin:15px 0 8px}
+[data-ee-home] .ee-heading strong{font-size:14px;font-weight:600}
+[data-ee-home] .ee-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+[data-ee-home] .ee-card{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--ee-line);border-radius:13px;padding:12px 14px;min-width:0;overflow:hidden}
+[data-ee-home] .ee-card:hover{border-color:color-mix(in srgb,var(--ee-blue) 39%,transparent)}
+[data-ee-home] .ee-card-main{flex:1;min-width:0}
+[data-ee-home] .ee-card-name{display:flex;align-items:baseline;gap:6px;font-weight:600;font-size:14px;line-height:21px}
+[data-ee-home] .ee-card-name .ee-muted{max-width:46%;font-weight:400;font-size:11px;flex:0 6 auto}
+[data-ee-home] .ee-card-desc{font-size:12px;color:var(--ee-dim);margin:2px 0 7px;line-height:18px;height:18px}
+[data-ee-home] .ee-card-action{display:flex;align-items:center;justify-content:space-between;gap:6px}
+[data-ee-home] .ee-card-action button{font-size:12px;padding:3px 10px;border-radius:7px;flex:none}
+[data-ee-home] .ee-tag{font-size:11.5px;line-height:20px;padding:0 7px;border-radius:5px;color:var(--ee-blue);background:var(--ee-tint)}
+[data-ee-home] .ee-caution{color:light-dark(#965007,#ffcf92);background:color-mix(in srgb,#d89933 12%,transparent)}
+[data-ee-home] .ee-panel{margin-top:12px;border:1px solid color-mix(in srgb,var(--ee-blue) 26%,transparent);padding:12px 14px;border-radius:12px;background:var(--ee-tint);overflow-wrap:anywhere}
+[data-ee-home] .ee-panel .ee-flex+.ee-flex,[data-ee-home] .ee-panel p{margin:7px 0 0}
+[data-ee-home] .ee-diagnosis{display:grid;gap:8px;grid-template-columns:1fr 1fr;margin:10px 0}
+[data-ee-home] .ee-diagnosis label{font-size:12px;min-width:0;display:flex;flex-direction:column;gap:3px}
+[data-ee-home] select{font:inherit;color:inherit;min-width:0;max-width:100%;border:1px solid var(--ee-line);border-radius:6px;background:transparent;padding:4px 6px}
+[data-ee-home] select option{color:CanvasText;background:Canvas}
+[data-ee-home] .ee-report{font-size:12px;margin:8px 0 0;color:var(--ee-dim)}
+[data-ee-shortcuts]{
+  --ee-blue:light-dark(#3655c3,#a9bfff);--ee-hover:color-mix(in srgb,currentColor 6%,transparent);
+  --ee-line:color-mix(in srgb,currentColor 12%,transparent);
+  min-width:0;width:100%;padding:5px 0 4px;margin-top:4px;border-block:1px solid var(--ee-line);
+  box-sizing:border-box;font-size:13px;line-height:1.4;
+}
+[data-ee-shortcuts] .ee-clip{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+[data-ee-shortcuts] :is(.ee-app-head,.ee-app-row,.ee-app-open,.ee-app-head button,.ee-inbox-toggle){
+  display:flex;align-items:center;min-width:0
+}
+[data-ee-shortcuts] :is(.ee-app-head button,.ee-app-open,.ee-inbox-toggle,.ee-available){
+  color:inherit;font:inherit;text-align:start;cursor:pointer;border:0;border-radius:7px;background:transparent;
+}
+[data-ee-shortcuts] .ee-app-head{justify-content:space-between;gap:4px;font-size:12px;font-weight:600}
+[data-ee-shortcuts] .ee-app-head button{gap:6px;padding:5px 7px;color:color-mix(in srgb,currentColor 68%,transparent)}
+[data-ee-shortcuts] .ee-app-head .ee-gallery-open{color:var(--ee-blue);flex:none}
+[data-ee-shortcuts] .ee-fold{
+  display:block;flex:none;box-sizing:border-box;width:6px;height:6px;
+  border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:rotate(-45deg)
+}
+[data-ee-shortcuts] :is(.ee-app-head [aria-expanded=true],.ee-inbox-toggle[aria-expanded=false]) .ee-fold{
+  transform:translateY(-1px) rotate(45deg)
+}
+[data-ee-shortcuts] .ee-inbox-toggle[aria-expanded=true] .ee-fold{transform:translateY(1px) rotate(225deg)}
+[data-ee-shortcuts] :is(.ee-app-head button,.ee-app-row,.ee-available,.ee-inbox-toggle):hover{background:var(--ee-hover)}
+[data-ee-shortcuts] :is(.ee-app-head,.ee-app-row) button:focus-visible{outline:2px solid var(--ee-blue);outline-offset:-2px}
+[data-ee-shortcuts] .ee-app-list{display:grid;grid-template-columns:minmax(0,1fr);gap:1px}
+[data-ee-shortcuts] .ee-app-row{border-radius:8px;gap:2px;padding-right:1px}
+[data-ee-shortcuts] .ee-app-open{flex:1;gap:8px;padding:5px 2px 5px 8px}
+[data-ee-shortcuts] .ee-dot{flex:0 0 6px;height:6px;border-radius:50%}
+[data-ee-shortcuts] .ee-app-row>div>button[aria-haspopup=menu]{opacity:.55;border-radius:6px;min-height:26px}
+[data-ee-shortcuts] .ee-app-row>div>button[aria-haspopup=menu]:is(:hover,:focus-visible,[aria-expanded=true]){
+  background:var(--ee-hover)!important;opacity:1}
+[data-ee-shortcuts] .ee-available{padding:5px 8px;color:var(--ee-blue);font-size:12px}
+[data-ee-shortcuts] .ee-inbox-toggle{justify-content:center;min-width:25px;padding:3px;min-height:25px}
+[data-ee-shortcuts] .ee-app-list>[role=status]{font-size:12px;padding:4px 8px;overflow-wrap:anywhere;max-height:52px;overflow:auto}
+/* On narrow screens the host turns the sidebar into a drawer. Its transform
+   also makes it the containing block for the shared fixed gallery. */
+[data-ee-shortcuts] [data-dsh-ee-ui=apps-gallery]{container:eesidegallery / inline-size}
+@container eesidegallery (max-width:490px){
+  [data-ee-shortcuts] [data-dsh-ee-ui=apps-gallery]>[role=dialog]{min-width:0;width:100%!important}
+  [data-ee-shortcuts] [data-dsh-ee-ui=apps-gallery]>[role=dialog]>div:first-child{
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:8px!important;padding:12px 12px 5px!important
+  }
+  [data-ee-shortcuts] .dshee-gsearch{grid-area:2 / 1 / 3 / -1;min-width:0;max-width:none!important;width:100%}
+  [data-ee-shortcuts] [data-dsh-ee-ui=gallery-tabs]{padding-inline:7px!important;overflow-x:auto;flex:none;gap:1px!important}
+  [data-ee-shortcuts] [data-dsh-ee-tab]{white-space:nowrap;padding-inline:6px!important}
+  [data-ee-shortcuts] [data-dsh-ee-ui=apps-gallery]>[role=dialog]>div:last-of-type{padding:12px!important;gap:12px!important}
+  [data-ee-shortcuts] [data-dsh-ee-ui=apps-gallery]>[role=dialog]>label{padding:10px!important}
+}
+[data-ee-links]{padding:0 5px;position:relative;min-width:0}
+[data-ee-links] .ee-link{width:100%;justify-content:space-between;gap:4px;text-align:left;padding:6px 8px;margin-bottom:5px;font-size:12.5px}
+[data-ee-portal]{display:flex;align-items:center;min-width:0;margin:4px 0 2px;border-radius:8px;
+  border:1px dashed color-mix(in srgb,var(--ee-blue) 35%,transparent);background:color-mix(in srgb,var(--ee-blue) 4%,transparent);
+  color:var(--ee-blue);font-size:12px;font-weight:600;line-height:1.45}
+[data-ee-portal] a{display:flex;align-items:center;gap:5px;min-width:0;min-height:31px;padding:4px 7px;
+  text-decoration:none;color:inherit;border-radius:7px}
+[data-ee-portal] a:first-of-type{max-width:53%;flex-shrink:0}
+[data-ee-portal] a:last-of-type{flex:1}
+[data-ee-portal] a:hover{background:var(--ee-tint);text-decoration:underline;text-underline-offset:3px}
+[data-ee-portal] a:focus-visible{outline-offset:-2px}
+[data-ee-portal] .ee-portal-icon,[data-ee-portal] .ee-portal-arrow{font:15px/1 "Segoe UI Symbol",sans-serif;flex:none}
+[data-ee-portal] .ee-portal-arrow{margin-inline-start:auto}
+[data-ee-portal] .ee-portal-sep{font-size:14px;opacity:.7;flex:none}
+[data-ee-portal=compact]{background:none;border:0;padding:0;margin:2px auto;flex-direction:column;gap:4px;
+  color:inherit;align-self:center;width:36px}
+[data-ee-portal=compact] a:is(:first-of-type,:last-of-type){
+  justify-content:center;width:36px;max-width:100%;height:36px;flex:none;padding:0}
+[data-ee-portal=compact] a:hover{color:var(--ee-blue)}
+[data-ee-shortcuts] .ee-unread{box-sizing:border-box;background:#c63746;color:white;font-weight:600;font-size:11px;min-width:18px;line-height:18px;border-radius:16px;padding:0 5px;text-align:center}
+[data-ee-links] .ee-inbox{max-height:min(180px,20vh);overflow:auto;padding:0 3px}
+[data-ee-links] .ee-lead{font-size:12px;white-space:normal;overflow-wrap:anywhere;border-bottom:1px solid var(--ee-line);padding:6px 0}
+[data-ee-links] .ee-lead button{font-size:11px;padding:2px 6px;margin-top:4px}
+/* DSH adds its own retry action alongside the launcher while disconnected.
+   Give the action a separate row so both its label and the identity fit. */
+[data-slot="sidebar.settings"] > :has([data-collapsed=false]>[data-ee-account]):has(>button[data-phase]){
+  display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px
+}
+[data-slot="sidebar.settings"] > :has([data-collapsed=false]>[data-ee-account])>button[data-phase]{
+  grid-row:1;justify-self:stretch;justify-content:center
+}
+[data-ee-launcher]{flex:1;min-width:0;position:relative}
+[data-ee-launcher]>button{
+  display:flex;align-items:center;justify-content:center;height:48px;padding:5px 7px;border:0;background:transparent;
+  border-radius:var(--dsw-radius-md,10px);cursor:pointer;color:var(--dsw-alias-label-primary,inherit);font:inherit;width:100%;box-sizing:border-box
+}
+[data-ee-launcher]>button[data-collapsed=true]{height:36px;width:36px;padding:0}
+[data-ee-launcher]>button:is(:hover,[aria-expanded=true]),[data-ee-menu]>button:is(:hover,:focus-visible),
+[data-ee-account-dialog] button:not([data-ee-confirm]):hover{background:var(--dsw-alias-interactive-bg-hover,color-mix(in srgb,currentColor 7%,transparent))}
+[data-ee-launcher] button:focus-visible{outline:2px solid var(--dsw-alias-brand-normal,#4777f4);outline-offset:-2px}
+[data-ee-menu],[data-ee-account-dialog]{
+  color:var(--dsw-alias-label-primary,CanvasText);background:var(--dsw-alias-bg-elevated,light-dark(#fff,#242631));
+  box-sizing:border-box;border:1px solid color-mix(in srgb,currentColor 10%,transparent);
+  box-shadow:0 6px 28px #101c371a,0 2px 5px #0c162309;font:inherit;
+  max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain
+}
+[data-ee-menu]{position:fixed;margin:0;inset:auto;width:232px;padding:5px;border-radius:14px;z-index:1000}
+[data-ee-menu]>button{
+  width:100%;display:flex;align-items:center;gap:10px;text-align:start;padding:9px 11px;min-height:39px;
+  border-radius:9px;font-size:14px;line-height:1.45;background:transparent;color:inherit;border:none;cursor:pointer
+}
+[data-ee-menu] svg{flex:none}
+[data-ee-menu] kbd{font:inherit;font-size:11px;margin-inline-start:auto;white-space:nowrap;opacity:.56}
+[data-ee-menu]>button[data-action=logout]{color:light-dark(#be3441,#ffa2ab);position:relative;margin-top:9px}
+[data-ee-menu]>button[data-action=logout]:before{
+  content:"";position:absolute;inset-inline:8px;top:-5px;height:1px;background:color-mix(in srgb,CanvasText 11%,transparent)
+}
+[data-ee-account-dialog]{margin:auto;width:386px;padding:22px;border-radius:18px;font-size:14px;line-height:1.6;text-align:start;overflow-wrap:anywhere}
+[data-ee-account-dialog]::backdrop{background:#0c142c40}
+[data-ee-account-dialog] h2{font-size:17px;font-weight:650;line-height:1.5;margin:0 0 12px;color:inherit}
+[data-ee-account-dialog] p{margin:0;color:color-mix(in srgb,currentColor 78%,transparent)}
+[data-ee-account-dialog] dl{margin:0}
+[data-ee-account-dialog] dl>div{display:flex;justify-content:space-between;gap:12px;padding-block:7px}
+[data-ee-account-dialog] dl>div+div{border-top:1px solid color-mix(in srgb,currentColor 8%,transparent)}
+[data-ee-account-dialog] dt{opacity:.64;flex:none}
+[data-ee-account-dialog] dd{margin:0;text-align:end}
+[data-ee-account-dialog] footer{margin-top:20px;display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end}
+[data-ee-account-dialog] button{border-radius:9px;cursor:pointer;padding:7px 16px;background:transparent;
+  color:inherit;border:1px solid color-mix(in srgb,currentColor 18%,transparent);font:inherit;font-weight:500}
+[data-ee-account-dialog] [data-ee-confirm]{border-color:transparent;background:#c33943;color:#fff}
+[data-ee-account-dialog] [data-ee-confirm]:hover{background:#ab2b34}
+[data-ee-account-dialog] button:disabled{opacity:.60;cursor:wait}
+[data-ee-account]{
+  display:flex;align-items:center;min-width:0;width:100%;gap:10px;color:inherit;position:relative;text-align:start;
+}
+[data-ee-account] .ee-avatar{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:50%;font-size:15px;
+  font-weight:650;line-height:1;color:white;background:linear-gradient(137deg,#64a7ff,#465ceb 83%);box-shadow:inset 0 0 0 1px #00000009}
+[data-ee-account] .ee-identity{min-width:0;flex:1;display:grid;gap:1px;line-height:1.35}
+[data-ee-account] :is(.ee-name,.ee-role){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-ee-account] .ee-name{font-size:13px;font-weight:650}
+[data-ee-account] .ee-role{font-size:11px;color:color-mix(in srgb,currentColor 67%,transparent)}
+[data-ee-account] .ee-connected{width:8px;height:8px;flex:none;border-radius:50%;background:#8b93a1;margin-inline-end:4px}
+[data-ee-account] :is(.ee-avatar,.ee-connected),[data-ee-shortcuts] :is(.ee-unread,.ee-dot){corner-shape:round}
+[data-ee-account=online] .ee-connected{background:#10b981}
+[data-ee-account=unavailable] .ee-connected{background:#d97706}
+[data-ee-account=signed-out] .ee-avatar{background:color-mix(in srgb,currentColor 10%,transparent);color:inherit}
+[data-collapsed=true]>[data-ee-account]{width:30px}
+[data-collapsed=true]>[data-ee-account] .ee-identity{display:none}
+[data-collapsed=true]>[data-ee-account] .ee-connected{position:absolute;right:0;bottom:0;margin:0;box-shadow:0 0 0 2px var(--dsw-specific-sidebar-fill,Canvas)}
+@media (max-height:600px){
+  [data-ee-shortcuts] .ee-app-open{padding-block:2px}
+  [data-ee-shortcuts] .ee-app-list{max-height:17vh;overflow-y:auto}
+  [data-ee-links] .ee-inbox{max-height:14vh}
+}
+@media (max-height:450px){
+  [data-ee-shortcuts]{max-height:24vh;overflow-y:auto}
+}
+@container eehome (max-width:630px){
+  [data-ee-home] .ee-grid,[data-ee-home] .ee-diagnosis{grid-template-columns:1fr}
+  [data-ee-home] .ee-guess{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  [data-ee-home] .ee-guess .ee-muted{grid-column:1;grid-row:1}
+  [data-ee-home] .ee-guess .ee-go{grid-column:2;grid-row:1}
+  [data-ee-home] .ee-guess .ee-chip{max-width:100%;justify-content:flex-start}
+  [data-ee-home] .ee-guess .ee-chip:nth-last-child(2):nth-child(even){grid-column:1/-1}
+  [data-ee-home] .ee-heading .ee-muted{display:none}
+}
+@media (prefers-reduced-motion: reduce){:is([data-ee-home],[data-ee-links]) button{transition:none}}
+`;
+
+// src/home-client.ts
+var NO_ACCOUNT = { key: "", base: "" };
+function createHomeUI(ctx, deps) {
+  const { remote, unwrapRemote: unwrapRemote2 } = deps;
+  const call = async (req) => {
+    if (typeof remote.home !== "function") return { legacy: true };
+    return unwrapRemote2(await remote.home(req));
+  };
+  const store = createHomeStore(call, async () => unwrapRemote2(await remote.serverSettings())?.base);
+  let catalog;
+  const catalogListeners = /* @__PURE__ */ new Set();
+  ctx.inject?.(
+    ["remote.skills"],
+    (host) => host.effect(() => {
+      catalog = host.remote.skills;
+      for (const update of catalogListeners) update();
+      return () => {
+        catalog = void 0;
+        for (const update of catalogListeners) update();
+      };
+    })
+  );
+  function useDutyPreview(state, sessionId) {
+    const [hint, setHint] = (0, import_react2.useState)(false);
+    (0, import_react2.useEffect)(() => {
+      if (!state.legacy || state.legacyDutyHint !== void 0) {
+        setHint(false);
+        return;
+      }
+      let controller;
+      const check2 = () => {
+        controller?.abort();
+        if (!catalog || !sessionId) {
+          setHint(false);
+          return;
+        }
+        controller = new AbortController();
+        const { signal } = controller;
+        const read = async () => {
+          try {
+            const result = await catalog.list({ sessionId }, signal);
+            if (!signal.aborted) setHint(result?.ok === true && hasDutyPreviewHint(result.value?.skills));
+          } catch {
+            if (!signal.aborted) setHint(false);
+          }
+        };
+        void read();
+      };
+      catalogListeners.add(check2);
+      check2();
+      const timer = setInterval(() => {
+        if (!document.hidden) check2();
+      }, 6e4);
+      return () => {
+        clearInterval(timer);
+        catalogListeners.delete(check2);
+        controller?.abort();
+      };
+    }, [sessionId, state.key, state.legacy, state.legacyDutyHint]);
+    return state.legacy && (state.legacyDutyHint ?? hint);
+  }
+  const request = async (req) => {
+    const actor = store.get().key;
+    if (!actor) throw new Error("请先登录企业账号");
+    const result = await call(req);
+    if (store.get().key !== actor) throw new Error("账号已切换，请重新操作");
+    if (!result.payload) {
+      if ([401, 403, 409].includes(result.status ?? 0)) void store.reload("");
+      throw new Error(result.problem || "企业服务暂不可用，问题仍保留在输入框中");
+    }
+    return result.payload;
+  };
+  const docks = /* @__PURE__ */ new Set();
+  const observers = /* @__PURE__ */ new Set();
+  function notify() {
+    for (const fn of observers) fn();
+  }
+  function useDocked() {
+    const [value, set2] = (0, import_react2.useState)(docks.size > 0);
+    (0, import_react2.useEffect)(() => {
+      const update = () => set2(docks.size > 0);
+      observers.add(update);
+      update();
+      return () => {
+        observers.delete(update);
+      };
+    }, []);
+    return value;
+  }
+  ctx.effect(() => {
+    if (typeof window === "undefined" || typeof document === "undefined") return () => store.dispose();
+    const refresh = () => {
+      const state = store.get();
+      if (document.hidden || !state.key || !docks.size && !state.error && !state.data?.crm && state.data?.gaps === void 0)
+        return;
+      void store.reload();
+    };
+    const timer = setInterval(refresh, 6e4);
+    window.addEventListener("focus", refresh);
+    const style = document.createElement("style");
+    style.setAttribute("data-ee-home-styles", "");
+    style.textContent = homeCSS;
+    document.head.append(style);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+      style.remove();
+      observers.clear();
+      docks.clear();
+      store.dispose();
+    };
+  });
+  function useHome() {
+    const overview = deps.useOverview();
+    const me = overview.failed || !overview.data?.me ? void 0 : { ...overview.data.me, home_base: overview.data.home_base };
+    const oldBridge = !!me && overview.data?.home_protocol !== 1;
+    const key = homeKey(me);
+    const [local, set2] = (0, import_react2.useState)(store.get());
+    (0, import_react2.useEffect)(() => {
+      const update = () => set2(store.get());
+      const off = store.subscribe(update);
+      store.identify(me, oldBridge);
+      update();
+      return off;
+    }, [key, oldBridge]);
+    if (!key || key !== local.key) return NO_ACCOUNT;
+    return !local.base && me?.home_base ? { ...local, base: me.home_base } : local;
+  }
+  const CompactPortal = () => portalRow(useHome(), true);
+  const Sidebar = ({
+    render,
+    apps,
+    collapsed
+  }) => {
+    const state = useHome();
+    const inbox = async (id) => {
+      const result = await request(id ? { action: "read", data: { id } } : { action: "inbox" });
+      if (id) void store.reload();
+      return result.items;
+    };
+    return (0, import_react2.createElement)(HomeLinks, {
+      key: state.key + "/" + (state.data?.crm?.name || "") + "/" + collapsed,
+      state,
+      inbox,
+      render,
+      apps,
+      collapsed
+    });
+  };
+  const Dock = () => {
+    const mount = (0, import_react2.useRef)(null);
+    const [hero, setHero] = (0, import_react2.useState)("");
+    (0, import_react2.useEffect)(() => {
+      const owner = mount.current?.closest("[data-content-phase]");
+      if (!owner) return;
+      const update = () => {
+        const id = owner.dataset.conversationSession;
+        const standalone = !!owner.closest('[data-phase="hero"]');
+        setHero(id && standalone && owner.dataset.contentPhase === "hero" ? id : "");
+      };
+      const observer = new MutationObserver(update);
+      observer.observe(owner, { attributes: true, attributeFilter: ["data-content-phase", "data-conversation-session"] });
+      update();
+      return () => observer.disconnect();
+    }, []);
+    return (0, import_react2.createElement)("div", { ref: mount, style: { display: "contents" } }, hero ? (0, import_react2.createElement)(Connected, { key: hero, sessionId: hero }) : null);
+  };
+  const Connected = ({ sessionId }) => {
+    const state = useHome();
+    (0, import_react2.useEffect)(() => {
+      void store.reload();
+    }, [state.key]);
+    if (!state.key || !state.data && !state.legacy && !state.error) return null;
+    return (0, import_react2.createElement)(Home, { key: state.key, state, sessionId });
+  };
+  function Home({ state, sessionId }) {
+    const info = state.data;
+    const { apps } = deps.useApps();
+    const preview = useDutyPreview(state, sessionId);
+    const [selection, setSelection] = (0, import_react2.useState)("");
+    const duty = preview ? selection.replace(/^member\//, "") : "";
+    const fallback = state.legacy ? catalogPreview(apps, duty) : void 0;
+    const cards = info?.cards ?? fallback?.cards ?? [];
+    const suggestions = info?.suggestions ?? fallback?.suggestions ?? [];
+    const [pending, setPending] = (0, import_react2.useState)(void 0);
+    const [baseID, setBaseID] = (0, import_react2.useState)(0);
+    const [toCRM, setToCRM] = (0, import_react2.useState)(false);
+    const [busy, setBusy] = (0, import_react2.useState)("");
+    const [notice, setNotice] = (0, import_react2.useState)("");
+    const flight = (0, import_react2.useRef)(0);
+    const running = (0, import_react2.useRef)(false);
+    const mounted = (0, import_react2.useRef)(false);
+    const active2 = Boolean(info || preview || fallback?.cards.length);
+    const area = (0, import_react2.useRef)(null);
+    (0, import_react2.useEffect)(() => {
+      mounted.current = true;
+      setBusy("");
+      const dock = {};
+      if (active2) {
+        docks.add(dock);
+        notify();
+      }
+      return () => {
+        mounted.current = false;
+        flight.current++;
+        running.current = false;
+        if (docks.delete(dock)) notify();
+      };
+    }, [active2]);
+    (0, import_react2.useEffect)(() => {
+      setPending(void 0);
+    }, [info?.department, info?.diagnosis.version, info?.manage, state.legacy, duty]);
+    (0, import_react2.useEffect)(() => {
+      if (!preview || !state.canReadMembers && selection.startsWith("member/")) setSelection("");
+    }, [preview, state.canReadMembers, selection]);
+    const report = (e) => {
+      setNotice(
+        e instanceof SendUnknownError ? sendUnknownNotice() : e instanceof Error ? e.message : "暂时无法办理，请稍后重试"
+      );
+    };
+    const run = async (label, task) => {
+      if (running.current) return false;
+      running.current = true;
+      const id = ++flight.current;
+      const valid = () => id === flight.current && mounted.current && store.get().key === state.key && area.current?.closest("[data-content-phase]")?.getAttribute("data-content-phase") === "hero";
+      setBusy(label);
+      setNotice("");
+      try {
+        await task(valid);
+        return valid();
+      } catch (error62) {
+        if (valid()) report(error62);
+        return false;
+      } finally {
+        if (id === flight.current) {
+          running.current = false;
+          setBusy("");
+        }
+      }
+    };
+    const cancel = () => {
+      flight.current++;
+      running.current = false;
+      setBusy("");
+      setPending(void 0);
+      setNotice("");
+    };
+    const save = (action, data) => run(action === "sync" ? "正在同步飞书" : "正在更新诊断", async (valid) => {
+      await request({ action, data });
+      if (!valid()) return;
+      await store.reload(typeof data.department === "string" ? data.department : action === "sync" ? "" : void 0);
+      if (valid()) setNotice(action === "sync" ? "已同步飞书通讯录" : "已保存，推荐已重新计算");
+    });
+    const runAction = async (card3, question, valid, draft) => {
+      if (!valid()) return;
+      if (draft && !draft.valid()) throw new Error("草稿已变更，请重新匹配");
+      setBusy(card3.action === "open" ? "正在启动" : "正在处理");
+      if (card3.action === "enable") {
+        const result2 = unwrapRemote2(
+          await remote.setSubscription({ kind: card3.target_kind, name: card3.target_name, enabled: true })
+        );
+        if (!result2?.ok) throw new Error(result2?.error || "启用失败");
+        await Promise.all([deps.reload(), store.reload()]);
+        if (valid()) {
+          setNotice("已启用，请重新选择办理入口");
+          setPending(void 0);
+        }
+        return;
+      }
+      if (card3.action !== "open") {
+        const link = state.base && card3.target_id ? state.base + "/assets/" + card3.target_id : apps.find((a) => a.name === card3.name)?.detail_url;
+        if (!link) throw new Error("请在企业应用中查看权限详情");
+        await deps.openWeb(link);
+        if (valid()) setNotice("请在企业页面完成操作，返回后重新匹配");
+        return;
+      }
+      setPending(void 0);
+      await deps.launch(card3, question || void 0);
+      draft?.clear();
+    };
+    const ask = (source, target = "", question = "", previous) => {
+      const draft = previous?.draft ?? readHomeDraft(ctx);
+      if (!draft && (source === "input" || source === "clarify") || draft && !draft.supported) {
+        setNotice("企业办理仅支持不含附件和引用的普通文本，最多 600 字。指令、附件或引用请使用原生发送。");
+        return;
+      }
+      if (source === "input") {
+        question = draft.text;
+        if (!question) {
+          setNotice("先在上方输入要办的事，再点「企业办理」。回车仍为普通对话。");
+          return;
+        }
+      } else if (source !== "clarify" && draft?.text) {
+        setNotice("输入框已有草稿。请先办理当前问题，或清空后再选择快捷入口。");
+        return;
+      }
+      if (draft && !draft.valid()) {
+        setPending(void 0);
+        setNotice("原问题已更改，请重新匹配");
+        return;
+      }
+      void run("正在匹配", async (valid) => {
+        setPending(void 0);
+        if (state.legacy) {
+          if (source === "input") {
+            const choices = findDeliveredApps(apps, question);
+            if (!choices.length) {
+              setNotice("在已启用的应用中没有找到匹配项。可点「查看全部」选择，或按回车进行普通对话。");
+              return;
+            }
+            setPending({ question, draft, result: { decision: "clarify", choices }, requestID: "" });
+            return;
+          }
+          const app = apps.find((a) => a.name === target);
+          if (!app) throw new Error("应用已不在当前目录中，请重新选择");
+          await runAction(previewCard(app), question, valid, draft);
+          return;
+        }
+        const result2 = await request({ action: "ask", data: { source, target, question } });
+        if (!valid()) return;
+        if (store.get().data?.diagnosis.version !== info?.diagnosis.version || store.get().data?.department !== info?.department) {
+          throw new Error("推荐已更新，请重新匹配");
+        }
+        if (draft && !draft.valid()) throw new Error("草稿已更改，未发送。请重新匹配。");
+        if (result2.decision === "general") {
+          setNotice("这句更适合普通对话，按回车或点输入框的发送按钮即可。");
+          return;
+        }
+        const first = result2.choices?.[0];
+        if (result2.decision === "direct" && first && (first.action === "open" || source === "card" || source === "clarify")) {
+          await runAction(first, question, valid, draft);
+          return;
+        }
+        setBaseID(0);
+        setToCRM(false);
+        setPending({
+          result: result2,
+          draft,
+          question,
+          requestID: Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, "0")).join("")
+        });
+      });
+    };
+    const refer = (p) => void run("正在提交", async (valid) => {
+      if (!p.draft?.valid()) throw new Error("草稿已更改，请重新匹配");
+      await request({
+        action: "escalate",
+        data: {
+          request_id: p.requestID,
+          question: p.question,
+          confirm: true,
+          base_id: baseID,
+          crm_id: toCRM ? p.result.crm?.id : 0
+        }
+      });
+      if (!valid()) return;
+      setPending(void 0);
+      setNotice(toCRM ? "已提交到 CRM 待核线索" + (baseID ? "，并登记知识缺口" : "") : "已登记知识缺口");
+      void store.reload();
+    });
+    const disabled = !!busy;
+    const diag = info?.diagnosis;
+    const dept = info?.member_departments?.find((d) => d.id === info.department)?.name ?? info?.departments?.find((d) => d.id === info.department)?.name ?? info?.department ?? (fallback?.matched ? duty : "");
+    const profile = [info?.org, diag?.stage, diag?.pain, diag?.version ? "诊断 v" + diag.version : ""].filter(Boolean).join("　·　");
+    const result = pending?.result;
+    let decision = null;
+    if (pending && result) {
+      const low = result.decision === "uncovered";
+      const canSubmit = !!result.crm || !!result.bases?.length;
+      decision = (0, import_react2.createElement)(
+        "div",
+        { className: "ee-panel", "data-ee-result": result.decision },
+        (0, import_react2.createElement)(
+          "div",
+          { className: "ee-flex ee-between" },
+          (0, import_react2.createElement)(
+            "strong",
+            null,
+            state.legacy ? "按已启用应用匹配，请选择后发送" : low ? "没有找到可靠的办理依据" : result.decision === "clarify" ? "你想办理哪一项？" : "此项需要先完成以下操作"
+          ),
+          btn("取消", cancel, "ee-text", disabled)
+        ),
+        (0, import_react2.createElement)("p", null, pending.question),
+        low ? (0, import_react2.createElement)(
+          "div",
+          null,
+          (0, import_react2.createElement)(
+            "p",
+            { className: "ee-muted" },
+            canSubmit ? "只提交上面这段文字。请选择接收方，确认后才会写入。" : "当前没有可提交的知识库或 CRM，请补充问题后再试。"
+          ),
+          (0, import_react2.createElement)(
+            "div",
+            { className: "ee-flex" },
+            result.bases?.length ? (0, import_react2.createElement)(
+              "select",
+              {
+                value: baseID,
+                disabled,
+                "aria-label": "登记知识缺口",
+                onChange: (e) => setBaseID(Number(e.target.value))
+              },
+              (0, import_react2.createElement)("option", { value: 0 }, "不登记知识缺口"),
+              ...result.bases.map((b) => (0, import_react2.createElement)("option", { key: b.id, value: b.id }, "提交给「" + b.title + "」维护者"))
+            ) : null,
+            result.crm ? (0, import_react2.createElement)(
+              "label",
+              null,
+              (0, import_react2.createElement)("input", {
+                type: "checkbox",
+                checked: toCRM,
+                disabled,
+                onChange: (e) => setToCRM(e.target.checked)
+              }),
+              " 转交「" + result.crm.title + "」负责人核实"
+            ) : null,
+            canSubmit ? btn("确认提交", () => refer(pending), "ee-go", disabled || !baseID && !toCRM) : null
+          )
+        ) : (0, import_react2.createElement)(
+          "div",
+          { className: "ee-flex" },
+          ...(result.choices ?? []).map((c) => {
+            const action = {
+              open: "",
+              enable: " · 启用",
+              request: " · 申请使用",
+              authorize: " · 去授权",
+              details: " · 查看详情"
+            }[c.action];
+            return btn(c.title + action, () => ask("clarify", c.name, pending.question, pending), "", disabled, {
+              key: c.name
+            });
+          })
+        )
+      );
+    }
+    if (!active2)
+      return state.error ? (0, import_react2.createElement)(
+        "div",
+        { className: "ee-report", style: { order: 1, fontSize: 12, textAlign: "center" } },
+        state.error,
+        "　",
+        btn("重试", () => void store.reload(""))
+      ) : null;
+    return (0, import_react2.createElement)(
+      "div",
+      { style: { display: "contents" } },
+      profile ? (0, import_react2.createElement)("div", { "data-ee-profile": "" }, profile) : null,
+      (0, import_react2.createElement)(
+        "section",
+        { ref: area, "data-ee-home": "", "aria-label": "企业办理与推荐" },
+        (0, import_react2.createElement)(
+          "div",
+          { className: "ee-guess" },
+          suggestions.length ? (0, import_react2.createElement)("span", { className: "ee-muted" }, "猜你想办") : null,
+          ...suggestions.map(
+            (item) => (0, import_react2.createElement)(
+              "button",
+              {
+                type: "button",
+                key: item.name,
+                className: "ee-chip",
+                disabled,
+                title: item.text,
+                onClick: () => ask("suggestion", item.name, item.text)
+              },
+              (0, import_react2.createElement)("span", { className: "ee-cut" }, item.text)
+            )
+          ),
+          btn("企业办理", () => ask("input"), "ee-go", disabled, {
+            "aria-label": "企业办理",
+            title: state.legacy ? "按已启用的应用名称查找，选定后才会发送。按回车仍为普通聊天。" : "用上方输入框中的问题匹配企业应用。按回车仍为普通聊天。"
+          })
+        ),
+        busy || notice ? (0, import_react2.createElement)(
+          "div",
+          { className: "ee-report", role: "status" },
+          busy || notice,
+          busy === "正在匹配" ? btn("取消", cancel, "ee-text") : null
+        ) : null,
+        decision,
+        info ? (0, import_react2.createElement)(DepartmentPanel, {
+          key: info.mode + String(info.manage),
+          data: info,
+          busy: disabled || state.loading,
+          choose: (dept2) => {
+            cancel();
+            void store.reload(dept2);
+          },
+          save
+        }) : preview ? (0, import_react2.createElement)(DutyPreview, {
+          selected: selection,
+          accountDepartment: state.accountDepartment,
+          readBase: async () => {
+            const base = state.base || unwrapRemote2(await remote.serverSettings())?.base;
+            return state.key === store.get().key ? base : "";
+          },
+          readMembers: state.canReadMembers ? async () => (await request({ action: "members" })).names : void 0,
+          busy: disabled,
+          choose: (name) => {
+            cancel();
+            setSelection(name);
+          }
+        }) : null,
+        info?.duty_fallback || duty && !fallback?.matched && cards.length > 0 ? (0, import_react2.createElement)(
+          "div",
+          { className: "ee-muted ee-preview-info", role: "status" },
+          info?.duty_fallback ? "当前推荐中没有与「" + dept + "」直接匹配的项目，显示企业推荐。" : "暂无与「" + duty + "」直接匹配的已启用应用，显示企业推荐。"
+        ) : null,
+        (0, import_react2.createElement)(
+          "div",
+          { className: "ee-flex ee-between ee-heading" },
+          (0, import_react2.createElement)(
+            "div",
+            { className: "ee-flex" },
+            (0, import_react2.createElement)("strong", null, dept && !info?.duty_fallback ? dept + "推荐" : "企业推荐"),
+            info?.relay ? (0, import_react2.createElement)("span", { className: "ee-muted" }, info.relay) : null
+          ),
+          (0, import_react2.createElement)(
+            "div",
+            { className: "ee-flex" },
+            info?.needs_admin ? btn("管理模式", () => void deps.openWeb(state.base + "/tokens"), "ee-text", disabled, {
+              title: "在我的令牌中开启管理模式后可管理首页职责与诊断"
+            }) : null,
+            btn("查看全部　›", deps.more, "ee-text", disabled)
+          )
+        ),
+        cards.length ? renderCards(cards, disabled, (c) => ask("card", c.name)) : (0, import_react2.createElement)("div", { className: "ee-muted" }, "暂无可用推荐，请从「查看全部」选择企业应用。")
+      )
+    );
+  }
+  ctx.slots.inject(
+    "conversation.input.dock",
+    () => ctx.slots.register(
+      {
+        name: "conversation.input.dock",
+        id: "dsh-ee-home",
+        order: 100
+      },
+      Dock
+    )
+  );
+  return { Sidebar, CompactPortal, useDocked, reset: () => store.identify(void 0) };
+}
+
 // src/web-link.ts
 function createWebOpener(remote, unwrapRemote2, open2 = (url2) => {
   window.open(url2, "_blank", "noopener,noreferrer");
@@ -24276,6 +26621,38 @@ function interceptWebLinks(base, openWeb) {
 }
 
 // src/session-status.ts
+function legacySessionStatus(ctx) {
+  const ui = ctx.get("uiSession");
+  return ui && Object.hasOwn(ui, "sessionStatus") ? ui.sessionStatus : void 0;
+}
+function observeSessionSnapshots(ctx, publish) {
+  const adapt = createSessionSnapshotAdapter();
+  const list = ctx.sessions?.list;
+  const legacy = legacySessionStatus(ctx);
+  let status = legacy;
+  const update = () => publish(adapt(list?.getSnapshot?.(), status));
+  ctx.effect(() => {
+    update();
+    const offList = list?.subscribe?.(update);
+    const offLegacy = legacy?.subscribe?.(update);
+    return () => {
+      offList?.();
+      offLegacy?.();
+    };
+  });
+  if (!legacy) ctx.inject(["uiSession", "uiSession.sessionStatus"], (scoped) => {
+    scoped.effect(() => {
+      status = scoped.uiSession.sessionStatus;
+      update();
+      const off = status.subscribe(update);
+      return () => {
+        off();
+        status = void 0;
+        update();
+      };
+    });
+  });
+}
 function createSessionSnapshotAdapter() {
   const previousRunning = /* @__PURE__ */ new Map();
   const stopped = /* @__PURE__ */ new Set();
@@ -24340,7 +26717,6 @@ function visibleAppStatus(status, key, seen) {
 // src/apps-client.ts
 function registerApps(ctx, remote, useOverview, unwrapRemote2) {
   let snapshot = { apps: [], available: [], bindings: {}, busy: false };
-  const adaptSessions = createSessionSnapshotAdapter();
   const seen = /* @__PURE__ */ new Set();
   let started = false;
   let loaded = false;
@@ -24349,62 +26725,72 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
     snapshot = { ...snapshot, ...patch };
     for (const listener of listeners3) listener();
   };
-  const refresh = singleFlight(async () => {
+  let active2 = false;
+  let epoch = 0;
+  const load = () => singleFlight(async () => {
+    if (!active2) return;
+    const current = epoch;
     update({ busy: true });
     try {
       const apps = unwrapRemote2(await remote.apps());
+      if (epoch !== current) return;
       update({ apps: Array.isArray(apps) ? apps : [] });
     } catch {
     }
+    if (epoch !== current) return;
     try {
       const available = typeof remote.availableApps === "function" ? unwrapRemote2(await remote.availableApps()) : [];
+      if (epoch !== current) return;
       update({ available: Array.isArray(available) ? available : [] });
     } catch {
     }
+    if (epoch !== current) return;
     try {
       if (typeof remote.appBindings === "function") {
         const bindings = unwrapRemote2(await remote.appBindings());
-        if (bindings && typeof bindings === "object") update({ bindings });
+        if (epoch === current && bindings && typeof bindings === "object") update({ bindings });
       }
     } catch {
     } finally {
-      loaded = true;
-      update({ busy: false });
+      if (epoch === current) {
+        loaded = true;
+        update({ busy: false });
+      }
     }
   });
-  const refreshCenter = singleFlight(async () => {
-    if (typeof remote.center !== "function") return;
+  const loadCenter = () => singleFlight(async () => {
+    const current = epoch;
+    if (!active2 || typeof remote.center !== "function") return;
     update({ centerLoading: !snapshot.center });
     try {
       const center = unwrapRemote2(await remote.center());
-      if (center && typeof center === "object") update({ center });
+      if (epoch === current && center && typeof center === "object") update({ center });
     } catch {
     } finally {
-      update({ centerLoading: false });
+      if (epoch === current) update({ centerLoading: false });
     }
   });
+  let loadCurrent = load();
+  let loadCurrentCenter = loadCenter();
+  const refresh = () => loadCurrent();
+  const refreshCenter = () => loadCurrentCenter();
   ctx.effect(() => {
     const timer = setInterval(() => {
       if (started) void refresh();
     }, 6e4);
     return () => clearInterval(timer);
   });
-  const readSessions = () => adaptSessions(ctx.sessions?.list?.getSnapshot?.(), ctx.get("uiSession")?.sessionStatus);
-  ctx.effect(() => {
-    update({ sessionSnapshot: readSessions() });
-    const disposals = [ctx.sessions?.list?.subscribe?.(() => update({ sessionSnapshot: readSessions() })), ctx.get("uiSession")?.sessionStatus?.subscribe?.(() => update({ sessionSnapshot: readSessions() }))];
-    return () => {
-      for (const dispose of disposals) if (typeof dispose === "function") dispose();
-    };
-  });
-  const useApps = () => {
-    const [local, setLocal] = (0, import_react.useState)(snapshot);
-    (0, import_react.useEffect)(() => {
+  observeSessionSnapshots(ctx, (sessionSnapshot) => update({ sessionSnapshot }));
+  const useApps = (observeOnly = false) => {
+    const [local, setLocal] = (0, import_react3.useState)(snapshot);
+    (0, import_react3.useEffect)(() => {
       const listener = () => setLocal(snapshot);
       listeners3.add(listener);
       listener();
-      started = true;
-      void refresh();
+      if (!observeOnly || !started) {
+        started = true;
+        void refresh();
+      }
       return () => {
         listeners3.delete(listener);
       };
@@ -24421,8 +26807,9 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
     return copy(app);
   };
   const bind = async (app, id) => {
+    const current = epoch;
     const bindings = unwrapRemote2(await remote.bindApp({ name: app.name, sessionId: id }));
-    if (bindings && typeof bindings === "object") update({ bindings });
+    if (epoch === current && bindings && typeof bindings === "object") update({ bindings });
   };
   const markSeen = (app) => {
     const id = snapshot.bindings[app.name]?.sessionId;
@@ -24446,6 +26833,36 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
   const launchHero = resumeOr(launcher.launchHero);
   const openWithFallback = (app, launch) => launcher.run(() => launch(app), () => fill(app));
   const openWeb = createWebOpener(remote, unwrapRemote2);
+  let showGallery;
+  const home = createHomeUI(ctx, {
+    remote,
+    useOverview,
+    unwrapRemote: unwrapRemote2,
+    useApps: () => useApps(true),
+    reload: refresh,
+    openWeb,
+    more: () => showGallery?.(),
+    launch: async (card3, question) => {
+      if (card3.kind === "skill" || card3.kind === "prompt") {
+        const id = currentSessionOf(ctx.sessions?.list?.getSnapshot?.());
+        if (!id) throw new Error("请回到新会话后再试");
+        try {
+          await sendToSession(ctx, id, "/" + card3.name + (question ? "\n" + question : ""));
+        } catch (error62) {
+          throw new SendUnknownError(error62);
+        }
+        return;
+      }
+      const app = snapshot.apps.find((a) => a.name === card3.name);
+      if (!app) {
+        void refresh();
+        throw new Error("应用目录正在更新，请稍后重试");
+      }
+      markSeen(app);
+      if (question) await launcher.launchHero(app, question);
+      else await launchHero(app);
+    }
+  });
   const web = (app) => {
     if (app.web_url) void openWeb(app.web_url);
   };
@@ -24494,8 +26911,10 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
       }).catch(() => setNotice(t("apps.disableFailedNetwork")));
     },
     unbind: (app) => {
+      const current = epoch;
       void remote.unbindApp({ name: app.name }).then((result) => {
         const bindings = unwrapRemote2(result);
+        if (epoch !== current) return;
         update({ bindings });
         setNotice(t("apps.unbound"));
       }).catch(() => setNotice(t("apps.unbindFailed")));
@@ -24522,16 +26941,16 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
     }
   });
   const useSidebarMode = () => {
-    const [mode, setMode] = (0, import_react.useState)(readSidebarMode());
-    (0, import_react.useEffect)(() => subscribeSidebarMode(() => setMode(readSidebarMode())), []);
+    const [mode, setMode] = (0, import_react3.useState)(readSidebarMode());
+    (0, import_react3.useEffect)(() => subscribeSidebarMode(() => setMode(readSidebarMode())), []);
     return mode;
   };
   const useLayers = () => {
-    const [galleryOpen, setGalleryOpen] = (0, import_react.useState)(false);
-    const [menuFor, setMenuFor] = (0, import_react.useState)("");
-    const [menuAnchor, setMenuAnchor] = (0, import_react.useState)(void 0);
-    const [query, setQuery] = (0, import_react.useState)("");
-    const [tab, setTabState] = (0, import_react.useState)("apps");
+    const [galleryOpen, setGalleryOpen] = (0, import_react3.useState)(false);
+    const [menuFor, setMenuFor] = (0, import_react3.useState)("");
+    const [menuAnchor, setMenuAnchor] = (0, import_react3.useState)(void 0);
+    const [query, setQuery] = (0, import_react3.useState)("");
+    const [tab, setTabState] = (0, import_react3.useState)("apps");
     const setTab = (next) => {
       setTabState(next);
       setQuery("");
@@ -24547,7 +26966,7 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
       setQuery("");
       setTabState("apps");
     };
-    (0, import_react.useEffect)(() => {
+    (0, import_react3.useEffect)(() => {
       if (galleryOpen) void refreshCenter();
     }, [galleryOpen]);
     const toggleMenu = (name, event) => {
@@ -24562,7 +26981,7 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
       setMenuAnchor({ up, right: rect ? Math.max(8, innerW - rect.right) : 8, top: rect ? rect.bottom + 4 : void 0, bottom: rect ? innerH - rect.top + 4 : 64 });
       setMenuFor(name);
     };
-    (0, import_react.useEffect)(() => {
+    (0, import_react3.useEffect)(() => {
       if (!menuFor && !galleryOpen) return;
       if (typeof window === "undefined") return;
       const onKey = (event) => {
@@ -24585,15 +27004,21 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
     }, [menuFor, galleryOpen]);
     return { galleryOpen, setGalleryOpen, menuFor, menuAnchor, query, setQuery, tab, setTab, closeMenu, closeLayers, toggleMenu };
   };
+  const Footer = ({ wide = true }) => {
+    const mode = useSidebarMode();
+    const overview = useOverview();
+    if (mode === "hidden" || !overview.data?.me) return null;
+    return wide ? (0, import_react3.createElement)(AppsSection) : (0, import_react3.createElement)(home.CompactPortal);
+  };
   const makeAppsSection = (placement) => () => {
     const overview = useOverview();
-    const state = useApps();
+    const state = useApps(placement === "sidebar");
     const mode = useSidebarMode();
     const layers = useLayers();
-    const [panelCollapsed, setPanelCollapsed] = (0, import_react.useState)(false);
-    const [notice, setNotice] = (0, import_react.useState)("");
-    const [availableOpen, setAvailableOpen] = (0, import_react.useState)(false);
-    const [confirmDisable, setConfirmDisable] = (0, import_react.useState)("");
+    const [panelCollapsed, setPanelCollapsed] = (0, import_react3.useState)(false);
+    const [notice, setNotice] = (0, import_react3.useState)("");
+    const [availableOpen, setAvailableOpen] = (0, import_react3.useState)(false);
+    const [confirmDisable, setConfirmDisable] = (0, import_react3.useState)("");
     if (!overview.data && !overview.failed) return null;
     const sidebar = placement === "sidebar";
     if (sidebar && mode === "hidden") return null;
@@ -24623,7 +27048,7 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
       const id = state.bindings[app.name]?.sessionId;
       return [app.name, id ? visibleAppStatus(applicationStatus(state.sessionSnapshot, id), `${app.name}:${id}`, seen) : void 0];
     }));
-    return appsSection(import_react.createElement, {
+    const view = {
       apps: state.apps,
       available: state.available,
       availableOpen,
@@ -24642,7 +27067,14 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
       tab: layers.tab,
       center: state.center,
       centerLoading: state.centerLoading
-    }, actions);
+    };
+    if (!sidebar || !view.loggedIn) return appsSection(import_react3.createElement, view, actions);
+    const render = (crm) => sidebarApps(import_react3.createElement, view, actions, crm);
+    return (0, import_react3.createElement)(
+      "div",
+      { "data-ee-shortcuts": "" },
+      (0, import_react3.createElement)(home.Sidebar, { render, apps: state.apps, collapsed })
+    );
   };
   const AppsSection = makeAppsSection("sidebar");
   const PanelAppsSection = makeAppsSection("panel");
@@ -24657,9 +27089,9 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
     return column;
   };
   const useBelowComposer = (anchor2, probe, ready) => {
-    const [place, setPlace] = (0, import_react.useState)(void 0);
-    const [missing, setMissing] = (0, import_react.useState)(false);
-    (0, import_react.useEffect)(() => {
+    const [place, setPlace] = (0, import_react3.useState)(void 0);
+    const [missing, setMissing] = (0, import_react3.useState)(false);
+    (0, import_react3.useEffect)(() => {
       if (!ready || typeof window === "undefined") return;
       const seat = anchor2.current?.closest?.("[data-composer-seat]") ?? window.document?.querySelector?.("[data-composer-seat]");
       if (!seat) {
@@ -24696,20 +27128,29 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
     return { place, missing };
   };
   const HeroApps = () => {
+    const overview = useOverview();
     const state = useApps();
     const mode = useSidebarMode();
     const layers = useLayers();
-    const [notice, setNotice] = (0, import_react.useState)("");
-    const anchor2 = (0, import_react.useRef)(null);
-    const probe = (0, import_react.useRef)(null);
-    const { place, missing } = useBelowComposer(anchor2, probe, state.apps.length > 0);
+    const docked = home.useDocked();
+    (0, import_react3.useEffect)(() => {
+      const openGallery = () => layers.setGalleryOpen(true);
+      showGallery = openGallery;
+      return () => {
+        if (showGallery === openGallery) showGallery = void 0;
+      };
+    }, []);
+    const [notice, setNotice] = (0, import_react3.useState)("");
+    const anchor2 = (0, import_react3.useRef)(null);
+    const probe = (0, import_react3.useRef)(null);
+    const { place, missing } = useBelowComposer(anchor2, probe, !docked && state.apps.length > 0);
     const open2 = (app) => {
       layers.closeLayers();
       void openWithFallback(app, launchHero).then(setNotice);
     };
     const query = layers.query.trim().toLowerCase();
     const filtered = state.apps.filter((app) => !query || `${app.title} ${app.description} ${app.name}`.toLowerCase().includes(query));
-    const gallery = appsGallery(import_react.createElement, { apps: state.apps, available: state.available, loggedIn: true, galleryOpen: layers.galleryOpen, query: layers.query, sidebarHidden: mode === "hidden", tab: layers.tab, center: state.center, centerLoading: state.centerLoading, notice }, {
+    const gallery = appsGallery(import_react3.createElement, { apps: state.apps, available: state.available, loggedIn: true, galleryOpen: layers.galleryOpen, query: layers.query, sidebarHidden: mode === "hidden", tab: layers.tab, center: state.center, centerLoading: state.centerLoading, notice }, {
       ...useActions(setNotice, launchHero),
       open: open2,
       search: layers.setQuery,
@@ -24718,16 +27159,18 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
       toggleGallery: () => layers.setGalleryOpen(!layers.galleryOpen),
       setSidebarHidden: (hidden) => setSidebarMode(hidden ? "hidden" : "shown")
     }, filtered);
+    if (!overview.data?.me) return null;
+    if (docked) return gallery;
     if (!state.apps.length) return null;
-    const fallback = missing ? (0, import_react.createElement)("button", { type: "button", onClick: () => layers.setGalleryOpen(true), "data-dsh-ee-ui": "hero-apps", style: { border: 0, background: "transparent", color: "inherit", cursor: "pointer", fontSize: 12, padding: "4px 7px", whiteSpace: "nowrap" } }, t("apps.enterpriseApps")) : null;
-    return (0, import_react.createElement)(
+    const fallback = missing ? (0, import_react3.createElement)("button", { type: "button", onClick: () => layers.setGalleryOpen(true), "data-dsh-ee-ui": "hero-apps", style: { border: 0, background: "transparent", color: "inherit", cursor: "pointer", fontSize: 12, padding: "4px 7px", whiteSpace: "nowrap" } }, t("apps.enterpriseApps")) : null;
+    return (0, import_react3.createElement)(
       "span",
       { ref: anchor2, "data-dsh-ee-ui": "hero-anchor", style: { display: "inline-flex", width: fallback ? void 0 : 0, height: fallback ? void 0 : 0 } },
       fallback,
-      (0, import_react.createElement)(
+      (0, import_react3.createElement)(
         "span",
         { ref: probe, style: { position: "fixed", left: 0, top: 0, width: 0, height: 0, zIndex: 4 } },
-        heroStrip(import_react.createElement, state.apps, place, open2, () => layers.setGalleryOpen(true), notice)
+        heroStrip(import_react3.createElement, state.apps, place, open2, () => layers.setGalleryOpen(true), notice)
       ),
       gallery
     );
@@ -24735,21 +27178,32 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
   const InProgress = () => {
     const state = useApps();
     const items = inProgressItems(state.apps, state.bindings, (id) => applicationStatus(state.sessionSnapshot, id));
-    return inProgressView(import_react.createElement, items, (item) => {
+    return inProgressView(import_react3.createElement, items, (item) => {
       void openSession(ctx, item.sessionId).catch(() => void 0);
     });
   };
-  const AppsPanel = () => (0, import_react.createElement)("div", null, (0, import_react.createElement)(InProgress), (0, import_react.createElement)(PanelAppsSection));
-  ctx.slots.inject("sidebar.footer.action", () => ctx.slots.register({ name: "sidebar.footer.action", id: "dsh-ee-apps", order: 30, label: t("apps.enterpriseApps") }, AppsSection));
+  const AppsPanel = () => (0, import_react3.createElement)("div", null, (0, import_react3.createElement)(InProgress), (0, import_react3.createElement)(PanelAppsSection));
+  ctx.slots.inject("sidebar.footer.action", () => ctx.slots.register({ name: "sidebar.footer.action", id: "dsh-ee-apps", order: 30, label: t("apps.enterpriseApps") }, Footer));
   ctx.slots.inject("conversation.hero.options", () => ctx.slots.register({ name: "conversation.hero.options", id: "dsh-ee-apps", order: 100, label: t("apps.enterpriseApps") }, HeroApps));
   return {
     AppsPanel,
     appsNow: () => snapshot.apps,
     appsLoaded: () => loaded,
-    loadApps: () => {
-      started = true;
-      return refresh();
+    accountChanged: (connected) => {
+      active2 = connected;
+      epoch++;
+      seen.clear();
+      home.reset();
+      loaded = !connected;
+      loadCurrent = load();
+      loadCurrentCenter = loadCenter();
+      update({ apps: [], available: [], bindings: {}, center: void 0, centerLoading: false, busy: false });
+      if (connected) {
+        started = true;
+        void refresh();
+      }
     },
+    loadApps: refresh,
     subscribeApps: (listener) => {
       listeners3.add(listener);
       return () => {
@@ -24770,7 +27224,7 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
 }
 
 // src/workbench-client.ts
-var import_react2 = require("react");
+var import_react4 = require("react");
 
 // src/workbench.ts
 var workbenchScheme = "dsh-resource://dsh-ee-workbench/";
@@ -25261,7 +27715,7 @@ function numericColumns(rows, width) {
     return filled > 0 && num / filled >= 0.8;
   });
 }
-function inline(h, text, marks, keyBase) {
+function inline(h4, text, marks, keyBase) {
   const segs = inlineSegs(text);
   const ranges = marks?.ranges ?? [];
   const out = [];
@@ -25287,11 +27741,11 @@ function inline(h, text, marks, keyBase) {
     pieces.forEach((p, pi) => {
       const key = `${keyBase}:${si}:${pi}`;
       let node2 = p.text;
-      if (seg.code) node2 = h("code", { key: `${key}c` }, node2);
-      if (seg.bold) node2 = h("strong", { key: `${key}b` }, node2);
-      if (seg.href) node2 = h("a", { key: `${key}a`, href: seg.href, target: seg.href.startsWith("#") ? void 0 : "_blank", rel: "noreferrer" }, node2);
-      if (p.mark) node2 = h("mark", { key: `${key}m`, className: "kbr-mark" }, node2);
-      out.push(typeof node2 === "string" ? h("span", { key }, node2) : node2);
+      if (seg.code) node2 = h4("code", { key: `${key}c` }, node2);
+      if (seg.bold) node2 = h4("strong", { key: `${key}b` }, node2);
+      if (seg.href) node2 = h4("a", { key: `${key}a`, href: seg.href, target: seg.href.startsWith("#") ? void 0 : "_blank", rel: "noreferrer" }, node2);
+      if (p.mark) node2 = h4("mark", { key: `${key}m`, className: "kbr-mark" }, node2);
+      out.push(typeof node2 === "string" ? h4("span", { key }, node2) : node2);
     });
     pos += end;
   });
@@ -25305,70 +27759,70 @@ function lineProps(n, ctx, extra = "") {
 }
 var pageHeading = /^第\s*(\d+)\s*页(?:\s+(.*))?$/;
 var rowsHeading = /^第\s*\d+\s*～\s*\d+\s*行$/;
-function blockView(h, b, ctx, opt) {
+function blockView(h4, b, ctx, opt) {
   const marks = ctx.marks;
   switch (b.kind) {
     case "heading": {
       const n = b.line.n;
       const pm = pageHeading.exec(b.text);
       if (opt.format === "pdf" && b.level === 2 && pm) {
-        return h("div", { ...lineProps(n, ctx, "kbr-page"), role: "separator" }, h("span", null, t("kbDocRender.page", { page: pm[1] })));
+        return h4("div", { ...lineProps(n, ctx, "kbr-page"), role: "separator" }, h4("span", null, t("kbDocRender.page", { page: pm[1] })));
       }
       if ((opt.format === "xlsx" || opt.format === "csv") && rowsHeading.test(b.text)) {
-        return h("div", lineProps(n, ctx, "kbr-rows"), b.text);
+        return h4("div", lineProps(n, ctx, "kbr-rows"), b.text);
       }
       if (opt.format === "xlsx" && b.level === 1) {
-        if (opt.sheet) return h("span", lineProps(n, ctx));
-        return h("div", lineProps(n, ctx, "kbr-sheet"), inline(h, b.text, marks.get(n), `h${n}`));
+        if (opt.sheet) return h4("span", lineProps(n, ctx));
+        return h4("div", lineProps(n, ctx, "kbr-sheet"), inline(h4, b.text, marks.get(n), `h${n}`));
       }
-      return h(`h${Math.min(6, b.level)}`, lineProps(n, ctx), inline(h, b.text, marks.get(n), `h${n}`));
+      return h4(`h${Math.min(6, b.level)}`, lineProps(n, ctx), inline(h4, b.text, marks.get(n), `h${n}`));
     }
     case "para": {
       const notes = opt.format === "pptx" && b.lines[0]?.text.startsWith("备注：");
-      return h(
+      return h4(
         "p",
         { key: `p${b.lines[0].n}`, className: notes ? "kbr-notes" : void 0 },
-        ...b.lines.map((l) => h("span", { ...lineProps(l.n, ctx), style: { display: "block" } }, inline(h, l.text, marks.get(l.n), `p${l.n}`)))
+        ...b.lines.map((l) => h4("span", { ...lineProps(l.n, ctx), style: { display: "block" } }, inline(h4, l.text, marks.get(l.n), `p${l.n}`)))
       );
     }
     case "list": {
       const tag2 = b.ordered ? "ol" : "ul";
       const start = b.ordered ? Number.parseInt(b.items[0].marker, 10) : void 0;
-      return h(
+      return h4(
         tag2,
         { key: `l${b.items[0].line.n}`, start: start && start !== 1 ? start : void 0 },
-        ...b.items.map((it) => h("li", { ...lineProps(it.line.n, ctx), style: it.indent ? { marginLeft: `${it.indent * 1.2}em` } : void 0 }, inline(h, it.text, marks.get(it.line.n), `li${it.line.n}`)))
+        ...b.items.map((it) => h4("li", { ...lineProps(it.line.n, ctx), style: it.indent ? { marginLeft: `${it.indent * 1.2}em` } : void 0 }, inline(h4, it.text, marks.get(it.line.n), `li${it.line.n}`)))
       );
     }
     case "quote": {
       if (b.notice) {
-        return h(
+        return h4(
           "div",
           { key: `q${b.lines[0].n}`, className: "kbr-notice", role: "note" },
-          ...b.lines.map((l, k) => h("span", { ...lineProps(l.n, ctx), style: { display: "block" } }, inline(h, b.texts[k], marks.get(l.n), `q${l.n}`)))
+          ...b.lines.map((l, k) => h4("span", { ...lineProps(l.n, ctx), style: { display: "block" } }, inline(h4, b.texts[k], marks.get(l.n), `q${l.n}`)))
         );
       }
-      return h(
+      return h4(
         "blockquote",
         { key: `q${b.lines[0].n}` },
-        ...b.lines.map((l, k) => h("span", { ...lineProps(l.n, ctx), style: { display: "block" } }, inline(h, b.texts[k], marks.get(l.n), `q${l.n}`)))
+        ...b.lines.map((l, k) => h4("span", { ...lineProps(l.n, ctx), style: { display: "block" } }, inline(h4, b.texts[k], marks.get(l.n), `q${l.n}`)))
       );
     }
     case "code":
-      return h("pre", { key: `c${b.lines[0].n}` }, ...b.lines.map((l) => h("span", { ...lineProps(l.n, ctx), style: { display: "block" } }, l.text || " ")));
+      return h4("pre", { key: `c${b.lines[0].n}` }, ...b.lines.map((l) => h4("span", { ...lineProps(l.n, ctx), style: { display: "block" } }, l.text || " ")));
     case "table": {
       const width = Math.max(b.head.length, ...b.rows.map((r) => r.cells.length));
       const num = numericColumns(b.rows.map((r) => r.cells), width);
-      const cell2 = (tag2, text, j, n) => h(tag2, { key: `${tag2}${n}:${j}`, className: num[j] ? "kbr-num" : void 0 }, inline(h, text, void 0, `t${n}:${j}`));
+      const cell2 = (tag2, text, j, n) => h4(tag2, { key: `${tag2}${n}:${j}`, className: num[j] ? "kbr-num" : void 0 }, inline(h4, text, void 0, `t${n}:${j}`));
       const first = b.headLine?.n ?? b.rows[0]?.line.n ?? 0;
-      return h(
+      return h4(
         "div",
         { key: `t${first}`, className: "kbr-table" },
-        h(
+        h4(
           "table",
           null,
-          b.headLine ? h("thead", null, h("tr", lineProps(b.headLine.n, ctx), ...Array.from({ length: width }, (_, j) => cell2("th", b.head[j] ?? "", j, b.headLine.n)))) : null,
-          h("tbody", null, ...b.rows.map((r) => h("tr", lineProps(r.line.n, ctx), ...Array.from({ length: width }, (_, j) => cell2("td", r.cells[j] ?? "", j, r.line.n)))))
+          b.headLine ? h4("thead", null, h4("tr", lineProps(b.headLine.n, ctx), ...Array.from({ length: width }, (_, j) => cell2("th", b.head[j] ?? "", j, b.headLine.n)))) : null,
+          h4("tbody", null, ...b.rows.map((r) => h4("tr", lineProps(r.line.n, ctx), ...Array.from({ length: width }, (_, j) => cell2("td", r.cells[j] ?? "", j, r.line.n)))))
         )
       );
     }
@@ -25385,16 +27839,16 @@ function sheetBlocks(blocks, sheet) {
   }
   return out;
 }
-function docView(h, blocks, marks, opt = {}) {
+function docView(h4, blocks, marks, opt = {}) {
   const shown = sheetBlocks(blocks, opt.sheet);
   const ctx = { marks, hl: opt.highlight, hitDone: false };
-  const children = [h("style", { key: "css" }, docCss)];
+  const children = [h4("style", { key: "css" }, docCss)];
   if (opt.format === "pptx") {
     let slide = null;
     let slideKey = "";
     let slideNo = "";
     const flush = () => {
-      if (slide) children.push(h("section", { key: slideKey, className: "kbr-slide", "aria-label": slideNo }, ...slide));
+      if (slide) children.push(h4("section", { key: slideKey, className: "kbr-slide", "aria-label": slideNo }, ...slide));
       slide = null;
     };
     shown.forEach((b, i) => {
@@ -25405,30 +27859,30 @@ function docView(h, blocks, marks, opt = {}) {
         slideNo = t("kbDocRender.page", { page: pm[1] });
         const n = b.line.n;
         slide = [
-          h("div", { key: "no", className: "kbr-slide-no" }, slideNo),
-          pm[2] ? h("h2", lineProps(n, ctx), inline(h, pm[2], marks.get(n), `h${n}`)) : h("span", lineProps(n, ctx))
+          h4("div", { key: "no", className: "kbr-slide-no" }, slideNo),
+          pm[2] ? h4("h2", lineProps(n, ctx), inline(h4, pm[2], marks.get(n), `h${n}`)) : h4("span", lineProps(n, ctx))
         ];
         return;
       }
-      const v = blockView(h, b, ctx, opt);
+      const v = blockView(h4, b, ctx, opt);
       if (slide) slide.push(v);
       else children.push(v);
     });
     flush();
   } else {
-    shown.forEach((b) => children.push(blockView(h, b, ctx, opt)));
+    shown.forEach((b) => children.push(blockView(h4, b, ctx, opt)));
   }
-  return h("div", { className: "kbr", "data-dsh-ee-ui": "kb-read" }, ...children);
+  return h4("div", { className: "kbr", "data-dsh-ee-ui": "kb-read" }, ...children);
 }
 
 // src/workbench-view.ts
 function actionLabel(handlers, action) {
   return handlers.viaDSH && !action.table ? `${action.label} ↗` : action.label;
 }
-function actionButton(h, handlers, key, action, onClick) {
+function actionButton(h4, handlers, key, action, onClick) {
   const write = rowWriteOf(action);
   const armed = write === "delete" && !!handlers.armed?.(key);
-  return button2(h, armed ? t("workbenchView.confirmDelete") : actionLabel(handlers, action), onClick, handlers.sending.has(key), key, armed ? "armed" : write === "delete" ? "danger" : "default");
+  return button2(h4, armed ? t("workbenchView.confirmDelete") : actionLabel(handlers, action), onClick, handlers.sending.has(key), key, armed ? "armed" : write === "delete" ? "danger" : "default");
 }
 var muted = { color: "var(--ee-muted)", fontSize: 12 };
 var card = {
@@ -25463,118 +27917,118 @@ var panelCss = [
   ".dshee-input{transition:border-color .15s,box-shadow .15s}.dshee-input:focus{outline:none;border-color:var(--ee-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--ee-accent) 18%,transparent)}",
   ".dshee-card{transition:box-shadow .2s}"
 ].join("");
-function button2(h, label, onClick, disabled = false, key, variant = "default") {
+function button2(h4, label, onClick, disabled = false, key, variant = "default") {
   const style = variant === "primary" ? primaryButton : buttonStyle2;
   const className = `dshee-btn${variant === "primary" ? " dshee-primary" : variant === "danger" ? " dshee-danger" : variant === "armed" ? " dshee-armed" : ""}`;
-  return h("button", { key, type: "button", onClick, disabled, className, style: { ...style, opacity: disabled ? 0.5 : 1, cursor: disabled ? "default" : "pointer" } }, label);
+  return h4("button", { key, type: "button", onClick, disabled, className, style: { ...style, opacity: disabled ? 0.5 : 1, cursor: disabled ? "default" : "pointer" } }, label);
 }
-function header(h, widget, refresh, aside) {
-  return h(
+function header(h4, widget, refresh, aside) {
+  return h4(
     "div",
     { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 10, minHeight: 20 } },
-    h("strong", { style: { fontSize: 13, fontWeight: 600, letterSpacing: "0.01em", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, widget.title || widgetNames()[widget.type]),
-    h(
+    h4("strong", { style: { fontSize: 13, fontWeight: 600, letterSpacing: "0.01em", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, widget.title || widgetNames()[widget.type]),
+    h4(
       "span",
       { style: { display: "flex", alignItems: "center", gap: 6, flex: "0 0 auto" } },
       aside ?? null,
-      refresh ? h("button", { type: "button", onClick: refresh, "aria-label": t("common.refresh"), title: t("common.refresh"), className: "dshee-btn", style: { ...buttonStyle2, border: 0, background: "transparent", padding: "0 4px", fontSize: 13, color: "var(--ee-muted)" } }, "↻") : null
+      refresh ? h4("button", { type: "button", onClick: refresh, "aria-label": t("common.refresh"), title: t("common.refresh"), className: "dshee-btn", style: { ...buttonStyle2, border: 0, background: "transparent", padding: "0 4px", fontSize: 13, color: "var(--ee-muted)" } }, "↻") : null
     )
   );
 }
-function statusPill(h, value, text) {
+function statusPill(h4, value, text) {
   const color = toneColors[statusTone(value)];
-  return h(
+  return h4(
     "span",
     { "data-status": statusTone(value), style: { display: "inline-flex", alignItems: "center", gap: 5, padding: "1px 8px", borderRadius: 999, fontSize: 11.5, fontWeight: 500, lineHeight: "18px", color, background: `color-mix(in srgb, ${color} 12%, transparent)`, whiteSpace: "nowrap" } },
-    h("span", { "aria-hidden": true, style: { width: 6, height: 6, borderRadius: "50%", background: color, opacity: 0.85 } }),
+    h4("span", { "aria-hidden": true, style: { width: 6, height: 6, borderRadius: "50%", background: color, opacity: 0.85 } }),
     text
   );
 }
-function cell(h, value, format) {
+function cell(h4, value, format) {
   const text = formatValue(value, format === "status" ? void 0 : format);
-  return format === "status" && text !== "—" ? statusPill(h, value, text) : text;
+  return format === "status" && text !== "—" ? statusPill(h4, value, text) : text;
 }
-function skeleton(h, shape = "rows") {
-  const bar = (key, width, height = 10) => h("div", { key, style: { width, height, borderRadius: 4, background: "color-mix(in srgb, currentColor 12%, transparent)", animation: "dshee-pulse 1.4s ease-in-out infinite" } });
+function skeleton(h4, shape = "rows") {
+  const bar = (key, width, height = 10) => h4("div", { key, style: { width, height, borderRadius: 4, background: "color-mix(in srgb, currentColor 12%, transparent)", animation: "dshee-pulse 1.4s ease-in-out infinite" } });
   const bars = shape === "metric" ? [bar(0, "45%", 22), bar(1, "30%", 8)] : shape === "chart" ? [bar(0, "100%", 90)] : [bar(0, "90%"), bar(1, "75%"), bar(2, "82%")];
-  return h(
+  return h4(
     "div",
     { "data-state": "loading", "aria-busy": "true", style: { display: "grid", gap: 7, padding: "2px 0" } },
     ...bars,
-    h("span", { style: { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" } }, t("common.loading"))
+    h4("span", { style: { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" } }, t("common.loading"))
   );
 }
-function stateNote(h, state) {
-  if (!state || state.status === "loading") return skeleton(h);
-  if (state.status === "forbidden") return h("div", { "data-state": "forbidden", style: muted }, t("workbenchView.forbidden"));
-  if (state.status === "error") return h("div", { "data-state": "error", style: { ...muted, color: warn, opacity: 1, overflowWrap: "anywhere" } }, t("workbenchView.fetchFailed", { error: state.error }));
+function stateNote(h4, state) {
+  if (!state || state.status === "loading") return skeleton(h4);
+  if (state.status === "forbidden") return h4("div", { "data-state": "forbidden", style: muted }, t("workbenchView.forbidden"));
+  if (state.status === "error") return h4("div", { "data-state": "error", style: { ...muted, color: warn, opacity: 1, overflowWrap: "anywhere" } }, t("workbenchView.fetchFailed", { error: state.error }));
   return null;
 }
-function stateView(h, index, widget, state, handlers, shape = "rows") {
-  if (!state || state.status === "loading") return skeleton(h, shape);
+function stateView(h4, index, widget, state, handlers, shape = "rows") {
+  if (!state || state.status === "loading") return skeleton(h4, shape);
   if (state.status === "forbidden") {
     const connection = widget.source?.connection ?? "";
     const href = connection ? handlers.requestHref?.(connection) : void 0;
-    return h(
+    return h4(
       "div",
       { "data-state": "forbidden", style: { fontSize: 12, display: "grid", gap: 4 } },
-      h("span", { style: { opacity: 0.8 } }, t("workbenchView.forbiddenDetail", { connection: connection || t("workbenchView.thisDataSource"), tool: widget.source?.tool ?? "" })),
-      href ? h("a", { href, target: "_blank", rel: "noopener noreferrer", style: { color: "inherit", textDecoration: "underline", width: "fit-content" } }, t("workbenchView.requestAccess")) : h("span", { style: muted }, t("workbenchView.contactAdmin"))
+      h4("span", { style: { opacity: 0.8 } }, t("workbenchView.forbiddenDetail", { connection: connection || t("workbenchView.thisDataSource"), tool: widget.source?.tool ?? "" })),
+      href ? h4("a", { href, target: "_blank", rel: "noopener noreferrer", style: { color: "inherit", textDecoration: "underline", width: "fit-content" } }, t("workbenchView.requestAccess")) : h4("span", { style: muted }, t("workbenchView.contactAdmin"))
     );
   }
   if (state.status === "error") {
-    return h(
+    return h4(
       "div",
       { "data-state": "error", role: "alert", style: { fontSize: 12, display: "grid", gap: 6, justifyItems: "start" } },
-      h("span", { style: { color: warn, overflowWrap: "anywhere" } }, t("workbenchView.fetchFailed", { error: state.error })),
-      button2(h, t("common.retry"), () => handlers.refresh(index), false, "retry")
+      h4("span", { style: { color: warn, overflowWrap: "anywhere" } }, t("workbenchView.fetchFailed", { error: state.error })),
+      button2(h4, t("common.retry"), () => handlers.refresh(index), false, "retry")
     );
   }
   return null;
 }
-function emptyView(h, index, widget, handlers, fallback = t("common.noData")) {
+function emptyView(h4, index, widget, handlers, fallback = t("common.noData")) {
   const action = widget.empty?.action;
   const key = `${index}:empty`;
-  return h(
+  return h4(
     "div",
     { "data-state": "empty", style: { display: "grid", gap: 10, justifyItems: "center", textAlign: "center", fontSize: 12, padding: "18px 12px", borderRadius: 10, border: "1px dashed var(--ee-border-strong)", background: "var(--ee-soft)" } },
-    h("span", { "aria-hidden": true, style: { fontSize: 18, opacity: 0.55 } }, "∅"),
-    h("span", { style: { color: "var(--ee-muted)", lineHeight: 1.6, maxWidth: 360 } }, widget.empty?.text || fallback),
-    action ? button2(h, actionLabel(handlers, action), () => handlers.send(key, action, {}), handlers.sending.has(key), key) : null
+    h4("span", { "aria-hidden": true, style: { fontSize: 18, opacity: 0.55 } }, "∅"),
+    h4("span", { style: { color: "var(--ee-muted)", lineHeight: 1.6, maxWidth: 360 } }, widget.empty?.text || fallback),
+    action ? button2(h4, actionLabel(handlers, action), () => handlers.send(key, action, {}), handlers.sending.has(key), key) : null
   );
 }
-function metricView(h, widget, state, refresh, handlers, index = 0) {
-  const note = handlers ? stateView(h, index, widget, state, handlers, "metric") : stateNote(h, state);
+function metricView(h4, widget, state, refresh, handlers, index = 0) {
+  const note = handlers ? stateView(h4, index, widget, state, handlers, "metric") : stateNote(h4, state);
   let body = note;
   if (!note) {
     const value = getPath(state.value, widget.field);
     const text = formatValue(value, widget.format);
     const delta = widget.delta_field ? formatDelta(getPath(state.value, widget.delta_field)) : void 0;
     const deltaColor = delta?.direction === "up" ? "#16a34a" : delta?.direction === "down" ? "#dc2626" : "currentColor";
-    body = h(
+    body = h4(
       "div",
       { style: { display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" } },
       // key 跟着值走：值变了重新挂载，播一次淡入
-      h("span", { key: text, "data-value": text, style: { fontSize: 26, lineHeight: 1.15, fontWeight: 600, letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums", animation: "dshee-in .35s ease-out" } }, text),
-      delta ? h("span", { style: { fontSize: 11.5, fontWeight: 600, padding: "1px 7px", borderRadius: 999, color: deltaColor, background: `color-mix(in srgb, ${deltaColor} 12%, transparent)`, opacity: delta.direction === "flat" ? 0.7 : 1 } }, delta.text) : null
+      h4("span", { key: text, "data-value": text, style: { fontSize: 26, lineHeight: 1.15, fontWeight: 600, letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums", animation: "dshee-in .35s ease-out" } }, text),
+      delta ? h4("span", { style: { fontSize: 11.5, fontWeight: 600, padding: "1px 7px", borderRadius: 999, color: deltaColor, background: `color-mix(in srgb, ${deltaColor} 12%, transparent)`, opacity: delta.direction === "flat" ? 0.7 : 1 } }, delta.text) : null
     );
   }
-  return h(
+  return h4(
     "section",
     { className: "dshee-card", style: { ...card, padding: "13px 16px 15px" } },
-    h(
+    h4(
       "div",
       { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, marginBottom: 8 } },
-      h("span", { style: { fontSize: 12, fontWeight: 500, color: "var(--ee-muted)", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, widget.title || widgetNames().metric),
-      h("button", { type: "button", onClick: refresh, "aria-label": t("common.refresh"), title: t("common.refresh"), className: "dshee-btn", style: { ...buttonStyle2, border: 0, background: "transparent", padding: "0 2px", fontSize: 12, color: "var(--ee-muted)" } }, "↻")
+      h4("span", { style: { fontSize: 12, fontWeight: 500, color: "var(--ee-muted)", minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, widget.title || widgetNames().metric),
+      h4("button", { type: "button", onClick: refresh, "aria-label": t("common.refresh"), title: t("common.refresh"), className: "dshee-btn", style: { ...buttonStyle2, border: 0, background: "transparent", padding: "0 2px", fontSize: 12, color: "var(--ee-muted)" } }, "↻")
     ),
     body
   );
 }
 var th = { textAlign: "left", padding: "8px 10px", borderBottom: "1px solid var(--ee-border)", whiteSpace: "nowrap", fontWeight: 500, fontSize: 11.5, color: "var(--ee-muted)", background: "var(--ee-soft)" };
 var td = { padding: "9px 10px", borderBottom: "1px solid var(--ee-border)", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", maxWidth: 260, overflow: "hidden", textOverflow: "ellipsis", verticalAlign: "middle" };
-function tableView(h, index, widget, state, handlers) {
-  const note = stateView(h, index, widget, state, handlers);
+function tableView(h4, index, widget, state, handlers) {
+  const note = stateView(h4, index, widget, state, handlers);
   const columns = widget.columns ?? [];
   const actions = widget.row_actions ?? [];
   const detail = widget.detail ?? [];
@@ -25584,86 +28038,86 @@ function tableView(h, index, widget, state, handlers) {
   if (!note) {
     const { rows, total } = tableRows(state.value, widget.rows);
     const span = columns.length + (actions.length ? 1 : 0) + (detail.length ? 1 : 0);
-    if (rows.length) count = h("span", { style: { ...muted, fontSize: 11.5, fontVariantNumeric: "tabular-nums" } }, t("workbenchView.countRows", { total }));
-    body = rows.length === 0 ? emptyView(h, index, widget, handlers) : h(
+    if (rows.length) count = h4("span", { style: { ...muted, fontSize: 11.5, fontVariantNumeric: "tabular-nums" } }, t("workbenchView.countRows", { total }));
+    body = rows.length === 0 ? emptyView(h4, index, widget, handlers) : h4(
       "div",
       { style: { overflowX: "auto", margin: "0 -16px", borderTop: "1px solid var(--ee-border)" } },
-      h(
+      h4(
         "table",
         { style: { width: "100%", borderCollapse: "collapse", fontSize: 12.5 } },
-        h("thead", null, h(
+        h4("thead", null, h4(
           "tr",
           null,
-          detail.length ? h("th", { key: "toggle", style: { ...th, width: 18, paddingLeft: 16, paddingRight: 0 } }) : null,
-          ...columns.map((column, c) => h("th", { key: c, style: { ...th, paddingLeft: c === 0 && !detail.length ? 16 : 10, textAlign: column.format === "money" || column.format === "number" || column.format === "compact" ? "right" : "left" } }, column.title)),
-          actions.length ? h("th", { key: "actions", style: { ...th, paddingRight: 16 } }) : null
+          detail.length ? h4("th", { key: "toggle", style: { ...th, width: 18, paddingLeft: 16, paddingRight: 0 } }) : null,
+          ...columns.map((column, c) => h4("th", { key: c, style: { ...th, paddingLeft: c === 0 && !detail.length ? 16 : 10, textAlign: column.format === "money" || column.format === "number" || column.format === "compact" ? "right" : "left" } }, column.title)),
+          actions.length ? h4("th", { key: "actions", style: { ...th, paddingRight: 16 } }) : null
         )),
-        h("tbody", null, ...rows.flatMap((row, r) => {
+        h4("tbody", null, ...rows.flatMap((row, r) => {
           const expanded = open2 === r;
-          const line = h(
+          const line = h4(
             "tr",
             { key: r, className: "dshee-row", style: { cursor: detail.length ? "pointer" : "default", background: expanded ? "var(--ee-soft)" : void 0 }, onClick: detail.length ? () => handlers.toggleRow?.(index, r) : void 0 },
-            detail.length ? h("td", { key: "toggle", style: { ...td, padding: "9px 0 9px 16px", color: "var(--ee-muted)" } }, h("button", { type: "button", "aria-expanded": expanded, "aria-label": expanded ? t("workbenchView.collapseDetail") : t("workbenchView.expandDetail"), onClick: (event) => {
+            detail.length ? h4("td", { key: "toggle", style: { ...td, padding: "9px 0 9px 16px", color: "var(--ee-muted)" } }, h4("button", { type: "button", "aria-expanded": expanded, "aria-label": expanded ? t("workbenchView.collapseDetail") : t("workbenchView.expandDetail"), onClick: (event) => {
               event?.stopPropagation?.();
               handlers.toggleRow?.(index, r);
             }, style: { ...buttonStyle2, border: 0, background: "transparent", padding: 0, color: "inherit" } }, expanded ? "▾" : "▸")) : null,
             ...columns.map((column, c) => {
               const value = getPath(row, column.field);
               const numeric = column.format === "money" || column.format === "number" || column.format === "compact";
-              return h("td", { key: c, style: { ...td, paddingLeft: c === 0 && !detail.length ? 16 : 10, fontWeight: c === 0 ? 500 : 400, textAlign: numeric ? "right" : "left" }, title: String(formatValue(value, column.format === "status" ? void 0 : column.format) ?? "") }, cell(h, value, column.format));
+              return h4("td", { key: c, style: { ...td, paddingLeft: c === 0 && !detail.length ? 16 : 10, fontWeight: c === 0 ? 500 : 400, textAlign: numeric ? "right" : "left" }, title: String(formatValue(value, column.format === "status" ? void 0 : column.format) ?? "") }, cell(h4, value, column.format));
             }),
-            actions.length ? h(
+            actions.length ? h4(
               "td",
               { key: "actions", style: { ...td, paddingRight: 16, textAlign: "right", maxWidth: "none" }, onClick: (event) => event?.stopPropagation?.() },
-              h(
+              h4(
                 "span",
                 { style: { display: "inline-flex", gap: 6 } },
                 ...actions.map((action, a) => {
                   const key = `${index}:row:${r}:${a}`;
-                  return actionButton(h, handlers, key, action, () => handlers.send(key, action, { row }));
+                  return actionButton(h4, handlers, key, action, () => handlers.send(key, action, { row }));
                 })
               )
             ) : null
           );
           if (!expanded) return [line];
-          return [line, h("tr", { key: `${r}:detail` }, h(
+          return [line, h4("tr", { key: `${r}:detail` }, h4(
             "td",
             { colSpan: span, style: { padding: "10px 16px 14px 40px", borderBottom: "1px solid var(--ee-border)", background: "var(--ee-soft)" } },
-            h(
+            h4(
               "dl",
               { "data-detail": r, style: { margin: 0, display: "grid", gridTemplateColumns: "max-content minmax(0, 1fr)", gap: "6px 16px", fontSize: 12.5, animation: "dshee-in .2s ease-out" } },
               ...detail.flatMap((field, f) => [
-                h("dt", { key: `t${f}`, style: { color: "var(--ee-muted)" } }, field.title),
-                h("dd", { key: `d${f}`, style: { margin: 0, overflowWrap: "anywhere" } }, cell(h, getPath(row, field.field), field.format))
+                h4("dt", { key: `t${f}`, style: { color: "var(--ee-muted)" } }, field.title),
+                h4("dd", { key: `d${f}`, style: { margin: 0, overflowWrap: "anywhere" } }, cell(h4, getPath(row, field.field), field.format))
               ])
             )
           ))];
         }))
       ),
-      total > rows.length ? h("div", { style: { ...muted, padding: "8px 16px 0" } }, t("workbenchView.truncatedRows", { total, shown: rows.length })) : null
+      total > rows.length ? h4("div", { style: { ...muted, padding: "8px 16px 0" } }, t("workbenchView.truncatedRows", { total, shown: rows.length })) : null
     );
   }
-  return h("section", { className: "dshee-card", style: { ...card, paddingBottom: note || !count ? 14 : 6 } }, header(h, widget, () => handlers.refresh(index), count), body);
+  return h4("section", { className: "dshee-card", style: { ...card, paddingBottom: note || !count ? 14 : 6 } }, header(h4, widget, () => handlers.refresh(index), count), body);
 }
-function chartView(h, index, widget, state, handlers) {
-  const note = stateView(h, index, widget, state, handlers, "chart");
+function chartView(h4, index, widget, state, handlers) {
+  const note = stateView(h4, index, widget, state, handlers, "chart");
   let body = note;
   if (!note) {
     const data = chartSeries(state.value, widget);
-    body = data.labels.length === 0 ? emptyView(h, index, widget, handlers) : widget.chart === "pie" ? pieChart(h, data) : xyChart(h, widget.chart === "bar" ? "bar" : "line", data);
+    body = data.labels.length === 0 ? emptyView(h4, index, widget, handlers) : widget.chart === "pie" ? pieChart(h4, data) : xyChart(h4, widget.chart === "bar" ? "bar" : "line", data);
   }
-  return h("section", { className: "dshee-card", style: card }, header(h, widget, () => handlers.refresh(index)), body);
+  return h4("section", { className: "dshee-card", style: card }, header(h4, widget, () => handlers.refresh(index)), body);
 }
-function legend(h, items) {
-  return h(
+function legend(h4, items) {
+  return h4(
     "div",
     { style: { display: "flex", flexWrap: "wrap", gap: "4px 12px", marginTop: 6, fontSize: 11 } },
-    ...items.map((item, i) => h(
+    ...items.map((item, i) => h4(
       "span",
       { key: i, style: { display: "inline-flex", alignItems: "center", gap: 4 } },
-      h("span", { style: { width: 8, height: 8, borderRadius: 2, background: item.color, display: "inline-block" } }),
+      h4("span", { style: { width: 8, height: 8, borderRadius: 2, background: item.color, display: "inline-block" } }),
       item.label,
-      item.value ? h("span", { style: { opacity: 0.6 } }, item.value) : null
+      item.value ? h4("span", { style: { opacity: 0.6 } }, item.value) : null
     ))
   );
 }
@@ -25672,7 +28126,7 @@ function niceMax(max) {
   const step = 10 ** Math.floor(Math.log10(max));
   return Math.ceil(max / step) * step;
 }
-function xyChart(h, kind, data) {
+function xyChart(h4, kind, data) {
   const W = 480, H = 170, left = 38, bottom = 18, top = 8, right = 6;
   const max = niceMax(Math.max(0, ...data.series.flatMap((s) => s.values)));
   const n = data.labels.length;
@@ -25681,49 +28135,49 @@ function xyChart(h, kind, data) {
   const slot = plotW / Math.max(n, 1);
   const xMid = (i) => left + slot * i + slot / 2;
   const fmt = (v) => formatValue(v, data.series[0]?.format === "money" || data.series[0]?.format === "compact" ? "compact" : "number");
-  const grid = [0, 0.5, 1].map((f) => h(
+  const grid = [0, 0.5, 1].map((f) => h4(
     "g",
     { key: `g${f}` },
-    h("line", { x1: left, x2: W - right, y1: y(max * f), y2: y(max * f), stroke: "currentColor", strokeOpacity: f === 0 ? 0.3 : 0.1, strokeDasharray: f === 0 ? void 0 : "3 3" }),
-    h("text", { x: left - 4, y: y(max * f) + 3, textAnchor: "end", fontSize: 9, fill: "currentColor", fillOpacity: 0.55 }, fmt(max * f))
+    h4("line", { x1: left, x2: W - right, y1: y(max * f), y2: y(max * f), stroke: "currentColor", strokeOpacity: f === 0 ? 0.3 : 0.1, strokeDasharray: f === 0 ? void 0 : "3 3" }),
+    h4("text", { x: left - 4, y: y(max * f) + 3, textAnchor: "end", fontSize: 9, fill: "currentColor", fillOpacity: 0.55 }, fmt(max * f))
   ));
   const marks = data.series.flatMap((s, si) => {
     const color = seriesColors[si % seriesColors.length];
     if (kind === "bar") {
       const groupW = slot * 0.7;
       const barW = groupW / data.series.length;
-      return s.values.map((v, i) => h(
+      return s.values.map((v, i) => h4(
         "rect",
         { key: `b${si}-${i}`, x: left + slot * i + (slot - groupW) / 2 + barW * si, y: y(v), width: Math.max(barW - 1, 1), height: Math.max(top + plotH - y(v), 0), rx: 3, fill: color, fillOpacity: 0.9 },
-        h("title", null, t("workbenchView.pointTip", { label: data.labels[i], series: s.title, value: formatValue(v, s.format) }))
+        h4("title", null, t("workbenchView.pointTip", { label: data.labels[i], series: s.title, value: formatValue(v, s.format) }))
       ));
     }
     const points = s.values.map((v, i) => `${xMid(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
-    const area = si === 0 && n > 1 ? h("polygon", { key: `a${si}`, points: `${xMid(0).toFixed(1)},${(top + plotH).toFixed(1)} ${points} ${xMid(n - 1).toFixed(1)},${(top + plotH).toFixed(1)}`, fill: color, fillOpacity: 0.08 }) : null;
+    const area = si === 0 && n > 1 ? h4("polygon", { key: `a${si}`, points: `${xMid(0).toFixed(1)},${(top + plotH).toFixed(1)} ${points} ${xMid(n - 1).toFixed(1)},${(top + plotH).toFixed(1)}`, fill: color, fillOpacity: 0.08 }) : null;
     return [
       area,
-      h("polyline", { key: `l${si}`, points, fill: "none", stroke: color, strokeWidth: 2, strokeLinejoin: "round", strokeLinecap: "round" }),
-      ...s.values.map((v, i) => h(
+      h4("polyline", { key: `l${si}`, points, fill: "none", stroke: color, strokeWidth: 2, strokeLinejoin: "round", strokeLinecap: "round" }),
+      ...s.values.map((v, i) => h4(
         "circle",
         { key: `c${si}-${i}`, cx: xMid(i), cy: y(v), r: n > 24 ? 1.5 : 2.5, fill: color },
-        h("title", null, t("workbenchView.pointTip", { label: data.labels[i], series: s.title, value: formatValue(v, s.format) }))
+        h4("title", null, t("workbenchView.pointTip", { label: data.labels[i], series: s.title, value: formatValue(v, s.format) }))
       ))
     ];
   });
   const ticks = n <= 1 ? [0] : n <= 6 ? data.labels.map((_, i) => i) : [0, Math.floor((n - 1) / 2), n - 1];
-  const xLabels = ticks.map((i) => h("text", { key: `x${i}`, x: xMid(i), y: H - 4, textAnchor: "middle", fontSize: 9, fill: "currentColor", fillOpacity: 0.6 }, data.labels[i]));
-  return h(
+  const xLabels = ticks.map((i) => h4("text", { key: `x${i}`, x: xMid(i), y: H - 4, textAnchor: "middle", fontSize: 9, fill: "currentColor", fillOpacity: 0.6 }, data.labels[i]));
+  return h4(
     "div",
     null,
-    h("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": data.series.map((s) => s.title).join(t("common.listSeparator")), style: { display: "block", overflow: "visible", maxHeight: 240 } }, ...grid, ...marks, ...xLabels),
-    data.series.length > 1 ? legend(h, data.series.map((s, i) => ({ label: s.title, color: seriesColors[i % seriesColors.length] }))) : null
+    h4("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": data.series.map((s) => s.title).join(t("common.listSeparator")), style: { display: "block", overflow: "visible", maxHeight: 240 } }, ...grid, ...marks, ...xLabels),
+    data.series.length > 1 ? legend(h4, data.series.map((s, i) => ({ label: s.title, color: seriesColors[i % seriesColors.length] }))) : null
   );
 }
-function pieChart(h, data) {
+function pieChart(h4, data) {
   const series = data.series[0];
   const values = series?.values.map((v) => Math.max(0, v)) ?? [];
   const total = values.reduce((a, b) => a + b, 0);
-  if (!total) return h("div", { "data-state": "empty", style: muted }, t("common.noData"));
+  if (!total) return h4("div", { "data-state": "empty", style: muted }, t("common.noData"));
   const R = 54, C = 60;
   const palette = (i) => seriesColors[i % seriesColors.length];
   const shade = (i) => i < seriesColors.length ? palette(i) : `color-mix(in srgb, ${palette(i)} ${100 - 25 * Math.floor(i / seriesColors.length)}%, transparent)`;
@@ -25733,60 +28187,60 @@ function pieChart(h, data) {
     const a0 = angle;
     angle += sweep;
     const tip = t("workbenchView.pieTip", { label: data.labels[i], value: formatValue(v, series.format), percent: Math.round(v / total * 100) });
-    if (sweep >= Math.PI * 2 - 1e-6) return h("circle", { key: i, cx: C, cy: C, r: R, fill: shade(i) }, h("title", null, tip));
+    if (sweep >= Math.PI * 2 - 1e-6) return h4("circle", { key: i, cx: C, cy: C, r: R, fill: shade(i) }, h4("title", null, tip));
     const p = (a) => `${(C + R * Math.cos(a)).toFixed(2)} ${(C + R * Math.sin(a)).toFixed(2)}`;
-    return h("path", { key: i, d: `M ${C} ${C} L ${p(a0)} A ${R} ${R} 0 ${sweep > Math.PI ? 1 : 0} 1 ${p(angle)} Z`, fill: shade(i), stroke: "var(--background, transparent)", strokeWidth: 1 }, h("title", null, tip));
+    return h4("path", { key: i, d: `M ${C} ${C} L ${p(a0)} A ${R} ${R} 0 ${sweep > Math.PI ? 1 : 0} 1 ${p(angle)} Z`, fill: shade(i), stroke: "var(--background, transparent)", strokeWidth: 1 }, h4("title", null, tip));
   });
-  return h(
+  return h4(
     "div",
     { style: { display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" } },
-    h("svg", { viewBox: "0 0 120 120", width: 120, height: 120, role: "img", "aria-label": series.title }, ...slices, h("circle", { cx: C, cy: C, r: 26, fill: "var(--background, Canvas)" })),
-    h("div", { style: { flex: 1, minWidth: 120 } }, legend(h, data.labels.map((label, i) => ({ label, color: shade(i), value: `${Math.round(values[i] / total * 100)}%` }))))
+    h4("svg", { viewBox: "0 0 120 120", width: 120, height: 120, role: "img", "aria-label": series.title }, ...slices, h4("circle", { cx: C, cy: C, r: 26, fill: "var(--background, Canvas)" })),
+    h4("div", { style: { flex: 1, minWidth: 120 } }, legend(h4, data.labels.map((label, i) => ({ label, color: shade(i), value: `${Math.round(values[i] / total * 100)}%` }))))
   );
 }
-function checklistView(h, index, widget, state, handlers) {
+function checklistView(h4, index, widget, state, handlers) {
   const fromSource = !!widget.source && !widget.items?.length;
-  const note = fromSource ? stateView(h, index, widget, state, handlers) : null;
+  const note = fromSource ? stateView(h4, index, widget, state, handlers) : null;
   const items = note ? [] : checklistItems(widget, state?.value);
   const checked = handlers.checked?.(index) ?? [];
   const done = items.filter((item) => checked.includes(item.id)).length;
   let body = note;
   if (!note) {
-    body = items.length === 0 ? emptyView(h, index, widget, handlers) : h(
+    body = items.length === 0 ? emptyView(h4, index, widget, handlers) : h4(
       "div",
       { style: { display: "grid", gap: 10 } },
-      h(
+      h4(
         "div",
         { style: { height: 6, borderRadius: 999, background: "var(--ee-soft)", overflow: "hidden" } },
-        h("div", { style: { width: `${done / items.length * 100}%`, height: "100%", borderRadius: 999, background: "linear-gradient(90deg, var(--ee-accent), #00a3bf)", transition: "width .3s ease-out" } })
+        h4("div", { style: { width: `${done / items.length * 100}%`, height: "100%", borderRadius: 999, background: "linear-gradient(90deg, var(--ee-accent), #00a3bf)", transition: "width .3s ease-out" } })
       ),
-      h(
+      h4(
         "ul",
         { style: { listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 2 } },
         ...items.map((item) => {
           const on = checked.includes(item.id);
-          return h(
+          return h4(
             "li",
             { key: item.id },
-            h(
+            h4(
               "label",
               { className: "dshee-row", style: { display: "flex", alignItems: "flex-start", gap: 8, fontSize: 12.5, lineHeight: 1.5, cursor: "pointer", padding: "5px 6px", borderRadius: 6 } },
-              h("input", { type: "checkbox", checked: on, onChange: () => handlers.toggleCheck?.(index, item.id), style: { marginTop: 3, accentColor: "var(--ee-accent)" } }),
-              h("span", { style: { textDecoration: on ? "line-through" : "none", opacity: on ? 0.5 : 1 } }, item.text)
+              h4("input", { type: "checkbox", checked: on, onChange: () => handlers.toggleCheck?.(index, item.id), style: { marginTop: 3, accentColor: "var(--ee-accent)" } }),
+              h4("span", { style: { textDecoration: on ? "line-through" : "none", opacity: on ? 0.5 : 1 } }, item.text)
             )
           );
         })
       )
     );
   }
-  const progress = items.length ? h("span", { style: { fontSize: 11.5, fontWeight: 600, padding: "1px 8px", borderRadius: 999, color: done === items.length ? "#16a34a" : "var(--ee-accent)", background: `color-mix(in srgb, ${done === items.length ? "#16a34a" : "var(--ee-accent)"} 12%, transparent)`, fontVariantNumeric: "tabular-nums" } }, `${done}/${items.length}`) : null;
-  return h("section", { className: "dshee-card", style: card }, header(h, widget, fromSource ? () => handlers.refresh(index) : void 0, progress), body);
+  const progress = items.length ? h4("span", { style: { fontSize: 11.5, fontWeight: 600, padding: "1px 8px", borderRadius: 999, color: done === items.length ? "#16a34a" : "var(--ee-accent)", background: `color-mix(in srgb, ${done === items.length ? "#16a34a" : "var(--ee-accent)"} 12%, transparent)`, fontVariantNumeric: "tabular-nums" } }, `${done}/${items.length}`) : null;
+  return h4("section", { className: "dshee-card", style: card }, header(h4, widget, fromSource ? () => handlers.refresh(index) : void 0, progress), body);
 }
-function headingView(h, widget) {
-  return h("h3", { style: { margin: "8px 2px 0", fontSize: 14, fontWeight: 600, letterSpacing: "0.01em", display: "flex", alignItems: "center", gap: 8 } }, widget.title);
+function headingView(h4, widget) {
+  return h4("h3", { style: { margin: "8px 2px 0", fontSize: 14, fontWeight: 600, letterSpacing: "0.01em", display: "flex", alignItems: "center", gap: 8 } }, widget.title);
 }
 var inputStyle = { width: "100%", boxSizing: "border-box", height: 34, padding: "0 10px", borderRadius: 8, border: "1px solid var(--ee-border-strong)", background: "var(--ee-card-bg, transparent)", color: "inherit", fontSize: 13 };
-function formView(h, index, widget, handlers) {
+function formView(h4, index, widget, handlers) {
   const values = handlers.formValues(index);
   const fields = widget.fields ?? [];
   const key = `${index}:form`;
@@ -25806,61 +28260,61 @@ function formView(h, index, widget, handlers) {
       style: inputStyle
     };
     if (field.kind === "select") {
-      return h("select", { ...common, disabled: busy }, h("option", { value: "" }, t("workbenchView.selectPlaceholder")), ...(field.options ?? []).map((option) => h("option", { key: option, value: option }, option)));
+      return h4("select", { ...common, disabled: busy }, h4("option", { value: "" }, t("workbenchView.selectPlaceholder")), ...(field.options ?? []).map((option) => h4("option", { key: option, value: option }, option)));
     }
-    return h("input", { ...common, readOnly: busy, type: field.kind === "number" ? "number" : field.kind === "date" ? "date" : "text" });
+    return h4("input", { ...common, readOnly: busy, type: field.kind === "number" ? "number" : field.kind === "date" ? "date" : "text" });
   };
-  return h(
+  return h4(
     "section",
     { className: "dshee-card", style: card },
-    header(h, widget),
-    h(
+    header(h4, widget),
+    h4(
       "div",
       { style: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 170px), 1fr))", gap: "10px 12px" } },
-      ...fields.map((field) => h(
+      ...fields.map((field) => h4(
         "label",
         { key: field.name, style: { display: "grid", gap: 5, fontSize: 12, fontWeight: 500, alignContent: "start" } },
-        h("span", null, field.label, field.required ? h("span", { style: { color: "#dc2626" } }, " *") : null),
+        h4("span", null, field.label, field.required ? h4("span", { style: { color: "#dc2626" } }, " *") : null),
         input2(field)
       ))
     ),
-    handlers.formError(index) ? h("div", { role: "alert", style: { color: "#dc2626", fontSize: 12, marginTop: 8 } }, handlers.formError(index)) : null,
-    h("div", { style: { marginTop: 12, display: "flex", justifyContent: "flex-end" } }, button2(h, widget.submit ? actionLabel(handlers, widget.submit) || t("common.submit") : t("common.submit"), submit, busy, void 0, "primary"))
+    handlers.formError(index) ? h4("div", { role: "alert", style: { color: "#dc2626", fontSize: 12, marginTop: 8 } }, handlers.formError(index)) : null,
+    h4("div", { style: { marginTop: 12, display: "flex", justifyContent: "flex-end" } }, button2(h4, widget.submit ? actionLabel(handlers, widget.submit) || t("common.submit") : t("common.submit"), submit, busy, void 0, "primary"))
   );
 }
-function actionsView(h, index, widget, handlers) {
-  return h(
+function actionsView(h4, index, widget, handlers) {
+  return h4(
     "section",
     { className: "dshee-card", style: card },
-    header(h, widget),
-    h(
+    header(h4, widget),
+    h4(
       "div",
       { style: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 130px), 1fr))", gap: 8 } },
       ...(widget.actions ?? []).map((action, a) => {
         const key = `${index}:action:${a}`;
         const disabled = handlers.sending.has(key);
-        return h("button", {
+        return h4("button", {
           key,
           type: "button",
           disabled,
           className: "dshee-tile",
           onClick: () => handlers.send(key, action, {}),
           style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 6, padding: "9px 11px", borderRadius: 9, border: "1px solid var(--ee-border)", background: "var(--ee-card-bg, var(--ee-soft))", color: "inherit", cursor: disabled ? "default" : "pointer", opacity: disabled ? 0.5 : 1, fontSize: 12.5, fontWeight: 500, textAlign: "left" }
-        }, actionLabel(handlers, action), h("span", { "aria-hidden": true, style: { color: "var(--ee-accent)", fontSize: 14, lineHeight: 1 } }, "›"));
+        }, actionLabel(handlers, action), h4("span", { "aria-hidden": true, style: { color: "var(--ee-accent)", fontSize: 14, lineHeight: 1 } }, "›"));
       })
     )
   );
 }
-function inline2(h, text) {
+function inline2(h4, text) {
   const parts = text.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
-  return parts.map((part, i) => part.startsWith("**") && part.endsWith("**") && part.length > 4 ? h("strong", { key: i, style: { fontWeight: 600 } }, part.slice(2, -2)) : part);
+  return parts.map((part, i) => part.startsWith("**") && part.endsWith("**") && part.length > 4 ? h4("strong", { key: i, style: { fontWeight: 600 } }, part.slice(2, -2)) : part);
 }
-function markdownView(h, widget) {
+function markdownView(h4, widget) {
   const blocks = [];
   let list = [];
   const flush = () => {
     if (!list.length) return;
-    blocks.push(h("ul", { key: `l${blocks.length}`, style: { margin: 0, paddingLeft: 18, display: "grid", gap: 3 } }, ...list.map((item, i) => h("li", { key: i }, ...inline2(h, item)))));
+    blocks.push(h4("ul", { key: `l${blocks.length}`, style: { margin: 0, paddingLeft: 18, display: "grid", gap: 3 } }, ...list.map((item, i) => h4("li", { key: i }, ...inline2(h4, item)))));
     list = [];
   };
   for (const line of (widget.text ?? "").split("\n")) {
@@ -25870,10 +28324,10 @@ function markdownView(h, widget) {
       continue;
     }
     flush();
-    if (line.trim()) blocks.push(h("p", { key: `p${blocks.length}`, style: { margin: 0 } }, ...inline2(h, line)));
+    if (line.trim()) blocks.push(h4("p", { key: `p${blocks.length}`, style: { margin: 0 } }, ...inline2(h4, line)));
   }
   flush();
-  return h("section", { className: "dshee-card", style: card }, widget.title ? header(h, widget) : null, h("div", { style: { display: "grid", gap: 6, fontSize: 12.5, lineHeight: 1.7, color: "color-mix(in srgb, currentColor 85%, transparent)" } }, ...blocks));
+  return h4("section", { className: "dshee-card", style: card }, widget.title ? header(h4, widget) : null, h4("div", { style: { display: "grid", gap: 6, fontSize: 12.5, lineHeight: 1.7, color: "color-mix(in srgb, currentColor 85%, transparent)" } }, ...blocks));
 }
 var citationBadge = (status) => {
   switch (status) {
@@ -25889,9 +28343,9 @@ var citationBadge = (status) => {
       return { text: t("workbenchView.citationUnchecked"), color: "inherit" };
   }
 };
-function citationChip(h, n, status) {
+function citationChip(h4, n, status) {
   const color = status === "ok" ? "#15803d" : status === "mismatch" || status === "missing" ? "#b91c1c" : "var(--ee-muted)";
-  return h("span", {
+  return h4("span", {
     "aria-hidden": true,
     style: {
       display: "inline-flex",
@@ -25910,8 +28364,8 @@ function citationChip(h, n, status) {
     }
   }, String(n));
 }
-function citationsView(h, items, key, open2, hrefOf) {
-  return h(
+function citationsView(h4, items, key, open2, hrefOf) {
+  return h4(
     "ol",
     { key, style: { margin: 0, padding: 0, listStyle: "none", fontSize: 12, display: "grid", gap: 8 } },
     ...items.map((item, i) => {
@@ -25919,77 +28373,77 @@ function citationsView(h, items, key, open2, hrefOf) {
       const range = item.from === item.to ? `${item.from}` : `${item.from}–${item.to}`;
       const where = t("workbenchView.citationWhere", { title: item.title || t("workbenchClient.docLabel", { doc: item.doc }), range });
       const tip = t("workbenchView.citationTip", { where, quote: item.quote });
-      return h(
+      return h4(
         "li",
         { key: i, "data-citation": i + 1, style: { display: "grid", gridTemplateColumns: "auto 1fr", gap: "2px 8px", alignItems: "start" } },
-        citationChip(h, i + 1, item.status),
-        h(
+        citationChip(h4, i + 1, item.status),
+        h4(
           "div",
           { style: { minWidth: 0 } },
-          h(
+          h4(
             "div",
             { style: { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 } },
-            open2 ? h("button", { type: "button", onClick: () => open2(item), title: tip, "aria-label": t("workbenchView.viewSource", { where }), className: "dshee-btn", style: { ...buttonStyle2, padding: "1px 7px" } }, where) : hrefOf?.(item) ? h("a", { href: hrefOf(item), target: "_blank", rel: "noopener noreferrer", title: t("workbenchView.webSourceTip", { tip }), style: { color: "inherit", textDecoration: "underline" } }, `${where} ↗`) : h("span", { title: tip }, where),
-            h("span", { style: { color: badge.color, fontSize: 11, opacity: item.status === "unchecked" || !item.status ? 0.6 : 1 } }, badge.text),
-            item.near_skipped ? h("span", { title: t("workbenchView.nearSkippedTip"), style: { fontSize: 11, color: "#a16207" } }, t("workbenchView.nearSkipped", { page: item.near_skipped })) : null
+            open2 ? h4("button", { type: "button", onClick: () => open2(item), title: tip, "aria-label": t("workbenchView.viewSource", { where }), className: "dshee-btn", style: { ...buttonStyle2, padding: "1px 7px" } }, where) : hrefOf?.(item) ? h4("a", { href: hrefOf(item), target: "_blank", rel: "noopener noreferrer", title: t("workbenchView.webSourceTip", { tip }), style: { color: "inherit", textDecoration: "underline" } }, `${where} ↗`) : h4("span", { title: tip }, where),
+            h4("span", { style: { color: badge.color, fontSize: 11, opacity: item.status === "unchecked" || !item.status ? 0.6 : 1 } }, badge.text),
+            item.near_skipped ? h4("span", { title: t("workbenchView.nearSkippedTip"), style: { fontSize: 11, color: "#a16207" } }, t("workbenchView.nearSkipped", { page: item.near_skipped })) : null
           ),
-          h("div", { style: { ...muted, marginTop: 2, whiteSpace: "pre-wrap" } }, t("workbenchView.quoteText", { quote: item.quote }))
+          h4("div", { style: { ...muted, marginTop: 2, whiteSpace: "pre-wrap" } }, t("workbenchView.quoteText", { quote: item.quote }))
         )
       );
     })
   );
 }
-function kbScopeView(h, widget, state, handlers, index = 0) {
-  const note = stateView(h, index, widget, state, handlers);
+function kbScopeView(h4, widget, state, handlers, index = 0) {
+  const note = stateView(h4, index, widget, state, handlers);
   const bases = note ? [] : getPath(state.value, "items") ?? [];
   const selected = handlers.selectedKBs ?? [];
-  const body = note ?? (bases.length === 0 ? h("div", { style: muted }, t("workbenchView.noKbs")) : h(
+  const body = note ?? (bases.length === 0 ? h4("div", { style: muted }, t("workbenchView.noKbs")) : h4(
     "div",
     { style: { display: "flex", flexWrap: "wrap", gap: "4px 12px" } },
-    ...bases.map((item) => h(
+    ...bases.map((item) => h4(
       "label",
       { key: item.kb, style: { display: "flex", alignItems: "center", gap: 4, fontSize: 12, cursor: "pointer" } },
-      h("input", { type: "checkbox", checked: selected.includes(item.kb), onChange: () => handlers.toggleKB?.(item.kb) }),
+      h4("input", { type: "checkbox", checked: selected.includes(item.kb), onChange: () => handlers.toggleKB?.(item.kb) }),
       item.title,
-      item.docs !== void 0 ? h("span", { style: muted }, t("workbenchView.kbDocs", { count: item.docs })) : null
+      item.docs !== void 0 ? h4("span", { style: muted }, t("workbenchView.kbDocs", { count: item.docs })) : null
     ))
   ));
-  return h(
+  return h4(
     "section",
     { className: "dshee-card", style: card },
-    header(h, widget),
+    header(h4, widget),
     body,
-    bases.length > 0 ? h("div", { style: { ...muted, marginTop: 6 } }, selected.length ? t("workbenchView.scopeOnly", { count: selected.length }) : t("workbenchView.scopeAllHint")) : null
+    bases.length > 0 ? h4("div", { style: { ...muted, marginTop: 6 } }, selected.length ? t("workbenchView.scopeOnly", { count: selected.length }) : t("workbenchView.scopeAllHint")) : null
   );
 }
-function boardView(h, widget, board, openCitation, citationHref) {
+function boardView(h4, widget, board, openCitation, citationHref) {
   let body;
   if (!board?.blocks?.length) {
-    body = h("div", { style: { ...muted, padding: "16px 12px", borderRadius: 10, border: "1px dashed var(--ee-border-strong)", textAlign: "center", lineHeight: 1.6 } }, t("workbenchView.boardEmpty"));
+    body = h4("div", { style: { ...muted, padding: "16px 12px", borderRadius: 10, border: "1px dashed var(--ee-border-strong)", textAlign: "center", lineHeight: 1.6 } }, t("workbenchView.boardEmpty"));
   } else {
-    body = h(
+    body = h4(
       "div",
       { style: { display: "grid", gap: 10 } },
       ...board.blocks.map((block, b) => {
-        if (block.type === "text") return h("div", { key: b, style: { whiteSpace: "pre-wrap", fontSize: 12.5, lineHeight: 1.7 } }, block.text);
-        if (block.type === "list") return h("ul", { key: b, style: { margin: 0, paddingLeft: 18, fontSize: 12.5, lineHeight: 1.7 } }, ...block.items.map((item, i) => h("li", { key: i }, item)));
-        if (block.type === "citations") return citationsView(h, block.items, b, openCitation, citationHref);
-        return h(
+        if (block.type === "text") return h4("div", { key: b, style: { whiteSpace: "pre-wrap", fontSize: 12.5, lineHeight: 1.7 } }, block.text);
+        if (block.type === "list") return h4("ul", { key: b, style: { margin: 0, paddingLeft: 18, fontSize: 12.5, lineHeight: 1.7 } }, ...block.items.map((item, i) => h4("li", { key: i }, item)));
+        if (block.type === "citations") return citationsView(h4, block.items, b, openCitation, citationHref);
+        return h4(
           "div",
           { key: b, style: { overflowX: "auto", border: "1px solid var(--ee-border)", borderRadius: 8 } },
-          h(
+          h4(
             "table",
             { style: { width: "100%", borderCollapse: "collapse", fontSize: 12.5 } },
-            h("thead", null, h("tr", null, ...block.columns.map((column, c) => h("th", { key: c, style: th }, column)))),
-            h("tbody", null, ...block.rows.map((row, r) => h("tr", { key: r, className: "dshee-row" }, ...row.map((value, c) => h("td", { key: c, style: { ...td, whiteSpace: "normal", maxWidth: "none", borderBottom: r === block.rows.length - 1 ? 0 : td.borderBottom } }, value)))))
+            h4("thead", null, h4("tr", null, ...block.columns.map((column, c) => h4("th", { key: c, style: th }, column)))),
+            h4("tbody", null, ...block.rows.map((row, r) => h4("tr", { key: r, className: "dshee-row" }, ...row.map((value, c) => h4("td", { key: c, style: { ...td, whiteSpace: "normal", maxWidth: "none", borderBottom: r === block.rows.length - 1 ? 0 : td.borderBottom } }, value)))))
           )
         );
       }),
-      h("div", { style: { ...muted, fontSize: 11 } }, t("workbenchView.updatedAt", { time: new Date(board.updatedAt).toLocaleString(localeTag()) }))
+      h4("div", { style: { ...muted, fontSize: 11 } }, t("workbenchView.updatedAt", { time: new Date(board.updatedAt).toLocaleString(localeTag()) }))
     );
   }
-  const badge = h("span", { style: { fontSize: 10.5, fontWeight: 700, letterSpacing: "0.04em", color: "#fff", padding: "1px 7px", borderRadius: 999, background: "linear-gradient(135deg, var(--ee-accent), #8b5cf6)" } }, "AI");
-  return h("section", { className: "dshee-card", style: { ...card, borderTop: "2px solid color-mix(in srgb, var(--ee-accent) 55%, transparent)" } }, header(h, widget, void 0, badge), body);
+  const badge = h4("span", { style: { fontSize: 10.5, fontWeight: 700, letterSpacing: "0.04em", color: "#fff", padding: "1px 7px", borderRadius: 999, background: "linear-gradient(135deg, var(--ee-accent), #8b5cf6)" } }, "AI");
+  return h4("section", { className: "dshee-card", style: { ...card, borderTop: "2px solid color-mix(in srgb, var(--ee-accent) 55%, transparent)" } }, header(h4, widget, void 0, badge), body);
 }
 function widgetWidths(widgets) {
   const out = widgets.map((w) => w.width ?? "full");
@@ -26010,77 +28464,77 @@ function widgetWidths(widgets) {
   }
   return out;
 }
-function panelView(h, pane, state, handlers) {
+function panelView(h4, pane, state, handlers) {
   const widgets = pane.widgets ?? [];
   const widths = widgetWidths(widgets);
   const render = (widget, index) => {
     switch (widget.type) {
       case "metric":
-        return metricView(h, widget, state.data[index], () => handlers.refresh(index), handlers, index);
+        return metricView(h4, widget, state.data[index], () => handlers.refresh(index), handlers, index);
       case "table":
-        return tableView(h, index, widget, state.data[index], handlers);
+        return tableView(h4, index, widget, state.data[index], handlers);
       case "chart":
-        return chartView(h, index, widget, state.data[index], handlers);
+        return chartView(h4, index, widget, state.data[index], handlers);
       case "checklist":
-        return checklistView(h, index, widget, state.data[index], handlers);
+        return checklistView(h4, index, widget, state.data[index], handlers);
       case "form":
-        return formView(h, index, widget, handlers);
+        return formView(h4, index, widget, handlers);
       case "actions":
-        return actionsView(h, index, widget, handlers);
+        return actionsView(h4, index, widget, handlers);
       case "markdown":
-        return markdownView(h, widget);
+        return markdownView(h4, widget);
       case "heading":
-        return headingView(h, widget);
+        return headingView(h4, widget);
       case "board":
-        return boardView(h, widget, state.board, handlers.openCitation, handlers.citationHref);
+        return boardView(h4, widget, state.board, handlers.openCitation, handlers.citationHref);
       case "kb_scope":
-        return kbScopeView(h, widget, state.data[index], handlers, index);
+        return kbScopeView(h4, widget, state.data[index], handlers, index);
       default:
         return null;
     }
   };
-  return h(
+  return h4(
     "div",
     { "data-dsh-ee-ui": "workbench", className: "dshee-root", style: { padding: 14, fontSize: 13, overflowY: "auto", height: "100%", boxSizing: "border-box" } },
-    h("style", { key: "css" }, panelCss),
-    state.notice ? h("p", { role: "status", style: { margin: "0 0 12px", fontSize: 12, padding: "8px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--ee-accent) 9%, transparent)", border: "1px solid color-mix(in srgb, var(--ee-accent) 22%, transparent)", overflowWrap: "anywhere" } }, state.notice) : null,
-    h(
+    h4("style", { key: "css" }, panelCss),
+    state.notice ? h4("p", { role: "status", style: { margin: "0 0 12px", fontSize: 12, padding: "8px 12px", borderRadius: 8, background: "color-mix(in srgb, var(--ee-accent) 9%, transparent)", border: "1px solid color-mix(in srgb, var(--ee-accent) 22%, transparent)", overflowWrap: "anywhere" } }, state.notice) : null,
+    h4(
       "div",
       { className: "dshee-grid" },
       ...widgets.map((widget, index) => {
         const width = widget.type === "heading" ? "full" : widths[index];
         const narrow = widget.type === "metric" && width !== "full" ? " dshee-w-metric" : "";
-        return h("div", { key: `w${index}`, className: `dshee-w dshee-w-${width}${narrow}`, "data-widget": widget.type }, render(widget, index));
+        return h4("div", { key: `w${index}`, className: `dshee-w dshee-w-${width}${narrow}`, "data-widget": widget.type }, render(widget, index));
       })
     )
   );
 }
-function missingPaneView(h) {
-  return h("div", { style: { padding: 16, fontSize: 13, opacity: 0.7 } }, t("workbenchView.unavailable"));
+function missingPaneView(h4) {
+  return h4("div", { style: { padding: 16, fontSize: 13, opacity: 0.7 } }, t("workbenchView.unavailable"));
 }
-function rawDocLines(h, lines, target) {
+function rawDocLines(h4, lines, target) {
   let marked = false;
-  return h(
+  return h4(
     "div",
     { style: { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 12, lineHeight: 1.6 } },
     ...lines.map((line) => {
       const hit = line.n >= target.from && line.n <= target.to;
       const first = hit && !marked;
       if (first) marked = true;
-      return h(
+      return h4(
         "div",
         { key: line.n, "data-kb-hit": first ? "1" : void 0, style: { display: "grid", gridTemplateColumns: "3.5em 1fr", gap: 8, background: hit ? "color-mix(in srgb, #facc15 28%, transparent)" : "transparent", borderRadius: 3 } },
-        h("span", { style: { textAlign: "right", opacity: 0.45, userSelect: "none" } }, String(line.n)),
-        h("span", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, line.text || " ")
+        h4("span", { style: { textAlign: "right", opacity: 0.45, userSelect: "none" } }, String(line.n)),
+        h4("span", { style: { whiteSpace: "pre-wrap", overflowWrap: "anywhere" } }, line.text || " ")
       );
     })
   );
 }
-function kbDocView(h, target, state, handlers) {
-  const wrap = (...children) => h("div", { "data-dsh-ee-ui": "kb-doc", style: { display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 10, padding: 12, fontSize: 13, overflowY: "auto", height: "100%", boxSizing: "border-box", alignContent: "start" } }, ...children);
-  if (!target) return wrap(h("div", { style: muted }, t("workbenchView.openCitationHint")));
-  const note = stateNote(h, state);
-  if (note) return wrap(h("strong", null, target.title || t("workbenchClient.docLabel", { doc: target.doc })), note);
+function kbDocView(h4, target, state, handlers) {
+  const wrap = (...children) => h4("div", { "data-dsh-ee-ui": "kb-doc", style: { display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 10, padding: 12, fontSize: 13, overflowY: "auto", height: "100%", boxSizing: "border-box", alignContent: "start" } }, ...children);
+  if (!target) return wrap(h4("div", { style: muted }, t("workbenchView.openCitationHint")));
+  const note = stateNote(h4, state);
+  if (note) return wrap(h4("strong", null, target.title || t("workbenchClient.docLabel", { doc: target.doc })), note);
   const value = state.value ?? {};
   const lines = parseDocLines(value.text);
   const total = Number(value.total_lines) || 0;
@@ -26090,31 +28544,31 @@ function kbDocView(h, target, state, handlers) {
   let body;
   let quoteFound = true;
   if (handlers.raw) {
-    body = rawDocLines(h, lines, target);
+    body = rawDocLines(h4, lines, target);
   } else {
     const blocks = parseBlocks(lines);
     const marks = computeMarks(blocks, highlight);
     quoteFound = !target.quote || [...marks.values()].some((m) => m.ranges.length > 0);
-    body = docView(h, blocks, marks, { format: value.format, highlight });
+    body = docView(h4, blocks, marks, { format: value.format, highlight });
   }
   return wrap(
-    h(
+    h4(
       "div",
       { style: { display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8 } },
-      h("strong", { style: { fontSize: 14 } }, value.title || target.title || t("workbenchClient.docLabel", { doc: target.doc })),
-      h("span", { style: { ...muted, whiteSpace: "nowrap" } }, t("workbenchView.versionLine", { version: value.version ?? "?", from, to, total }))
+      h4("strong", { style: { fontSize: 14 } }, value.title || target.title || t("workbenchClient.docLabel", { doc: target.doc })),
+      h4("span", { style: { ...muted, whiteSpace: "nowrap" } }, t("workbenchView.versionLine", { version: value.version ?? "?", from, to, total }))
     ),
-    value.stale ? h("div", { role: "status", style: { fontSize: 12, color: "#a16207" } }, t("workbenchView.staleNotice", { stale: value.stale })) : null,
-    h(
+    value.stale ? h4("div", { role: "status", style: { fontSize: 12, color: "#a16207" } }, t("workbenchView.staleNotice", { stale: value.stale })) : null,
+    h4(
       "div",
       { style: { display: "flex", gap: 6, flexWrap: "wrap" } },
-      button2(h, t("workbenchView.prevPage"), () => handlers.page(-1), from <= 1, "prev"),
-      button2(h, t("workbenchView.nextPage"), () => handlers.page(1), total > 0 && to >= total, "next"),
-      button2(h, t("workbenchClient.ask"), handlers.ask, handlers.asking, "ask"),
-      handlers.toggleRaw ? button2(h, handlers.raw ? t("workbenchView.readView") : t("workbenchView.rawView"), handlers.toggleRaw, false, "raw") : null
+      button2(h4, t("workbenchView.prevPage"), () => handlers.page(-1), from <= 1, "prev"),
+      button2(h4, t("workbenchView.nextPage"), () => handlers.page(1), total > 0 && to >= total, "next"),
+      button2(h4, t("workbenchClient.ask"), handlers.ask, handlers.asking, "ask"),
+      handlers.toggleRaw ? button2(h4, handlers.raw ? t("workbenchView.readView") : t("workbenchView.rawView"), handlers.toggleRaw, false, "raw") : null
     ),
     body,
-    target.quote && (handlers.raw || !quoteFound) ? h("div", { style: muted }, t("workbenchView.quotedSource", { quote: target.quote })) : null
+    target.quote && (handlers.raw || !quoteFound) ? h4("div", { style: muted }, t("workbenchView.quotedSource", { quote: target.quote })) : null
   );
 }
 
@@ -26156,9 +28610,9 @@ function registerWorkbench(ctx, deps) {
     return pane?.title || t("workbenchClient.fallbackTitle");
   };
   const useAppsList = () => {
-    const [apps, setApps] = (0, import_react2.useState)(deps.appsNow());
-    const [loaded, setLoaded] = (0, import_react2.useState)(deps.appsLoaded());
-    (0, import_react2.useEffect)(() => {
+    const [apps, setApps] = (0, import_react4.useState)(deps.appsNow());
+    const [loaded, setLoaded] = (0, import_react4.useState)(deps.appsLoaded());
+    (0, import_react4.useEffect)(() => {
       const dispose = deps.subscribeApps(() => {
         setApps(deps.appsNow());
         setLoaded(deps.appsLoaded());
@@ -26170,8 +28624,8 @@ function registerWorkbench(ctx, deps) {
   };
   const docTargets = createDocTargets();
   const useSending = () => {
-    const [sending, setSending] = (0, import_react2.useState)(/* @__PURE__ */ new Set());
-    const [notice, setNotice] = (0, import_react2.useState)("");
+    const [sending, setSending] = (0, import_react4.useState)(/* @__PURE__ */ new Set());
+    const [notice, setNotice] = (0, import_react4.useState)("");
     const send = (key, text, label, done) => {
       if (sending.has(key)) return;
       const sessionId = onScreenSession(ctx);
@@ -26190,17 +28644,17 @@ function registerWorkbench(ctx, deps) {
     return { sending, notice, setNotice, send };
   };
   const PanelPane = ({ app, pane, info, visible }) => {
-    const [data, setData] = (0, import_react2.useState)({});
-    const [board, setBoard] = (0, import_react2.useState)(void 0);
-    const [forms, setForms] = (0, import_react2.useState)({});
-    const [formErrors, setFormErrors] = (0, import_react2.useState)({});
-    const [selectedKBs, setSelectedKBs] = (0, import_react2.useState)([]);
-    const [checks, setChecks] = (0, import_react2.useState)({});
-    const [writing, setWriting] = (0, import_react2.useState)(/* @__PURE__ */ new Set());
-    const [armed, setArmed] = (0, import_react2.useState)("");
-    const [expanded, setExpanded] = (0, import_react2.useState)({});
+    const [data, setData] = (0, import_react4.useState)({});
+    const [board, setBoard] = (0, import_react4.useState)(void 0);
+    const [forms, setForms] = (0, import_react4.useState)({});
+    const [formErrors, setFormErrors] = (0, import_react4.useState)({});
+    const [selectedKBs, setSelectedKBs] = (0, import_react4.useState)([]);
+    const [checks, setChecks] = (0, import_react4.useState)({});
+    const [writing, setWriting] = (0, import_react4.useState)(/* @__PURE__ */ new Set());
+    const [armed, setArmed] = (0, import_react4.useState)("");
+    const [expanded, setExpanded] = (0, import_react4.useState)({});
     const { sending, notice, setNotice, send: sendText } = useSending();
-    const sessionRef = (0, import_react2.useRef)("");
+    const sessionRef = (0, import_react4.useRef)("");
     if (!sessionRef.current) sessionRef.current = onScreenSession(ctx);
     const load = async (index) => {
       setData((current) => ({ ...current, [index]: { status: "loading" } }));
@@ -26242,11 +28696,11 @@ function registerWorkbench(ctx, deps) {
         if (Array.isArray(next)) setChecks((current) => ({ ...current, [key]: next }));
       }).catch(() => setNotice(t("workbenchClient.checkNotSaved")));
     };
-    (0, import_react2.useEffect)(loadAll, [app.name, app.version, pane.id]);
-    (0, import_react2.useEffect)(() => {
+    (0, import_react4.useEffect)(loadAll, [app.name, app.version, pane.id]);
+    (0, import_react4.useEffect)(() => {
       void loadDocBase();
     }, [app.name]);
-    (0, import_react2.useEffect)(() => {
+    (0, import_react4.useEffect)(() => {
       if (!hasBoard && !hasChecklist || !visible) return;
       const tick = () => {
         if (hasBoard) void loadBoard();
@@ -26256,7 +28710,7 @@ function registerWorkbench(ctx, deps) {
       const timer = setInterval(tick, 3e3);
       return () => clearInterval(timer);
     }, [hasBoard, hasChecklist, visible, app.name]);
-    (0, import_react2.useEffect)(() => info?.tab?.actions?.bindCommands?.({ refresh: () => {
+    (0, import_react4.useEffect)(() => info?.tab?.actions?.bindCommands?.({ refresh: () => {
       loadAll();
       void loadBoard();
       void loadChecks();
@@ -26351,21 +28805,21 @@ function registerWorkbench(ctx, deps) {
       // 没有原文窗格（默认）：出处是链接，点开在 dsh-ee 网页上看
       citationHref: docPane ? void 0 : (citation) => kbDocUrl(docBase, citation)
     };
-    return (0, import_react2.createElement)("div", { onClickCapture: onLinkClick, style: { display: "contents" } }, panelView(import_react2.createElement, pane, { data, board, notice }, handlers));
+    return (0, import_react4.createElement)("div", { onClickCapture: onLinkClick, style: { display: "contents" } }, panelView(import_react4.createElement, pane, { data, board, notice }, handlers));
   };
   const DocPane = ({ app }) => {
-    const [target, setTarget] = (0, import_react2.useState)(docTargets.get(app.name));
-    const [range, setRange] = (0, import_react2.useState)(target ? docWindow(target.from) : void 0);
-    const [state, setState] = (0, import_react2.useState)(void 0);
-    const [raw, setRaw] = (0, import_react2.useState)(false);
+    const [target, setTarget] = (0, import_react4.useState)(docTargets.get(app.name));
+    const [range, setRange] = (0, import_react4.useState)(target ? docWindow(target.from) : void 0);
+    const [state, setState] = (0, import_react4.useState)(void 0);
+    const [raw, setRaw] = (0, import_react4.useState)(false);
     const { sending, notice, send } = useSending();
-    const scrolled = (0, import_react2.useRef)("");
-    (0, import_react2.useEffect)(() => docTargets.subscribe(() => {
+    const scrolled = (0, import_react4.useRef)("");
+    (0, import_react4.useEffect)(() => docTargets.subscribe(() => {
       const next = docTargets.get(app.name);
       setTarget(next);
       if (next) setRange(docWindow(next.from));
     }), [app.name]);
-    (0, import_react2.useEffect)(() => {
+    (0, import_react4.useEffect)(() => {
       if (!target || !range) return;
       let live = true;
       setState({ status: "loading" });
@@ -26380,7 +28834,7 @@ function registerWorkbench(ctx, deps) {
         live = false;
       };
     }, [target, range?.from, range?.to]);
-    (0, import_react2.useEffect)(() => {
+    (0, import_react4.useEffect)(() => {
       if (state?.status !== "ready" || !target) return;
       const key = `${target.doc}:${target.from}:${target.quote ?? ""}`;
       if (scrolled.current === key) return;
@@ -26389,7 +28843,7 @@ function registerWorkbench(ctx, deps) {
       hit?.scrollIntoView?.({ block: "center" });
     }, [state, target]);
     const value = state?.status === "ready" ? state.value : void 0;
-    const view = kbDocView(import_react2.createElement, target, state, {
+    const view = kbDocView(import_react4.createElement, target, state, {
       page: (delta) => setRange((current) => {
         if (!current) return current;
         const size = current.to - current.from + 1;
@@ -26405,10 +28859,10 @@ function registerWorkbench(ctx, deps) {
         send("ask", t("workbenchClient.askPrompt", { title, doc: target.doc, from: target.from, to: target.to }), t("workbenchClient.ask"));
       }
     });
-    return notice ? (0, import_react2.createElement)(
+    return notice ? (0, import_react4.createElement)(
       "div",
       { style: { height: "100%", display: "grid", gridTemplateRows: "auto 1fr" } },
-      (0, import_react2.createElement)("p", { role: "status", style: { margin: "8px 12px 0", fontSize: 12 } }, notice),
+      (0, import_react4.createElement)("p", { role: "status", style: { margin: "8px 12px 0", fontSize: 12 } }, notice),
       view
     ) : view;
   };
@@ -26420,9 +28874,9 @@ function registerWorkbench(ctx, deps) {
     const { apps, loaded } = useAppsList();
     const app = apps.find((item) => item.name === parsed?.app);
     const pane = app?.workbench?.panes.find((item) => item.id === parsed?.pane && (item.type === "panel" || item.type === "kb_doc"));
-    if (!app || !pane) return loaded ? missingPaneView(import_react2.createElement) : (0, import_react2.createElement)("div", { style: { padding: 16, fontSize: 13, opacity: 0.65 } }, t("common.loading"));
-    if (pane.type === "kb_doc") return (0, import_react2.createElement)(DocPane, { key: `${app.name}/${pane.id}`, app });
-    return (0, import_react2.createElement)(PanelPane, { key: `${app.name}/${pane.id}`, app, pane, info, visible });
+    if (!app || !pane) return loaded ? missingPaneView(import_react4.createElement) : (0, import_react4.createElement)("div", { style: { padding: 16, fontSize: 13, opacity: 0.65 } }, t("common.loading"));
+    if (pane.type === "kb_doc") return (0, import_react4.createElement)(DocPane, { key: `${app.name}/${pane.id}`, app });
+    return (0, import_react4.createElement)(PanelPane, { key: `${app.name}/${pane.id}`, app, pane, info, visible });
   };
   ctx.effect(() => ctx.sidebarRightTabs.register({
     id: workbenchTabId,
@@ -26438,7 +28892,7 @@ function registerWorkbench(ctx, deps) {
 }
 
 // src/votes.ts
-var import_react3 = require("react");
+var import_react5 = require("react");
 
 // src/vote-note.ts
 function askNote(win, message) {
@@ -26486,9 +28940,9 @@ function registerVotes(ctx, remote, unwrapRemote2) {
   const buttonStyle3 = { border: 0, background: "transparent", cursor: "pointer", fontSize: 13, padding: "1px 4px", opacity: 0.65 };
   const VoteButtons = (props) => {
     const messageId = String(props?.messageId ?? props?.message_id ?? props?.node?.id ?? props?.id ?? "");
-    const [voted, setVoted] = (0, import_react3.useState)(0);
-    const [pending, setPending] = (0, import_react3.useState)(false);
-    const pendingRef = (0, import_react3.useRef)(false);
+    const [voted, setVoted] = (0, import_react5.useState)(0);
+    const [pending, setPending] = (0, import_react5.useState)(false);
+    const pendingRef = (0, import_react5.useRef)(false);
     const mark = (value) => markVote({
       pending: pendingRef,
       voted: () => voted,
@@ -26502,11 +28956,11 @@ function registerVotes(ctx, remote, unwrapRemote2) {
       unwrapRemote: unwrapRemote2
     }, value);
     const disabled = voted !== 0 || pending;
-    return (0, import_react3.createElement)(
+    return (0, import_react5.createElement)(
       "span",
       { "data-dsh-ee-ui": "votes", style: { display: "inline-flex", gap: 2 } },
-      (0, import_react3.createElement)("button", { type: "button", title: t("votes.helpful"), "aria-label": t("votes.helpful"), disabled, style: { ...buttonStyle3, opacity: voted === 1 ? 1 : buttonStyle3.opacity }, onClick: () => void mark(1) }, "👍"),
-      (0, import_react3.createElement)("button", { type: "button", title: t("votes.notHelpful"), "aria-label": t("votes.notHelpful"), disabled, style: { ...buttonStyle3, opacity: voted === -1 ? 1 : buttonStyle3.opacity }, onClick: () => void mark(-1) }, "👎")
+      (0, import_react5.createElement)("button", { type: "button", title: t("votes.helpful"), "aria-label": t("votes.helpful"), disabled, style: { ...buttonStyle3, opacity: voted === 1 ? 1 : buttonStyle3.opacity }, onClick: () => void mark(1) }, "👍"),
+      (0, import_react5.createElement)("button", { type: "button", title: t("votes.notHelpful"), "aria-label": t("votes.notHelpful"), disabled, style: { ...buttonStyle3, opacity: voted === -1 ? 1 : buttonStyle3.opacity }, onClick: () => void mark(-1) }, "👎")
     );
   };
   try {
@@ -26680,12 +29134,12 @@ function sidebarAppsToggle(createElement7, mode, onChange) {
   );
 }
 function registerServerSettings(ctx, deps) {
-  const { createElement: createElement7, useState: useState7, useEffect: useEffect6, remote, unwrapRemote: unwrapRemote2 } = deps;
+  const { createElement: createElement7, useState: useState10, useEffect: useEffect9, remote, unwrapRemote: unwrapRemote2 } = deps;
   const message = (error62) => error62 instanceof Error ? error62.message : String(error62);
   const Section = () => {
-    const [state, setState] = useState7({ draft: "" });
+    const [state, setState] = useState10({ draft: "" });
     const patch = (next) => setState((prev) => ({ ...prev, ...next }));
-    useEffect6(() => {
+    useEffect9(() => {
       void (async () => {
         try {
           const settings = unwrapRemote2(await remote.serverSettings());
@@ -26752,8 +29206,8 @@ function registerServerSettings(ctx, deps) {
         patch({ desktopMessage: message(error62) });
       }
     };
-    const [mode, setMode] = useState7(readSidebarMode());
-    useEffect6(() => subscribeSidebarMode(() => setMode(readSidebarMode())), []);
+    const [mode, setMode] = useState10(readSidebarMode());
+    useEffect9(() => subscribeSidebarMode(() => setMode(readSidebarMode())), []);
     return createElement7(
       "div",
       null,
@@ -26776,7 +29230,7 @@ function registerServerSettings(ctx, deps) {
 }
 
 // src/turn-writes-client.ts
-var import_react4 = require("react");
+var import_react6 = require("react");
 
 // src/turn-writes-view.ts
 function groupTurnWrites(data) {
@@ -26860,8 +29314,8 @@ ${to}`;
     const from = Number(props?.turn?.start?.time);
     const to = Number(props?.turn?.end?.time);
     const ready = !!sessionId && Number.isFinite(from) && Number.isFinite(to);
-    const [groups, setGroups] = (0, import_react4.useState)([]);
-    (0, import_react4.useEffect)(() => {
+    const [groups, setGroups] = (0, import_react6.useState)([]);
+    (0, import_react6.useEffect)(() => {
       if (!ready) return;
       let live = true;
       void load(sessionId, from, to).then((data) => {
@@ -26871,13 +29325,13 @@ ${to}`;
         live = false;
       };
     }, [ready, sessionId, from, to]);
-    return ready ? turnWritesView(import_react4.createElement, groups, (url2) => void openWeb(url2)) : null;
+    return ready ? turnWritesView(import_react6.createElement, groups, (url2) => void openWeb(url2)) : null;
   };
   ctx.slots.inject("conversation.chat.turnTail", () => ctx.slots.register({ name: "conversation.chat.turnTail", id: "dsh-ee-writes", order: 900, label: "dsh-ee" }, Tail));
 }
 
 // src/center-client.ts
-var import_react5 = require("react");
+var import_react7 = require("react");
 
 // src/center-view.ts
 var groupOf = { experts: "app", skills: "skill", connections: "connection" };
@@ -26926,108 +29380,108 @@ function tabCount(data, tab) {
   if (tab === "experts") return data.experts.length + data.availableExperts.length;
   return tab === "skills" ? data.skills.length : data.connections.length;
 }
-function expertCard(h, app, enabled, state, actions) {
+function expertCard(h4, app, enabled, state, actions) {
   const open2 = state.open === app.name;
   const examples = app.starters ?? [];
-  return h(
+  return h4(
     "div",
     { key: app.name, style: card2, "data-dsh-ee-ui": "center-expert" },
-    h(
+    h4(
       "div",
       { style: { display: "flex", gap: 10, alignItems: "flex-start" } },
-      appTileIcon(h, app, 34),
-      h(
+      appTileIcon(h4, app, 34),
+      h4(
         "div",
         { style: { minWidth: 0, flex: 1 } },
-        h("button", { type: "button", style: { ...plainButton, fontWeight: 600, fontSize: 13 }, onClick: () => actions.toggleOpen(app.name), "aria-expanded": open2 }, app.title),
-        h("div", { style: { ...muted3, overflow: "hidden", textOverflow: "ellipsis", display: "-webkit-box", WebkitLineClamp: open2 ? void 0 : 2, WebkitBoxOrient: "vertical" } }, app.description)
+        h4("button", { type: "button", style: { ...plainButton, fontWeight: 600, fontSize: 13 }, onClick: () => actions.toggleOpen(app.name), "aria-expanded": open2 }, app.title),
+        h4("div", { style: { ...muted3, overflow: "hidden", textOverflow: "ellipsis", display: "-webkit-box", WebkitLineClamp: open2 ? void 0 : 2, WebkitBoxOrient: "vertical" } }, app.description)
       ),
-      (app.members?.length ?? 0) > 0 ? h("span", { style: tag("brand"), title: app.members.join("、") }, `团队 ${app.members.length + 1} 人`) : null,
-      app.featured ? h("span", { style: tag("amber") }, "精选") : null
+      (app.members?.length ?? 0) > 0 ? h4("span", { style: tag("brand"), title: app.members.join("、") }, `团队 ${app.members.length + 1} 人`) : null,
+      app.featured ? h4("span", { style: tag("amber") }, "精选") : null
     ),
-    (app.expertise?.length ?? 0) > 0 ? h("div", { style: { display: "flex", flexWrap: "wrap", gap: 4 } }, ...app.expertise.map((x) => h("span", { key: x, style: tag("brand") }, x))) : null,
-    open2 && examples.length > 0 ? h(
+    (app.expertise?.length ?? 0) > 0 ? h4("div", { style: { display: "flex", flexWrap: "wrap", gap: 4 } }, ...app.expertise.map((x) => h4("span", { key: x, style: tag("brand") }, x))) : null,
+    open2 && examples.length > 0 ? h4(
       "div",
       { style: { display: "flex", flexDirection: "column", gap: 4 } },
-      h("div", { style: { ...muted3, fontWeight: 600 } }, "任务示例"),
-      ...examples.map((ex) => h("button", { key: ex, type: "button", disabled: !enabled, title: enabled ? "带着这条示例开始" : "先启用", style: { ...plainButton, fontSize: 12, padding: "4px 8px", borderRadius: 6, background: "rgba(127,127,127,.08)", opacity: enabled ? 1 : 0.6 }, onClick: () => actions.startWith(app, ex) }, ex))
+      h4("div", { style: { ...muted3, fontWeight: 600 } }, "任务示例"),
+      ...examples.map((ex) => h4("button", { key: ex, type: "button", disabled: !enabled, title: enabled ? "带着这条示例开始" : "先启用", style: { ...plainButton, fontSize: 12, padding: "4px 8px", borderRadius: 6, background: "rgba(127,127,127,.08)", opacity: enabled ? 1 : 0.6 }, onClick: () => actions.startWith(app, ex) }, ex))
     ) : null,
-    open2 && (app.missing?.length ?? 0) > 0 ? h(
+    open2 && (app.missing?.length ?? 0) > 0 ? h4(
       "div",
       { style: { ...muted3, color: "#b54708" } },
       `部分能力你还没有权限：${app.missing.join("、")}`,
       " ",
-      app.detail_url ? h("button", { type: "button", style: { ...plainButton, textDecoration: "underline" }, onClick: () => actions.web(app.detail_url) }, "申请使用") : null
+      app.detail_url ? h4("button", { type: "button", style: { ...plainButton, textDecoration: "underline" }, onClick: () => actions.web(app.detail_url) }, "申请使用") : null
     ) : null,
-    h(
+    h4(
       "div",
       { style: { display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" } },
-      enabled ? h("button", { type: "button", style: smallButton(true), disabled: state.busy, onClick: () => actions.summon(app) }, "召唤") : h("button", { type: "button", style: smallButton(true), disabled: state.busy, onClick: () => actions.toggle("apps", app.name, true, app.title) }, "启用"),
-      enabled && app.delivery === "optional" ? h("button", { type: "button", style: smallButton(), disabled: state.busy, onClick: () => actions.toggle("apps", app.name, false, app.title) }, "停用") : null,
-      h("button", { type: "button", style: smallButton(), onClick: () => actions.toggleOpen(app.name) }, open2 ? "收起" : "详情"),
-      app.detail_url && open2 ? h("button", { type: "button", style: smallButton(), onClick: () => actions.web(app.detail_url) }, "在网页查看") : null
+      enabled ? h4("button", { type: "button", style: smallButton(true), disabled: state.busy, onClick: () => actions.summon(app) }, "召唤") : h4("button", { type: "button", style: smallButton(true), disabled: state.busy, onClick: () => actions.toggle("apps", app.name, true, app.title) }, "启用"),
+      enabled && app.delivery === "optional" ? h4("button", { type: "button", style: smallButton(), disabled: state.busy, onClick: () => actions.toggle("apps", app.name, false, app.title) }, "停用") : null,
+      h4("button", { type: "button", style: smallButton(), onClick: () => actions.toggleOpen(app.name) }, open2 ? "收起" : "详情"),
+      app.detail_url && open2 ? h4("button", { type: "button", style: smallButton(), onClick: () => actions.web(app.detail_url) }, "在网页查看") : null
     )
   );
 }
-function skillCard2(h, k, state, actions) {
-  return h(
+function skillCard2(h4, k, state, actions) {
+  return h4(
     "div",
     { key: k.name, style: card2, "data-dsh-ee-ui": "center-skill" },
-    h(
+    h4(
       "div",
       { style: { display: "flex", gap: 6, alignItems: "center" } },
-      h("span", { style: { fontWeight: 600, fontSize: 13, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, k.title),
-      k.featured ? h("span", { style: tag("amber") }, "精选") : null,
-      h("span", { style: tag(k.enabled ? "green" : "plain") }, k.enabled ? k.delivery === "auto" ? "默认生效" : "已启用" : "未启用")
+      h4("span", { style: { fontWeight: 600, fontSize: 13, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, k.title),
+      k.featured ? h4("span", { style: tag("amber") }, "精选") : null,
+      h4("span", { style: tag(k.enabled ? "green" : "plain") }, k.enabled ? k.delivery === "auto" ? "默认生效" : "已启用" : "未启用")
     ),
-    h("div", { style: muted3 }, k.description),
-    h(
+    h4("div", { style: muted3 }, k.description),
+    h4(
       "div",
       { style: { display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" } },
-      h("code", { style: { fontSize: 11, opacity: 0.7 } }, k.kind === "prompt" ? `/${k.name}` : k.name),
-      h("span", { style: { flex: 1 } }),
-      k.delivery === "optional" ? h("button", { type: "button", style: smallButton(!k.enabled), disabled: state.busy, onClick: () => actions.toggle("skills", k.name, !k.enabled, k.title) }, k.enabled ? "停用" : "启用") : null,
-      k.detail_url ? h("button", { type: "button", style: smallButton(), onClick: () => actions.web(k.detail_url) }, "预览") : null
+      h4("code", { style: { fontSize: 11, opacity: 0.7 } }, k.kind === "prompt" ? `/${k.name}` : k.name),
+      h4("span", { style: { flex: 1 } }),
+      k.delivery === "optional" ? h4("button", { type: "button", style: smallButton(!k.enabled), disabled: state.busy, onClick: () => actions.toggle("skills", k.name, !k.enabled, k.title) }, k.enabled ? "停用" : "启用") : null,
+      k.detail_url ? h4("button", { type: "button", style: smallButton(), onClick: () => actions.web(k.detail_url) }, "预览") : null
     )
   );
 }
-function connectionCard2(h, c, state, actions) {
+function connectionCard2(h4, c, state, actions) {
   const needsAuth = c.enabled && c.auth === "needs_auth";
-  return h(
+  return h4(
     "div",
     { key: c.name, style: card2, "data-dsh-ee-ui": "center-connection" },
-    h(
+    h4(
       "div",
       { style: { display: "flex", gap: 6, alignItems: "center" } },
-      h("span", { style: { fontWeight: 600, fontSize: 13, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, c.title),
-      c.featured ? h("span", { style: tag("amber") }, "精选") : null,
-      needsAuth ? h("span", { style: tag("red") }, "待授权") : h("span", { style: tag(c.enabled ? "green" : "plain") }, c.enabled ? c.delivery === "auto" ? "默认生效" : "已启用" : "未启用")
+      h4("span", { style: { fontWeight: 600, fontSize: 13, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }, c.title),
+      c.featured ? h4("span", { style: tag("amber") }, "精选") : null,
+      needsAuth ? h4("span", { style: tag("red") }, "待授权") : h4("span", { style: tag(c.enabled ? "green" : "plain") }, c.enabled ? c.delivery === "auto" ? "默认生效" : "已启用" : "未启用")
     ),
-    h("div", { style: muted3 }, c.description),
-    h(
+    h4("div", { style: muted3 }, c.description),
+    h4(
       "div",
       { style: { display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" } },
-      h("span", { style: tag() }, `${c.tools} 个工具`),
-      h("span", { style: tag(c.writes ? "amber" : "plain") }, c.writes ? "可读写" : "只读"),
-      h("span", { style: { flex: 1 } }),
-      needsAuth && c.detail_url ? h("button", { type: "button", style: smallButton(true), onClick: () => actions.web(c.detail_url) }, "去授权") : null,
-      c.delivery === "optional" ? h("button", { type: "button", style: smallButton(!c.enabled && !needsAuth), disabled: state.busy, onClick: () => actions.toggle("connections", c.name, !c.enabled, c.title) }, c.enabled ? "停用" : "启用") : null,
-      !needsAuth && c.detail_url ? h("button", { type: "button", style: smallButton(), onClick: () => actions.web(c.detail_url) }, "详情") : null
+      h4("span", { style: tag() }, `${c.tools} 个工具`),
+      h4("span", { style: tag(c.writes ? "amber" : "plain") }, c.writes ? "可读写" : "只读"),
+      h4("span", { style: { flex: 1 } }),
+      needsAuth && c.detail_url ? h4("button", { type: "button", style: smallButton(true), onClick: () => actions.web(c.detail_url) }, "去授权") : null,
+      c.delivery === "optional" ? h4("button", { type: "button", style: smallButton(!c.enabled && !needsAuth), disabled: state.busy, onClick: () => actions.toggle("connections", c.name, !c.enabled, c.title) }, c.enabled ? "停用" : "启用") : null,
+      !needsAuth && c.detail_url ? h4("button", { type: "button", style: smallButton(), onClick: () => actions.web(c.detail_url) }, "详情") : null
     ),
-    needsAuth ? h("div", { style: { ...muted3, color: "#b54708" } }, c.auth_mode === "oauth" ? "要先用你自己的账号授权，授权后回来点刷新。" : "要先在网页上填你自己的凭据，填好后回来点刷新。") : null
+    needsAuth ? h4("div", { style: { ...muted3, color: "#b54708" } }, c.auth_mode === "oauth" ? "要先用你自己的账号授权，授权后回来点刷新。" : "要先在网页上填你自己的凭据，填好后回来点刷新。") : null
   );
 }
-function centerPanel(h, state, actions) {
-  const root = (...children) => h("div", { "data-dsh-ee-ui": "center", style: { display: "flex", flexDirection: "column", gap: 10, padding: "12px 12px 20px", fontSize: 13 } }, ...children);
+function centerPanel(h4, state, actions) {
+  const root = (...children) => h4("div", { "data-dsh-ee-ui": "center", style: { display: "flex", flexDirection: "column", gap: 10, padding: "12px 12px 20px", fontSize: 13 } }, ...children);
   if (!state.loggedIn) {
     return root(
-      h("div", { style: muted3 }, "登录企业账号后，可以在这里召唤专家、启用技能和连接企业系统。"),
-      h("button", { type: "button", style: smallButton(true), onClick: actions.login }, "登录"),
-      state.notice ? h("p", { role: "status", style: muted3 }, state.notice) : null
+      h4("div", { style: muted3 }, "登录企业账号后，可以在这里召唤专家、启用技能和连接企业系统。"),
+      h4("button", { type: "button", style: smallButton(true), onClick: actions.login }, "登录"),
+      state.notice ? h4("p", { role: "status", style: muted3 }, state.notice) : null
     );
   }
   const data = state.data;
-  if (!data) return root(h("div", { style: muted3 }, state.loading ? "正在读取…" : "读取失败，请检查网络后刷新。"), h("button", { type: "button", style: smallButton(), onClick: actions.refresh }, "刷新"));
+  if (!data) return root(h4("div", { style: muted3 }, state.loading ? "正在读取…" : "读取失败，请检查网络后刷新。"), h4("button", { type: "button", style: smallButton(), onClick: actions.refresh }, "刷新"));
   const tabs = data.legacy ? ["experts"] : ["experts", "skills", "connections"];
   const tab = tabs.includes(state.tab) ? state.tab : "experts";
   const cats = data.categories.filter((c) => c.group === groupOf[tab]).sort((a, b) => a.sort - b.sort || a.name.localeCompare(b.name, "zh"));
@@ -27036,18 +29490,18 @@ function centerPanel(h, state, actions) {
   if (tab === "experts") {
     const enabled = new Set(data.experts.map((x) => x.name));
     const all = [...data.experts.map((x) => ({ ...x, enabled: true })), ...data.availableExperts.map((x) => ({ ...x, enabled: false }))];
-    list = sortItems(filterItems(all, state.query, category)).map((x) => expertCard(h, x, enabled.has(x.name), state, actions));
+    list = sortItems(filterItems(all, state.query, category)).map((x) => expertCard(h4, x, enabled.has(x.name), state, actions));
   } else if (tab === "skills") {
-    list = sortItems(filterItems(data.skills, state.query, category)).map((k) => skillCard2(h, k, state, actions));
+    list = sortItems(filterItems(data.skills, state.query, category)).map((k) => skillCard2(h4, k, state, actions));
   } else {
-    list = sortItems(filterItems(data.connections, state.query, category)).map((c) => connectionCard2(h, c, state, actions));
+    list = sortItems(filterItems(data.connections, state.query, category)).map((c) => connectionCard2(h4, c, state, actions));
   }
   const pending = tab === "connections" ? data.connections.filter((c) => c.enabled && c.auth === "needs_auth").length : 0;
   return root(
-    h(
+    h4(
       "div",
       { role: "tablist", style: { display: "flex", gap: 4, borderBottom: "1px solid var(--color-border, rgba(127,127,127,.22))", paddingBottom: 6 } },
-      ...tabs.map((k) => h("button", {
+      ...tabs.map((k) => h4("button", {
         key: k,
         type: "button",
         role: "tab",
@@ -27055,10 +29509,10 @@ function centerPanel(h, state, actions) {
         onClick: () => actions.setTab(k),
         style: { ...plainButton, padding: "4px 8px", borderRadius: 6, fontWeight: k === tab ? 600 : 400, background: k === tab ? "rgba(127,127,127,.12)" : "transparent" }
       }, `${tabLabels[k]} ${tabCount(data, k)}`)),
-      h("span", { style: { flex: 1 } }),
-      h("button", { type: "button", title: "刷新", "aria-label": "刷新", style: { ...plainButton, fontSize: 12, opacity: 0.7 }, onClick: actions.refresh }, "刷新")
+      h4("span", { style: { flex: 1 } }),
+      h4("button", { type: "button", title: "刷新", "aria-label": "刷新", style: { ...plainButton, fontSize: 12, opacity: 0.7 }, onClick: actions.refresh }, "刷新")
     ),
-    h("input", {
+    h4("input", {
       type: "search",
       value: state.query,
       placeholder: `搜索${tabLabels[tab]}…`,
@@ -27066,15 +29520,15 @@ function centerPanel(h, state, actions) {
       onChange: (e) => actions.search(e?.target?.value ?? ""),
       style: { width: "100%", boxSizing: "border-box", padding: "6px 9px", borderRadius: 7, border: "1px solid var(--color-border, rgba(127,127,127,.3))", background: "transparent", color: "inherit", font: "inherit", fontSize: 12 }
     }),
-    cats.length > 0 ? h(
+    cats.length > 0 ? h4(
       "div",
       { style: { display: "flex", gap: 6, overflowX: "auto", paddingBottom: 2 } },
-      h("button", { type: "button", style: chip(category === 0), onClick: () => actions.setCategory(0) }, "全部"),
-      ...cats.map((c) => h("button", { key: c.id, type: "button", style: chip(category === c.id), onClick: () => actions.setCategory(c.id) }, c.name))
+      h4("button", { type: "button", style: chip(category === 0), onClick: () => actions.setCategory(0) }, "全部"),
+      ...cats.map((c) => h4("button", { key: c.id, type: "button", style: chip(category === c.id), onClick: () => actions.setCategory(c.id) }, c.name))
     ) : null,
-    pending > 0 ? h("div", { style: { ...muted3, color: "#b54708" } }, `有 ${pending} 个连接器要先授权才能用。`) : null,
-    state.notice ? h("p", { role: "status", style: { ...muted3, margin: 0 } }, state.notice) : null,
-    list.length > 0 ? h("div", { style: { display: "flex", flexDirection: "column", gap: 8 } }, ...list) : h("div", { style: muted3 }, state.query || category ? "没有匹配的条目。" : tab === "experts" ? "还没有可用的专家。" : tab === "skills" ? "还没有可用的技能。" : "还没有可用的连接器。")
+    pending > 0 ? h4("div", { style: { ...muted3, color: "#b54708" } }, `有 ${pending} 个连接器要先授权才能用。`) : null,
+    state.notice ? h4("p", { role: "status", style: { ...muted3, margin: 0 } }, state.notice) : null,
+    list.length > 0 ? h4("div", { style: { display: "flex", flexDirection: "column", gap: 8 } }, ...list) : h4("div", { style: muted3 }, state.query || category ? "没有匹配的条目。" : tab === "experts" ? "还没有可用的专家。" : tab === "skills" ? "还没有可用的技能。" : "还没有可用的连接器。")
   );
 }
 
@@ -27090,34 +29544,49 @@ function registerCenter(ctx, deps) {
     for (const l of listeners3) l();
   };
   let inflight;
+  let generation = 0;
+  let active2 = false;
   const refresh = () => {
+    if (!active2) return Promise.resolve();
+    const started = generation;
     inflight ??= (async () => {
       try {
-        update({ data: unwrapRemote2(await remote.center()), loading: false });
+        const data = unwrapRemote2(await remote.center());
+        if (started === generation) update({ data, loading: false });
       } catch {
-        update({ loading: false });
+        if (started === generation) update({ loading: false });
       } finally {
-        inflight = void 0;
+        if (started === generation) inflight = void 0;
       }
     })();
     return inflight;
   };
   ctx.effect(() => {
+    const off = deps.onAccount((connected) => {
+      active2 = connected;
+      generation++;
+      inflight = void 0;
+      update({ data: void 0, loading: active2, busy: false });
+      if (active2 && listeners3.size) void refresh();
+    });
     const timer = setInterval(() => {
       if (listeners3.size) void refresh();
     }, 6e4);
-    return () => clearInterval(timer);
+    return () => {
+      off();
+      clearInterval(timer);
+    };
   });
   const openWeb = createWebOpener(remote, unwrapRemote2);
   const Panel = () => {
     const overview = deps.useOverview();
-    const [local, setLocal] = (0, import_react5.useState)(snapshot);
-    const [tab, setTab] = (0, import_react5.useState)("experts");
-    const [query, setQuery] = (0, import_react5.useState)("");
-    const [category, setCategory] = (0, import_react5.useState)(0);
-    const [open2, setOpen] = (0, import_react5.useState)("");
-    const [notice, setNotice] = (0, import_react5.useState)("");
-    (0, import_react5.useEffect)(() => {
+    const [local, setLocal] = (0, import_react7.useState)(snapshot);
+    const [tab, setTab] = (0, import_react7.useState)("experts");
+    const [query, setQuery] = (0, import_react7.useState)("");
+    const [category, setCategory] = (0, import_react7.useState)(0);
+    const [open2, setOpen] = (0, import_react7.useState)("");
+    const [notice, setNotice] = (0, import_react7.useState)("");
+    (0, import_react7.useEffect)(() => {
       const l = () => setLocal(snapshot);
       listeners3.add(l);
       l();
@@ -27127,7 +29596,7 @@ function registerCenter(ctx, deps) {
       };
     }, []);
     const loggedIn = !!overview.data?.me;
-    (0, import_react5.useEffect)(() => {
+    (0, import_react7.useEffect)(() => {
       if (loggedIn) void refresh();
     }, [loggedIn]);
     const actions = {
@@ -27166,7 +29635,7 @@ function registerCenter(ctx, deps) {
         void openWeb(url2);
       }
     };
-    return centerPanel(import_react5.createElement, { data: local.data, loading: local.loading, busy: local.busy, loggedIn, tab, query, category, open: open2, notice }, actions);
+    return centerPanel(import_react7.createElement, { data: local.data, loading: local.loading, busy: local.busy, loggedIn, tab, query, category, open: open2, notice }, actions);
   };
   ctx.effect(() => ctx.sidebarRightTabs.register({
     id: centerTabId,
@@ -27175,6 +29644,338 @@ function registerCenter(ctx, deps) {
     guide: [{ id: "open", order: 20, title: () => "专家 · 技能 · 连接器", description: () => "召唤企业专家、启用技能、连接企业系统" }]
   }));
   ctx.slots.inject("sidebar.right.pane.tab", () => ctx.slots.register({ name: "sidebar.right.pane.tab", key: centerTabId }, Panel));
+}
+
+// src/account-menu.ts
+var import_react8 = require("react");
+
+// src/sidebar-account.ts
+function sidebarIdentity(me, failed, online) {
+  const username = me?.username?.trim();
+  if (!me || !username) return;
+  const name = me.display_name?.trim() || username;
+  const status = !online ? "offline" : failed ? "unavailable" : "online";
+  const role = me.home_manager ? t("appsView.manager") : me.home_admin ? t("appsView.manager") + " · " + t("appsView.employeeMode") : me.home_manager === false ? t("appsView.employee") : t(me.admin_live ? "appsView.managerMode" : "appsView.employeeMode");
+  const detail = role + " · " + t(`appsView.${status}`);
+  const description = [name, name !== username ? username : "", me.department?.trim(), detail].filter(Boolean).join(" · ");
+  return { name, initial: Array.from(name)[0].toUpperCase(), detail, description, status };
+}
+function feedbackDestination(config2) {
+  const value = config2?.contactFormUrl;
+  if (typeof value !== "string") return;
+  try {
+    const url2 = new URL(value);
+    if (url2.protocol === "https:" && !url2.username && !url2.password) return url2.href;
+  } catch {
+  }
+}
+function sameAccount(a, b) {
+  return !!a?.me && !!b?.me && a.me.username === b.me.username && a.me.token_prefix === b.me.token_prefix && a.home_base === b.home_base && a.logout_session === b.logout_session;
+}
+var accountActions = (connected) => connected ? ["settings", "feedback", "info", "logout"] : ["settings", "feedback", "login"];
+async function logoutEnterprise(ctx, remote, unwrap, expected, commands) {
+  if (expected.logout_session) {
+    return unwrap(await remote.logout({ sessionId: expected.logout_session }));
+  }
+  const id = currentSessionOf(ctx.sessions?.list?.getSnapshot?.());
+  if (!id || typeof commands?.execute !== "function") return { kind: "error", text: t("accountMenu.noSession") };
+  const actual = unwrap(await remote.overview());
+  if (!sameAccount(expected, actual)) return { kind: "error", text: t("accountMenu.changed") };
+  const execution = unwrap(await commands.execute(id, "/ee-logout", []));
+  return execution?.result;
+}
+
+// src/account-menu.ts
+var paths = {
+  settings: "M9 3l.8-1h4.4l.8 3 2 .9 2.7-1.1 2.1 3.8-2.2 2.1v2.6l2.2 2.1-2.1 3.8-2.7-1.1-2 .9-.8 3H9.8L9 19l-2-.9-2.7 1.1-2.1-3.8 2.2-2.1v-2.6L2.2 8.6l2.1-3.8L7 5.9 9 5z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0",
+  feedback: "M21 3 3 10l7 3 3 7z M10 13 21 3",
+  info: "M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21a8 7 0 0 1 16 0",
+  login: "M13 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5 M3 12h12m-5-5 5 5-5 5",
+  logout: "M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5 M9 12h12m-5-5 5 5-5 5"
+};
+var icon = (action) => (0, import_react8.createElement)(
+  "svg",
+  {
+    viewBox: "0 0 24 24",
+    width: 17,
+    height: 17,
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.7,
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    "aria-hidden": true
+  },
+  (0, import_react8.createElement)("path", { d: paths[action] })
+);
+function registerAccountMenu(ctx, deps) {
+  const { remote, unwrapRemote: unwrapRemote2 } = deps;
+  let commands;
+  ctx.inject(["remote.commands"], (host) => {
+    host.effect(() => {
+      commands = host.remote.commands;
+      return () => {
+        commands = void 0;
+      };
+    });
+  });
+  const Launcher = ({ wide, settingsOpen, openSettings, settingsShortcut }) => {
+    const overview = deps.useOverview();
+    const account = overview.data;
+    const [online, setOnline] = (0, import_react8.useState)(navigator.onLine !== false);
+    const [menu, setMenu] = (0, import_react8.useState)(null);
+    const [panel, setPanel] = (0, import_react8.useState)(void 0);
+    const [busy, setBusy] = (0, import_react8.useState)(false);
+    const trigger = (0, import_react8.useRef)(null);
+    const popover = (0, import_react8.useRef)(null);
+    const dialog = (0, import_react8.useRef)(null);
+    const pending = (0, import_react8.useRef)(false);
+    const user = sidebarIdentity(account?.me, overview.failed, online);
+    const name = user?.name ?? t("accountMenu.account");
+    const detail = user?.detail ?? t(overview.failed ? "accountMenu.signedOut" : "statusView.reading");
+    const restore = () => trigger.current?.focus({ preventScroll: true });
+    const close = () => {
+      if (pending.current) return;
+      dialog.current?.close();
+      setPanel(void 0);
+      restore();
+    };
+    (0, import_react8.useEffect)(() => {
+      const update = () => setOnline(navigator.onLine !== false);
+      window.addEventListener("online", update);
+      window.addEventListener("offline", update);
+      return () => {
+        window.removeEventListener("online", update);
+        window.removeEventListener("offline", update);
+      };
+    }, []);
+    (0, import_react8.useEffect)(() => {
+      if (settingsOpen) setMenu(null);
+    }, [settingsOpen]);
+    (0, import_react8.useEffect)(() => {
+      const anchor2 = trigger.current;
+      const list = popover.current;
+      if (!menu || !anchor2 || !list) return;
+      const position = () => {
+        const rect = anchor2.getBoundingClientRect();
+        list.style.width = Math.max(232, Math.min(300, rect.width)) + "px";
+        list.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - list.offsetWidth - 8)) + "px";
+        list.style.top = Math.max(8, rect.top - list.offsetHeight - 6) + "px";
+      };
+      if (list.showPopover && !list.matches(":popover-open")) list.showPopover();
+      position();
+      const items = list.querySelectorAll("button");
+      items[menu === "last" ? items.length - 1 : 0]?.focus({ preventScroll: true });
+      const outside = (event) => {
+        if (!list.contains(event.target) && !anchor2.contains(event.target)) setMenu(null);
+      };
+      const observer = new ResizeObserver(position);
+      observer.observe(list);
+      observer.observe(anchor2);
+      window.addEventListener("resize", position);
+      document.addEventListener("pointerdown", outside, true);
+      document.addEventListener("focusin", outside, true);
+      return () => {
+        observer.disconnect();
+        window.removeEventListener("resize", position);
+        document.removeEventListener("pointerdown", outside, true);
+        document.removeEventListener("focusin", outside, true);
+      };
+    }, [menu, wide, !!user]);
+    (0, import_react8.useEffect)(() => {
+      const node2 = dialog.current;
+      if (node2 && panel && !node2.open) node2.showModal();
+      if (node2 && !busy && !node2.contains(document.activeElement)) node2.querySelector("button")?.focus();
+      if (panel?.kind === "login" && user && !busy) close();
+    }, [panel, !!user, busy]);
+    const onKey = (e) => {
+      const items = Array.from(popover.current?.querySelectorAll("button") ?? []);
+      const current = items.indexOf(document.activeElement);
+      if (e.key === "Tab") {
+        setMenu(null);
+        restore();
+        return;
+      }
+      const moves = {
+        ArrowDown: (current + 1) % items.length,
+        ArrowUp: (current + items.length - 1) % items.length,
+        Home: 0,
+        End: items.length - 1
+      };
+      if (e.key !== "Escape" && !Object.hasOwn(moves, e.key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.key === "Escape") {
+        setMenu(null);
+        restore();
+      } else items[moves[e.key]]?.focus();
+    };
+    const logout = async (expected) => {
+      if (pending.current) return;
+      pending.current = true;
+      setBusy(true);
+      let text = t("accountMenu.failed");
+      try {
+        if (!sameAccount(expected, account)) {
+          text = t("accountMenu.changed");
+          return;
+        }
+        const result = await logoutEnterprise(ctx, remote, unwrapRemote2, expected, commands);
+        if (result?.kind === "success") {
+          deps.clear(expected);
+          text = result.text || t("commands.loggedOut");
+        } else {
+          text = result?.text || text;
+          void overview.refresh();
+        }
+      } catch {
+        void overview.refresh();
+      } finally {
+        pending.current = false;
+        setBusy(false);
+        setPanel({ kind: "notice", title: t("accountMenu.logout"), text });
+      }
+    };
+    const select = async (action) => {
+      setMenu(null);
+      restore();
+      if (action === "settings") return openSettings();
+      if (action === "feedback") {
+        const url2 = feedbackDestination(globalThis.__DSH_CONTACT_CONFIG__);
+        if (url2) window.open(url2, "_blank", "noopener,noreferrer");
+        else setPanel({ kind: "notice", title: t("accountMenu.feedback"), text: t("accountMenu.noFeedback") });
+        return;
+      }
+      if (account && user) {
+        setPanel({ kind: action === "info" ? "info" : "confirm", account });
+        return;
+      }
+      if (action !== "login" || pending.current) return;
+      pending.current = true;
+      setBusy(true);
+      setPanel({ kind: "login" });
+      try {
+        const result = unwrapRemote2(await remote.login());
+        if (result?.kind !== "success") throw new Error();
+        void overview.refresh();
+      } catch {
+        setPanel({ kind: "notice", title: t("accountMenu.login"), text: t("client.loginStartFailed") });
+      } finally {
+        pending.current = false;
+        setBusy(false);
+      }
+    };
+    const menuList = !menu ? null : (0, import_react8.createElement)(
+      "div",
+      {
+        ref: popover,
+        popover: "manual",
+        role: "menu",
+        "aria-label": t("accountMenu.title"),
+        "data-ee-menu": "",
+        onKeyDown: onKey
+      },
+      ...accountActions(!!user).map(
+        (action) => (0, import_react8.createElement)(
+          "button",
+          {
+            type: "button",
+            role: "menuitem",
+            key: action,
+            "data-action": action,
+            tabIndex: -1,
+            onClick: () => void select(action),
+            "aria-keyshortcuts": action === "settings" ? settingsShortcut?.aria : void 0
+          },
+          icon(action),
+          (0, import_react8.createElement)("span", null, t(`accountMenu.${action}`)),
+          action === "settings" && settingsShortcut?.keys.length ? (0, import_react8.createElement)("kbd", { "aria-hidden": true }, settingsShortcut.keys.join(" ")) : null
+        )
+      )
+    );
+    const modal = () => {
+      if (!panel) return null;
+      const changed = "account" in panel && !sameAccount(panel.account, account);
+      const confirm = panel.kind === "confirm" && !changed;
+      const title = panel.kind === "notice" ? panel.title : t(panel.kind === "info" ? "accountMenu.info" : panel.kind === "login" ? "accountMenu.login" : "accountMenu.confirm");
+      const body = changed ? t("accountMenu.changed") : panel.kind === "notice" ? panel.text : panel.kind === "login" ? t(busy ? "statusView.startingLogin" : "client.loginInBrowser") : panel.kind === "confirm" ? t("accountMenu.message", { name }) : void 0;
+      const row = (key, value) => value ? (0, import_react8.createElement)("div", null, (0, import_react8.createElement)("dt", null, key), (0, import_react8.createElement)("dd", null, value)) : null;
+      return (0, import_react8.createElement)(
+        "dialog",
+        {
+          ref: dialog,
+          "data-ee-account-dialog": "",
+          "aria-label": title,
+          onCancel: (e) => {
+            e.preventDefault();
+            close();
+          },
+          onKeyDown: (e) => {
+            if (e.key === "Escape") e.stopPropagation();
+          }
+        },
+        (0, import_react8.createElement)("h2", null, title),
+        body ? (0, import_react8.createElement)("p", { role: "status" }, body) : (0, import_react8.createElement)(
+          "dl",
+          null,
+          row(t("accountMenu.name"), name),
+          row(t("statusView.account"), account?.me.username),
+          row(t("statusView.department"), account?.me.department),
+          row(t("accountMenu.status"), detail),
+          row(t("accountMenu.plugin"), account?.version)
+        ),
+        (0, import_react8.createElement)(
+          "footer",
+          null,
+          (0, import_react8.createElement)("button", { type: "button", disabled: busy, onClick: close }, t(confirm ? "accountMenu.cancel" : "common.close")),
+          confirm ? (0, import_react8.createElement)(
+            "button",
+            { type: "button", "data-ee-confirm": "", disabled: busy, onClick: () => void logout(panel.account) },
+            t(busy ? "accountMenu.working" : "accountMenu.submit")
+          ) : null
+        )
+      );
+    };
+    return (0, import_react8.createElement)(
+      "div",
+      { "data-ee-launcher": "" },
+      (0, import_react8.createElement)(
+        "button",
+        {
+          ref: trigger,
+          type: "button",
+          "data-collapsed": !wide,
+          "aria-label": t("accountMenu.title"),
+          "aria-description": user?.description ?? detail,
+          "aria-haspopup": "menu",
+          "aria-expanded": !!menu,
+          onClick: () => setMenu(menu ? null : "first"),
+          onKeyDown: (e) => {
+            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+              e.preventDefault();
+              e.stopPropagation();
+              setMenu(e.key === "ArrowUp" ? "last" : "first");
+            }
+          }
+        },
+        (0, import_react8.createElement)(
+          "span",
+          { "data-ee-account": user?.status ?? "signed-out", title: user?.description ?? detail },
+          (0, import_react8.createElement)("span", { className: "ee-avatar" }, user?.initial ?? icon("info")),
+          (0, import_react8.createElement)(
+            "span",
+            { className: "ee-identity" },
+            (0, import_react8.createElement)("span", { className: "ee-name" }, name),
+            (0, import_react8.createElement)("span", { className: "ee-role" }, detail)
+          ),
+          (0, import_react8.createElement)("span", { className: "ee-connected" })
+        )
+      ),
+      menuList,
+      modal()
+    );
+  };
+  ctx.slots.inject("settings.launcher", () => ctx.slots.register({ name: "settings.launcher", priority: -1e3 }, Launcher));
 }
 
 // src/client.ts
@@ -27186,6 +29987,8 @@ var jsonParameter = (name) => {
 var clientRemote = createTypertRemoteInfo({
   package: "__DSH_EE_PACKAGE__",
   methods: {
+    "dshEE/logout": { service: "dshEE", parameters: [jsonParameter("request")], result: { mode: "strict", typeSymbol: "unknown", create: () => external_exports.any() }, invocation: { kind: "direct" } },
+    "dshEE/home": { service: "dshEE", parameters: [jsonParameter("request")], result: { mode: "strict", typeSymbol: "unknown", create: () => external_exports.any() }, invocation: { kind: "direct" } },
     "dshEE/brand": { service: "dshEE", parameters: [], result: { mode: "strict", typeSymbol: "unknown", create: () => external_exports.any() }, invocation: { kind: "direct" } },
     "dshEE/apps": { service: "dshEE", parameters: [], result: { mode: "strict", typeSymbol: "unknown", create: () => external_exports.any() }, invocation: { kind: "direct" } },
     "dshEE/availableApps": { service: "dshEE", parameters: [], result: { mode: "strict", typeSymbol: "unknown", create: () => external_exports.any() }, invocation: { kind: "direct" } },
@@ -27231,39 +30034,57 @@ var LOGIN_POLL_MS = 5e3;
 function createOverviewStore(remote) {
   let snapshot = { failed: false, busy: false };
   let inflight = false;
+  let generation = 0;
+  let checkedAt = 0;
   const listeners3 = /* @__PURE__ */ new Set();
-  const loginListeners = /* @__PURE__ */ new Set();
+  const accountListeners = /* @__PURE__ */ new Set();
   const update = (patch) => {
-    const wasIn = !!snapshot.data?.me;
+    const previous = snapshot.data;
     snapshot = { ...snapshot, ...patch };
+    if ((previous || snapshot.data) && !sameAccount(previous, snapshot.data)) {
+      for (const listener of accountListeners) listener(!!snapshot.data?.me);
+    }
     for (const listener of listeners3) listener();
-    if (!wasIn && snapshot.data?.me) for (const listener of loginListeners) listener();
   };
   const refresh = async (quiet = false) => {
     if (inflight) return;
+    const started = generation;
     inflight = true;
     if (!quiet) update({ busy: true });
+    let timeout;
     try {
       const data = unwrapRemote(await Promise.race([
         remote.overview(),
-        new Promise((_, reject) => setTimeout(() => reject(new Error(t("client.overviewTimeout"))), OVERVIEW_TIMEOUT_MS))
+        new Promise((_, reject) => {
+          timeout = setTimeout(() => reject(new Error(t("client.overviewTimeout"))), OVERVIEW_TIMEOUT_MS);
+        })
       ]));
-      update(data?.me ? { data, failed: false, failure: void 0 } : { failed: true, failure: data?.failure });
+      if (started !== generation) return;
+      if (data?.me) update({ data, failed: false, failure: void 0 });
+      else if (data?.failure?.reason === "auth" || data?.failure?.detail === "HTTP 403") {
+        update({ data: void 0, failed: true, failure: data.failure });
+      } else update({ failed: true, failure: data?.failure });
     } catch {
-      update({ failed: true, failure: void 0 });
+      if (started === generation) update({ failed: true, failure: void 0 });
     } finally {
-      inflight = false;
-      if (!quiet) update({ busy: false });
+      clearTimeout(timeout);
+      if (generation === started) {
+        checkedAt = Date.now();
+        inflight = false;
+        if (!quiet) update({ busy: false });
+      }
     }
   };
   const pollLogin = () => {
-    if (snapshot.data?.me || !listeners3.size) return;
+    if (!listeners3.size) return;
     if (typeof document !== "undefined" && document.hidden) return;
+    if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+    if (!snapshot.failed && snapshot.data?.me && Date.now() - checkedAt < 6e4) return;
     void refresh(true);
   };
   const use = () => {
-    const [local, setLocal] = (0, import_react6.useState)(snapshot);
-    (0, import_react6.useEffect)(() => {
+    const [local, setLocal] = (0, import_react9.useState)(snapshot);
+    (0, import_react9.useEffect)(() => {
       const listener = () => setLocal(snapshot);
       listeners3.add(listener);
       listener();
@@ -27274,31 +30095,53 @@ function createOverviewStore(remote) {
     }, []);
     return { ...local, hasData: () => !!snapshot.data, setBusy: (busy) => update({ busy }), refresh: () => refresh() };
   };
-  const onLogin = (listener) => {
-    loginListeners.add(listener);
+  const onAccount = (listener) => {
+    accountListeners.add(listener);
     return () => {
-      loginListeners.delete(listener);
+      accountListeners.delete(listener);
     };
   };
-  return { use, refresh: () => refresh(), pollLogin, onLogin };
+  const clear = (previous) => {
+    if (!sameAccount(previous, snapshot.data)) return;
+    generation++;
+    inflight = false;
+    update({ data: void 0, failed: true, failure: { reason: "auth", base: previous.home_base ?? "", detail: "HTTP 401" }, busy: false });
+  };
+  const offline = () => update({ failed: true, failure: void 0 });
+  return { use, refresh: () => refresh(), pollLogin, onAccount, clear, offline, recheck: () => void refresh(true) };
 }
 async function apply(ctx) {
   initI18n(ctx);
   const brandStore = createBrandStore(loadCachedBrand() ?? { enabled: false, name: "", logo_url: "", revision: "" });
   ctx.effect(() => brandStore.subscribe(() => saveCachedBrand(brandStore.get())));
-  ctx.effect(() => registerBrand(ctx, brandStore, { createElement: import_react6.createElement, useState: import_react6.useState, useEffect: import_react6.useEffect }));
+  ctx.effect(() => registerBrand(ctx, brandStore, { createElement: import_react9.createElement, useState: import_react9.useState, useEffect: import_react9.useEffect }));
   await ctx.remote.$mount(clientRemote);
   ctx.inject(["remote.dshEE"], async (remoteCtx) => {
     const remote = remoteCtx.remote.dshEE;
     const overview = createOverviewStore(remote);
-    registerServerSettings(ctx, { createElement: import_react6.createElement, useState: import_react6.useState, useEffect: import_react6.useEffect, remote, unwrapRemote, label: "dsh-ee", onSaved: () => void overview.refresh() });
+    registerServerSettings(ctx, { createElement: import_react9.createElement, useState: import_react9.useState, useEffect: import_react9.useEffect, remote, unwrapRemote, label: "dsh-ee", onSaved: () => void overview.refresh() });
     const useOverview = (_remote) => overview.use();
     const apps = registerApps(ctx, remote, useOverview, unwrapRemote);
+    try {
+      registerAccountMenu(ctx, { remote, unwrapRemote, useOverview, clear: overview.clear });
+    } catch {
+      console.warn("[dsh-ee] settings.launcher unavailable");
+    }
     ctx.effect(() => {
       const timer = setInterval(overview.pollLogin, LOGIN_POLL_MS);
-      const off = overview.onLogin(() => void apps.loadApps());
+      const off = overview.onAccount(apps.accountChanged);
+      if (typeof window !== "undefined") {
+        window.addEventListener("online", overview.recheck);
+        window.addEventListener("offline", overview.offline);
+        document.addEventListener("visibilitychange", overview.pollLogin);
+      }
       return () => {
         clearInterval(timer);
+        if (typeof window !== "undefined") {
+          window.removeEventListener("online", overview.recheck);
+          window.removeEventListener("offline", overview.offline);
+          document.removeEventListener("visibilitychange", overview.pollLogin);
+        }
         off();
       };
     });
@@ -27307,7 +30150,7 @@ async function apply(ctx) {
     apps.setWorkbenchOpener(workbench.openWorkbench);
     registerVotes(ctx, remote, unwrapRemote);
     try {
-      registerCenter(ctx, { remote, unwrapRemote, useOverview, summon: apps.summon, reloadApps: apps.reloadApps });
+      registerCenter(ctx, { remote, unwrapRemote, useOverview, onAccount: overview.onAccount, summon: apps.summon, reloadApps: apps.reloadApps });
     } catch {
     }
     registerEeSave(ctx);
@@ -27351,10 +30194,10 @@ async function apply(ctx) {
     }
     const EnterprisePanel = () => {
       const state = useOverview(remote);
-      const [notice, setNotice] = (0, import_react6.useState)("");
-      const [doctor, setDoctor] = (0, import_react6.useState)(void 0);
+      const [notice, setNotice] = (0, import_react9.useState)("");
+      const [doctor, setDoctor] = (0, import_react9.useState)(void 0);
       const loggedIn = !!state.data?.me;
-      (0, import_react6.useEffect)(() => {
+      (0, import_react9.useEffect)(() => {
         if (loggedIn) setNotice("");
       }, [loggedIn]);
       const login = async () => {
@@ -27402,7 +30245,7 @@ async function apply(ctx) {
           setNotice(err instanceof Error ? err.message : String(err));
         }
       };
-      return enterprisePanel(import_react6.createElement, org, { ...state, notice, doctor }, {
+      return enterprisePanel(import_react9.createElement, org, { ...state, notice, doctor }, {
         login: () => void login(),
         refresh,
         doctor: () => void diagnose(),
@@ -27416,7 +30259,7 @@ async function apply(ctx) {
         ctx.sidebarRight.openTab("dsh-ee-enterprise");
         if (state.failed) void remote.login().catch(() => void 0);
       };
-      return enterpriseHeader(import_react6.createElement, state.data, state.failed, onClick);
+      return enterpriseHeader(import_react9.createElement, state.data, state.failed, onClick);
     };
     registerEnterpriseStatus(ctx, org, EnterprisePanel, EnterpriseHeader);
   });

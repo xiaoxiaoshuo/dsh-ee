@@ -77,32 +77,43 @@ func (s *Server) kbGaps(ctx context.Context, bases []int64) (map[int64][]kbGap, 
 		users map[int64]bool
 	}
 	byBase := map[int64]map[string]*acc{}
+	add := func(b, user int64, query string, at time.Time) {
+		key := gapKey(query)
+		if key == "" || ignores[b][key] {
+			return
+		}
+		if byBase[b] == nil {
+			byBase[b] = map[string]*acc{}
+		}
+		a := byBase[b][key]
+		if a == nil {
+			a = &acc{gap: kbGap{Key: key, Query: query, LastAt: at}, users: map[int64]bool{}}
+			byBase[b][key] = a
+		}
+		a.gap.Count++
+		a.users[user] = true
+		if at.After(a.gap.LastAt) {
+			a.gap.LastAt, a.gap.Query = at, query
+		}
+	}
 	for _, q := range searches {
 		if q.Hits > 0 {
 			continue
 		}
-		key := gapKey(q.Query)
-		if key == "" {
-			continue
-		}
 		for _, b := range q.Bases {
-			if !slices.Contains(bases, b) || ignores[b][key] || readAfter(q.UserID, b, q.CreatedAt) {
-				continue
-			}
-			if byBase[b] == nil {
-				byBase[b] = map[string]*acc{}
-			}
-			a := byBase[b][key]
-			if a == nil {
-				a = &acc{gap: kbGap{Key: key, Query: q.Query, LastAt: q.CreatedAt}, users: map[int64]bool{}}
-				byBase[b][key] = a
-			}
-			a.gap.Count++
-			a.users[q.UserID] = true
-			if q.CreatedAt.After(a.gap.LastAt) {
-				a.gap.LastAt, a.gap.Query = q.CreatedAt, q.Query
+			if slices.Contains(bases, b) && !readAfter(q.UserID, b, q.CreatedAt) {
+				add(b, q.UserID, q.Query, q.CreatedAt)
 			}
 		}
+	}
+	// Explicit submissions are not inferred from failed searches. A later read
+	// should not hide a question the employee deliberately submitted.
+	submitted, err := s.store.HomeGaps(ctx, bases, since)
+	if err != nil {
+		return nil, err
+	}
+	for _, item := range submitted {
+		add(item.BaseID, item.UserID, item.Question, item.CreatedAt)
 	}
 	out := map[int64][]kbGap{}
 	for b, m := range byBase {

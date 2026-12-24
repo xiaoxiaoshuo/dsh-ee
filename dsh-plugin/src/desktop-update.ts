@@ -9,7 +9,8 @@ import type { PluginConfig } from "./dsh.js";
 import type { HttpClient } from "./http.js";
 import { t } from "./i18n/index.js";
 
-export type DesktopTarget = "mac-arm64" | "mac-x64" | "win-x64";
+import { detectDesktopTarget, detectDesktopVersion, type DesktopTarget } from "./host-info.js";
+export { detectDesktopTarget, detectDesktopVersion, type DesktopTarget };
 
 export interface DesktopReleaseInfo {
   id: number;
@@ -46,26 +47,6 @@ export interface DesktopUpdateStatus {
   localPath?: string;
   error?: string;
   downloadPageUrl: string;
-}
-
-export function detectDesktopTarget(
-  platform: string = process.platform,
-  arch: string = process.arch,
-): DesktopTarget | null {
-  if (platform === "darwin" && arch === "arm64") return "mac-arm64";
-  if (platform === "darwin" && arch === "x64") return "mac-x64";
-  if (platform === "win32" && arch === "x64") return "win-x64";
-  return null;
-}
-
-export function detectDesktopVersion(
-  versions: Record<string, string | undefined> = process.versions as unknown as Record<string, string | undefined>,
-  env: Record<string, string | undefined> = process.env,
-): string | null {
-  const explicit = (env.DSH_DESKTOP_VERSION || env.DSH_VERSION || "").trim();
-  if (explicit) return explicit;
-  if (!versions.electron) return null;
-  return null;
 }
 
 function normalizeSha512(expected: string): Buffer | null {

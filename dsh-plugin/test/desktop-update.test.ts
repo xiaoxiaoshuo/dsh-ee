@@ -4,7 +4,8 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DesktopUpdateManager, detectDesktopTarget } from "../src/desktop-update.js";
+import { DesktopUpdateManager, detectDesktopTarget, detectDesktopVersion } from "../src/desktop-update.js";
+import { runInNewContext } from "node:vm";
 import { dshHost } from "../src/http.js";
 import { enterpriseHeader, enterprisePanel } from "../src/status-view.js";
 
@@ -20,6 +21,30 @@ test("dshHost appends target on supported desktop platforms", () => {
   assert.equal(dshHost({ electron: "0.2.1-rc.5" }, "win32", "x64"), "desktop/0.2.1-rc.5/win-x64");
   assert.equal(dshHost({ electron: "0.2.1-rc.5" }, "linux", "x64"), "desktop/0.2.1-rc.5");
   assert.equal(dshHost({}, "darwin", "arm64"), "cli");
+});
+
+test("rc.3 的独立宿主和模型网关使用相同版本，子进程里的 CLI 不冒充桌面版", async (t) => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), "dsh-ee-primary-runtime-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const env = { DSH_PRIMARY_RUNTIME: dir };
+  const entry = "C:\\DSH 目录\\node_modules\\@deepseek-ai\\dsh-desktop-host\\lib\\index.js";
+  const descriptor = path.join(dir, "runtime.json");
+  const expression = await readFile(new URL("../../server/internal/api/connectpkg/host.js", import.meta.url), "utf8");
+  const modelHost = (program: string) => runInNewContext(expression, {
+    process: { versions: {}, platform: "win32", arch: "x64", argv: ["node", program], env, getBuiltinModule: process.getBuiltinModule },
+  });
+  await writeFile(descriptor, JSON.stringify({ desktopVersion: "0.3.0-rc.3" }));
+  assert.equal(detectDesktopVersion({}, env, entry), "0.3.0-rc.3");
+  assert.equal(dshHost({}, "win32", "x64", env, entry), "desktop/0.3.0-rc.3/win-x64");
+  assert.equal(modelHost(entry), "desktop/0.3.0-rc.3/win-x64");
+  assert.equal(dshHost({}, "darwin", "arm64", env, "/opt/dsh-desktop-host/lib/index.js"), "desktop/0.3.0-rc.3/mac-arm64");
+  assert.equal(modelHost("/opt/dsh/lib/bin.js"), "cli");
+  assert.equal(dshHost({}, "win32", "x64", env, "web"), "cli");
+  for (const broken of ["", "{}", '{"desktopVersion":"bad/header"}', '{"desktopVersion":"0.3.0\\r\\nX-Injection: bad"}']) {
+    await writeFile(descriptor, broken);
+    assert.equal(detectDesktopVersion({}, env, entry), null);
+    assert.equal(modelHost(entry), "cli");
+  }
 });
 
 test("DesktopUpdateManager notifies, downloads with sha512 verification, and opens installer", async () => {

@@ -1,19 +1,9 @@
 import type { TokenManager } from "./token.js";
-import { detectDesktopTarget } from "./desktop-update.js";
-
-export function dshHost(
-  versions: Record<string, string | undefined> = process.versions as unknown as Record<string, string | undefined>,
-  platform: string = process.platform,
-  arch: string = process.arch,
-): string {
-  const electron = versions.electron;
-  if (!electron) return "cli";
-  const ver = process.env.DSH_DESKTOP_VERSION || process.env.DSH_VERSION || electron;
-  const target = detectDesktopTarget(platform, arch);
-  return target ? `desktop/${ver}/${target}` : `desktop/${ver}`;
-}
+import { dshHost } from "./host-info.js";
+export { dshHost };
 
 export class HttpClient {
+  private readonly host = dshHost();
   constructor(private tokens: TokenManager) {}
 
   async fetch(path: string, init: RequestInit = {}, timeoutMs = 30_000): Promise<Response> {
@@ -22,7 +12,7 @@ export class HttpClient {
     if (current?.value) headers.set("Authorization", `Bearer ${current.value}`);
     const config = (this.tokens as any).config;
     if (!headers.has("X-DshEE-Client")) headers.set("X-DshEE-Client", `dsh-connect/${config.version || "dev"}`);
-    if (!headers.has("X-DshEE-Host")) headers.set("X-DshEE-Host", dshHost());
+    if (!headers.has("X-DshEE-Host")) headers.set("X-DshEE-Host", this.host);
     const timeout = timeoutMs > 0 ? AbortSignal.timeout(timeoutMs) : undefined;
     const signal = init.signal && timeout ? AbortSignal.any([init.signal, timeout]) : (timeout ?? init.signal ?? undefined);
     const response = await fetch(`${config.base}${path}`, { ...init, headers, signal });

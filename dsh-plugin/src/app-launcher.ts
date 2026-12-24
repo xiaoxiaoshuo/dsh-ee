@@ -69,13 +69,13 @@ export function createLauncher(ctx: any, deps: LauncherDeps) {
   };
 
   /** 首屏：在当前空白会话里直接开始，并记下绑定；宿主把首屏会话做成懒创建的、取不到时退化为新建。 */
-  const launchHero = async (app: CatalogApp) => {
+  const launchHero = async (app: CatalogApp, question?: string) => {
     const id = currentSessionOf(ctx.sessions?.list?.getSnapshot?.());
     if (!id) {
-      await launchNew(app);
+      await launchNew(app, question);
       return;
     }
-    await sendOnce(ctx, id, startText(app, app.starters?.[0]));
+    await sendOnce(ctx, id, startText(app, question ?? app.starters?.[0]));
     await bind(app, id);
     await after(app, id);
   };

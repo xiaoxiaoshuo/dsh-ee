@@ -4,6 +4,7 @@ import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
 import { AppBindings } from "../src/app-bindings.js";
+import { assertFileMode } from "./file-mode.js";
 
 function fixture() {
   return new AppBindings(path.join(fs.mkdtempSync(path.join(os.tmpdir(), "ee-app-bindings-")), "dsh-ee", "apps.json"));
@@ -15,7 +16,7 @@ test("应用绑定读写、解除与参数校验", () => {
   bindings.bind("expense-app", "session-1");
   assert.equal(bindings.list()["expense-app"].sessionId, "session-1");
   assert.ok(bindings.list()["expense-app"].updatedAt);
-  assert.equal(fs.statSync(bindings.file).mode & 0o777, 0o600);
+  assertFileMode(bindings.file, 0o600);
   bindings.unbind("expense-app");
   assert.deepEqual(bindings.list(), {});
   assert.throws(() => bindings.bind("Bad Name", "session"), /微应用名/);

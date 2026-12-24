@@ -176,7 +176,8 @@ func TestSetupScriptLanguage(t *testing.T) {
 		if err := os.WriteFile(file, []byte(script), 0o700); err != nil {
 			t.Fatal(err)
 		}
-		cmd := exec.Command("/bin/sh", file, "--token", "ee_test")
+		// Resolve the shell before giving the child an empty PATH (also works with Git for Windows).
+		cmd := exec.Command("sh", file, "--token", "ee_test")
 		// PATH 指向空目录：脚本在“找不到 Node.js / npm”处停下，只验证语言选择。
 		cmd.Env = []string{"PATH=" + t.TempDir(), "HOME=" + t.TempDir(), "LANG=" + lang}
 		out, _ := cmd.CombinedOutput()

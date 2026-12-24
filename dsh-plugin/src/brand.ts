@@ -1,7 +1,10 @@
+import { Context } from "@deepseek-ai/cordis";
 import { Remote, TypertRemoteService } from "@deepseek-ai/dsh-typert-protocol";
 import type { DshContext } from "./dsh.js";
+import type { HomeRequest } from "./home-remote.js";
 
 export interface ClientServiceActions {
+  home: (request: HomeRequest) => Promise<unknown>;
   readBrand: () => Promise<any>;
   readApps: () => Promise<any>;
   readAvailableApps: () => Promise<any>;
@@ -21,6 +24,7 @@ export interface ClientServiceActions {
   /** 某个会话在 [from, to] 之间经接入插件做的写操作，对话里那一轮末尾展示 */
   turnWrites: (request: { sessionId: string; from: number; to?: number }) => Promise<any>;
   login: () => Promise<any>;
+  logout: (sessionId: string) => Promise<any>;
   doctor: () => Promise<any>;
   serverSettings: () => Promise<any>;
   testServer: (request: { base?: string }) => Promise<any>;
@@ -35,9 +39,22 @@ export interface ClientServiceActions {
   vote: (request: { app: string; session: string; message: string; vote: 1 | -1; note: string }) => Promise<any>;
 }
 
+// Cordis 4.2 uses a symbol for the root. Give the new SDK a local view of
+// that symbol on 4.1, without modifying the host context or its prototype.
+function remoteContext(ctx: DshContext): Context {
+  const host = ctx as unknown as Context;
+  if (host[Context.root]) return host;
+  return host.extend({ [Context.root]: ctx.root });
+}
+
 export class DshEEClientService extends TypertRemoteService {
   constructor(ctx: DshContext, private readonly actions: ClientServiceActions) {
-    super(ctx as any, "dshEE");
+    super(remoteContext(ctx), "dshEE");
+  }
+
+  @Remote
+  async home(request: HomeRequest): Promise<unknown> {
+    return this.actions.home(request);
   }
 
   @Remote
@@ -128,6 +145,11 @@ export class DshEEClientService extends TypertRemoteService {
   @Remote
   async login(): Promise<any> {
     return this.actions.login();
+  }
+
+  @Remote
+  async logout(request: { sessionId: string }): Promise<any> {
+    return this.actions.logout(typeof request?.sessionId === "string" ? request.sessionId : "");
   }
 
   @Remote

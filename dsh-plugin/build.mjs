@@ -1,7 +1,20 @@
 import { build } from "esbuild";
 import { execFileSync } from "node:child_process";
+import { writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 
-execFileSync("npx", ["tsc", "--noEmit"], { stdio: "inherit" });
+// Use the project's own compiler on Windows too, where npx is a .cmd script.
+const compiler = new URL("bin/tsc", import.meta.resolve("typescript/package.json"));
+execFileSync(process.execPath, [fileURLToPath(compiler), "--noEmit"], { stdio: "inherit" });
+// Use the same version detection in the plugin and in the profile's !!js
+// provider header. This expression is evaluated by Cordis on the employee PC.
+const header = await build({
+  stdin: { contents: 'export { dshHost } from "./src/host-info.ts"', resolveDir: process.cwd() },
+  bundle: true, write: false, format: "iife", globalName: "hostInfo",
+  platform: "node", target: "node20", minify: true,
+});
+await writeFile("../server/internal/api/connectpkg/host.js",
+  "(()=>{" + header.outputFiles[0].text.trim() + "return hostInfo.dshHost()})()\n");
 await build({
   entryPoints: ["src/index.ts"],
   bundle: true,

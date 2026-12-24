@@ -95,7 +95,7 @@ export function tileHue(name: string): string {
 }
 
 /** 卡片上的大图标：圆角方块、按应用名配的淡色底。 */
-export function appTileIcon(createElement: (...args: any[]) => any, app: CatalogApp, size = 40) {
+export function appTileIcon(createElement: (...args: any[]) => any, app: Pick<CatalogApp, "name" | "title" | "icon">, size = 40) {
   const hue = tileHue(app.name);
   return createElement("span", {
     "aria-hidden": true,
@@ -388,6 +388,58 @@ export function appsGallery(createElement: (...args: any[]) => any, state: AppsV
       actions.setSidebarHidden ? createElement("label", { style: { display: "flex", alignItems: "center", gap: 8, padding: "11px 22px", borderTop: "1px solid color-mix(in srgb, currentColor 9%, transparent)", fontSize: 12, opacity: 0.8, cursor: "pointer" } },
         createElement("input", { type: "checkbox", checked: !state.sidebarHidden, onChange: () => actions.setSidebarHidden!(!state.sidebarHidden), style: { accentColor: "#4d6bfe" } }),
         t("appsView.showInSidebar")) : null));
+}
+
+// The prototype's three destinations are shortcuts, never invented apps.
+// Keep the server's catalog order for the rest and for the full gallery.
+export function sidebarPicks(apps: CatalogApp[], crm?: string) {
+  const groups = [
+    ["diagnosis", "enterprise-diagnosis", "industry-diagnosis", "business-diagnosis"],
+    crm ? [crm] : ["crm", "company-crm", "enterprise-crm"],
+    ["kb-qa", "knowledge-qa", "knowledge-base-qa"],
+  ];
+  const first = new Set<CatalogApp>();
+  for (const group of groups) {
+    const found = apps.find((app) => group.includes(app.name));
+    if (found) first.add(found);
+  }
+  return [...first, ...apps.filter((app) => !first.has(app))].slice(0, 3);
+}
+
+export interface SidebarCRM {
+  name: string;
+  button: any;
+}
+
+/** Compact sidebar only. Keep the full menu, filters and enable flows in the shared gallery. */
+export function sidebarApps(h: (...args: any[]) => any, state: AppsViewState, actions: AppsViewActions, crm?: SidebarCRM) {
+  const query = state.query?.trim().toLowerCase() ?? "";
+  const expanded = !state.collapsed;
+  const toggle = t(expanded ? "appsView.collapseApps" : "appsView.expandApps");
+  const count = state.apps.length;
+  return h("section", { "data-dsh-ee-ui": "apps", "aria-label": t("apps.enterpriseApps") },
+    h("div", { className: "ee-app-head" },
+      h("button", { type: "button", onClick: actions.toggleCollapsed, title: toggle, "aria-expanded": expanded },
+        h("span", { className: "ee-clip" }, t("apps.enterpriseApps"), " (dsh-ee)"),
+        h("span", { className: "ee-fold", "aria-hidden": true })),
+      h("button", { type: "button", className: "ee-gallery-open", title: t("common.viewMoreCount", { n: count }),
+        "aria-haspopup": "dialog", "aria-expanded": !!state.galleryOpen, onClick: actions.toggleGallery }, t("appsView.more"))),
+    expanded ? h("div", { className: "ee-app-list" },
+      ...sidebarPicks(state.apps, crm?.name).map((app) => {
+        const status = statusViewOf(state.statuses?.[app.name]);
+        return h("div", { key: app.name, "data-dsh-ee-app": app.name, className: "ee-app-row" },
+          h("button", { className: "ee-app-open", type: "button", title: app.description, "aria-label": app.title, onClick: () => actions.open(app) },
+            h("span", { className: "ee-dot", title: status?.label, "aria-label": status?.label,
+              style: { background: status?.color ?? tileHue(app.name) } }),
+            appTileIcon(h, app, 22), h("span", { className: "ee-clip" }, app.title)),
+          missingBadge(h, app, actions),
+          crm?.name === app.name ? crm.button : null,
+          appMenu(h, app, actions, state.confirmDisable === app.name, state.menuFor === app.name && !state.galleryOpen, state.menuAnchor));
+      }),
+      !count && state.available?.length ? h("button", { type: "button", onClick: actions.toggleGallery, className: "ee-available" },
+        t("appsView.availablePlus", { count: state.available.length })) : null,
+      state.notice ? h("div", { role: "status" }, state.notice) : null) : null,
+    appsGallery(h, state, actions, state.apps.filter((app) => matchesQuery(app, query))));
 }
 
 export function appsSection(createElement: (...args: any[]) => any, state: AppsViewState, actions: AppsViewActions) {

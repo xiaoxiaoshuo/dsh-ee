@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import type { DshContext, PluginConfig } from "./dsh.js";
 import { DeviceFlow, openBrowser } from "./device.js";
 import { t } from "./i18n/index.js";
@@ -15,15 +16,65 @@ export interface CommandResult {
 }
 
 export interface CommandsHandle {
+  sessionId: () => Promise<string | undefined>;
+  logout: (expectedSession?: string) => Promise<CommandResult>;
   login: (rawInput?: string) => Promise<CommandResult>;
 }
 
-export function registerCommands(ctx: DshContext, config: PluginConfig, tokens: TokenManager, onLogin: () => Promise<void> = async () => {}): CommandsHandle {
+export function registerCommands(ctx: DshContext, config: PluginConfig, tokens: TokenManager, onLogin: () => Promise<void> = async () => {}, onLogout: () => void = () => {}): CommandsHandle {
   const flow = new DeviceFlow(config);
   let pending: { code: string; url: string; task: Promise<void> } | null = null;
   // flow.start 是网络请求；pending 要等它回来才赋值，中间这段用 starting 防并发。
   let starting = false;
+  let signingOut = false;
+  // An opaque handle ties confirmation to one device credential and one server.
+  // Never send the enterprise credential to the browser or accept one from it.
+  let session: { base: string; value: string; id: string } | undefined;
+  const sessionId = async () => {
+    const current = await tokens.resolve();
+    if (!current) {
+      session = undefined;
+      return;
+    }
+    if (session?.value !== current.value || session.base !== config.base) {
+      session = { base: config.base, value: current.value, id: randomUUID() };
+    }
+    return session.id;
+  };
+  const changed = (): CommandResult => ({ kind: "error", text: t("accountMenu.changed") });
+  const logout = async (expectedSession?: string): Promise<CommandResult> => {
+    if (signingOut || starting || pending) return { kind: "error", text: t("accountMenu.pending") };
+    signingOut = true;
+    try {
+      const base = config.base;
+      const current = await tokens.resolve();
+      if (expectedSession !== undefined && (!session || !expectedSession || session.id !== expectedSession ||
+          session.base !== base || session.value !== current?.value)) return changed();
+      if (!current) return { kind: "success", text: t("commands.noAccount") };
+      const revoked = await fetch(`${base}/api/dsh/logout`, {
+        method: "POST", headers: { Authorization: `Bearer ${current.value}` }, signal: AbortSignal.timeout(15_000),
+      }).then((response) => response.ok, () => false);
+      // A delayed response must not remove a new login.
+      if (base !== config.base) return changed();
+      await tokens.invalidate(current.value);
+      const left = await tokens.resolve();
+      if (left?.value === current.value) {
+        if (revoked) {
+          session = undefined;
+          onLogout();
+        }
+        return { kind: "error", text: `${revoked ? t("commands.revokedPrefix") : ""}${t("commands.envToken", { ref: config.tokenRef })}` };
+      }
+      if (left) return changed();
+      session = undefined;
+      onLogout();
+      return { kind: "success", text: revoked ? t("commands.loggedOut") : t("commands.loggedOutOffline") };
+    } finally {
+      signingOut = false;
+    }
+  };
   const login = async (rawInput?: string): Promise<CommandResult> => {
+    if (signingOut) return { kind: "error", text: t("accountMenu.pending") };
     if (pending) return { kind: "success", text: t("commands.pending", { code: pending.code, url: pending.url }) };
     if (starting) return { kind: "success", text: t("commands.starting") };
     const setupCode = parseSetupCode(rawInput);
@@ -92,23 +143,8 @@ export function registerCommands(ctx: DshContext, config: PluginConfig, tokens: 
     register({
       name: "ee-logout",
       description: t("commands.logoutDescription"),
-      handler: async () => {
-        const current = await tokens.resolve();
-        if (!current) return { kind: "success", text: t("commands.noAccount") };
-        const revoked = await fetch(`${config.base}/api/dsh/logout`, { method: "POST", headers: { Authorization: `Bearer ${current.value}` }, signal: AbortSignal.timeout(30_000) })
-          .then((response) => response.ok, () => false);
-        await tokens.unset(current.value);
-        // unset 只能清掉 DSH 凭据库里的值；令牌若来自环境变量或 $DSH_HOME/.env，DSH 仍会读到它
-        const left = await tokens.resolve();
-        if (left?.value === current.value) {
-          return {
-            kind: "error",
-            text: `${revoked ? t("commands.revokedPrefix") : ""}${t("commands.envToken", { ref: config.tokenRef })}`,
-          };
-        }
-        return { kind: "success", text: revoked ? t("commands.loggedOut") : t("commands.loggedOutOffline") };
-      },
+      handler: () => logout(),
     });
   }
-  return { login };
+  return { login, logout, sessionId };
 }

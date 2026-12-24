@@ -1,6 +1,37 @@
 // 来源：dsh-worktable v0.5.1（f98246e，MIT）；保留会话状态只读适配与子代理聚合。
 export type AppSessionStatus = "need" | "busy" | "done";
 
+// In 0.2.2 the observable was an instance field. In 0.3.0 it is a separate
+// Cordis service. Reading the nested property without its injection throws.
+export function legacySessionStatus(ctx: any) {
+  const ui = ctx.get("uiSession");
+  return ui && Object.hasOwn(ui, "sessionStatus") ? ui.sessionStatus : undefined;
+}
+
+export function observeSessionSnapshots(ctx: any, publish: (snapshot: any) => void) {
+  const adapt = createSessionSnapshotAdapter();
+  const list = ctx.sessions?.list;
+  const legacy = legacySessionStatus(ctx);
+  let status = legacy;
+  const update = () => publish(adapt(list?.getSnapshot?.(), status));
+  ctx.effect(() => {
+    update();
+    const offList = list?.subscribe?.(update);
+    const offLegacy = legacy?.subscribe?.(update);
+    return () => { offList?.(); offLegacy?.(); };
+  });
+  // A required top-level dependency would leave the entire plugin pending
+  // on pre-0.3 hosts. Track late mounts and disposals independently instead.
+  if (!legacy) ctx.inject(["uiSession", "uiSession.sessionStatus"], (scoped: any) => {
+    scoped.effect(() => {
+      status = scoped.uiSession.sessionStatus;
+      update();
+      const off = status.subscribe(update);
+      return () => { off(); status = undefined; update(); };
+    });
+  });
+}
+
 export function createSessionSnapshotAdapter() {
   const previousRunning = new Map<string, boolean>();
   const stopped = new Set<string>();

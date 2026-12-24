@@ -92,6 +92,7 @@ func TestConnectInstallPowerShellFailure(t *testing.T) {
 		t.Fatal(err)
 	}
 	script := "$ErrorActionPreference = 'Stop'\n" +
+		"[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)\n" +
 		"$env:PATH = " + psQuote(bin) + " + ';' + $env:PATH\n" +
 		"$ConnectPkg = '@company/dsh-connect'\n" +
 		"$Profiles = @('web')\n" +

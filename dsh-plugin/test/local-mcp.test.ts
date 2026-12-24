@@ -149,7 +149,7 @@ test("配置片段：可复制的 cordis.patch.yml 一行，带凭据模板和 e
   assert.match(snippet, /name: '@deepseek-ai\/dsh-mcp-client'/);
   assert.match(snippet, /serverName: 'acme-legacy-oa'/);
   assert.match(snippet, /transport: stdio/);
-  assert.match(snippet, /command: 'npx'/);
+  assert.match(snippet, process.platform === "win32" ? /command: 'npx\.cmd'/ : /command: 'npx'/);
   assert.match(snippet, /args: \['-y', '@acme\/legacy-oa-local@0\.1\.0'\]/);
   assert.match(snippet, /DSH_EE_TOKEN: '\$\{credential:DSHEE_TOKEN\}'/);
   assert.match(snippet, /NPM_CONFIG_USERCONFIG: '\/p\/\.npmrc'/);

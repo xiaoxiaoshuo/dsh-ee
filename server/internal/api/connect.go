@@ -32,6 +32,9 @@ var connectIndexJS []byte
 //go:embed connectpkg/client.js
 var connectClientJS []byte
 
+//go:embed connectpkg/host.js
+var connectHostJS string
+
 const (
 	connectStateKey  = "connect_bundle"
 	connectTokenEnv  = "DSHEE_TOKEN"
@@ -153,8 +156,8 @@ func (s *Server) buildConnect(ctx context.Context, base, version string) (string
 		if !slices.Contains(names, def) {
 			def = models[0].Name
 		}
-		fmt.Fprintf(&p, "- id: llm-pi-ai\n  config:\n    providers:\n      dsh-ee:\n        apiKeyEnv: %s\n        api: openai-completions\n        baseURL: %s\n        headers:\n          X-DshEE-Client: %s\n          X-DshEE-Host: !!js \"process.versions.electron ? 'desktop/' + (process.env.DSH_DESKTOP_VERSION || process.env.DSH_VERSION || process.versions.electron) : 'cli'\"\n        models:\n",
-			connectTokenEnv, yamlQuote(base+"/v1"), yamlQuote("dsh-connect/"+version))
+		fmt.Fprintf(&p, "- id: llm-pi-ai\n  config:\n    providers:\n      dsh-ee:\n        apiKeyEnv: %s\n        api: openai-completions\n        baseURL: %s\n        headers:\n          X-DshEE-Client: %s\n          X-DshEE-Host: !!js %s\n        models:\n",
+			connectTokenEnv, yamlQuote(base+"/v1"), yamlQuote("dsh-connect/"+version), yamlQuote(strings.TrimSpace(connectHostJS)))
 		for _, m := range models {
 			fmt.Fprintf(&p, "          - id: %s\n            input:\n", yamlQuote(m.Name))
 			for _, modality := range m.Input {

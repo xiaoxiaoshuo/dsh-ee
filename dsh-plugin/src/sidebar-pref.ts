@@ -3,7 +3,8 @@
 
 export type SidebarAppsMode = "shown" | "collapsed" | "hidden";
 
-const KEY = "dsh-ee:sidebar-apps";
+// 账号卡上方的紧凑版首次展开。旧版的大列表可能被隐藏，保留旧偏好供回退使用。
+const KEY = "dsh-ee:sidebar-apps:compact";
 const listeners = new Set<() => void>();
 let memory: SidebarAppsMode | undefined;
 

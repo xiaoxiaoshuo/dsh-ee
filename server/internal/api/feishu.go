@@ -205,6 +205,10 @@ func (s *Server) syncFeishu(ctx context.Context) (*feishuSyncResult, error) {
 			return finish(err)
 		}
 	}
+	// Only replace the last good tree after the complete directory has been processed.
+	if err := s.store.PutSettingJSON(ctx, homeDirectoryKey, homeDirectory(dir), 0); err != nil {
+		return finish(err)
+	}
 	s.auditSystem(ctx, auditFeishuSync, "", map[string]any{"remote": res.Remote, "created": res.Created, "reconciled": res.Reconciled, "disabled": len(res.Disabled), "kept": len(res.Kept), "conflicts": len(res.Conflicts)})
 	s.feishuNotifyKBGaps(ctx)
 	return finish(nil)

@@ -36,6 +36,10 @@ export function npmrcState(ctx: DshContext, config: PluginConfig, token: string)
 }
 
 export class TokenManager {
+  // The host snapshots dotenv at launch. Do not re-use a value we removed from
+  // our own .env when that snapshot resurfaces after a managed login ends.
+  private removedHomeValue?: string;
+
   constructor(private ctx: DshContext, private config: PluginConfig) {}
 
   tokenPath(): string {
@@ -53,7 +57,11 @@ export class TokenManager {
     } catch {
       stored = undefined;
     }
-    if (stored?.value) return stored;
+    if (stored?.value) {
+      const fromHome = stored.source === "user-env" ||
+        (stored.source === "project-env" && path.resolve(dshHome()) === process.cwd());
+      if (!fromHome || stored.value !== this.removedHomeValue) return stored;
+    }
     try {
       const value = fs.readFileSync(this.tokenPath(), "utf8").trim();
       if (value) return { value, source: "file" };
@@ -83,13 +91,33 @@ export class TokenManager {
   }
 
   async unset(expected?: string): Promise<void> {
-    fs.rmSync(this.tokenPath(), { force: true });
+    const path = this.tokenPath();
+    if (expected === undefined || (fs.existsSync(path) && fs.readFileSync(path, "utf8").trim() === expected)) {
+      fs.rmSync(path, { force: true });
+    }
     try {
       await this.ctx.get("credentials")?.unset(this.config.tokenRef);
     } catch {
       // 同上
     }
     this.stripEnvToken(expected);
+    if (expected) this.stripNpmToken(expected);
+  }
+
+  // Keep registry routing, other scopes and separately managed credentials intact.
+  private stripNpmToken(expected: string): void {
+    const file = npmrcPath(this.ctx);
+    if (!fs.existsSync(file)) return;
+    const entries = npmrcEntries(this.config, expected);
+    const before = fs.readFileSync(file, "utf8");
+    const after = before.split(/(?<=\n)/).filter((line) => {
+      const key = line.split("=", 1)[0];
+      return !key.endsWith(":_authToken") || entries.get(key) !== expected || line.trimEnd() !== `${key}=${expected}`;
+    }).join("");
+    if (after !== before) {
+      fs.writeFileSync(file, after, { mode: 0o600 });
+      restrictCredentialFile(file);
+    }
   }
 
   private writeEnvToken(value: string): void {
@@ -116,6 +144,7 @@ export class TokenManager {
     if (!hit) return;
     if (expected !== undefined && hit.slice(prefix.length) !== expected) return;
     fs.writeFileSync(file, lines.filter((line) => line !== hit).join("\n"), { mode: 0o600 });
+    this.removedHomeValue = hit.slice(prefix.length);
     restrictCredentialFile(file);
   }
 

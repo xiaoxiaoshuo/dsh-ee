@@ -5,6 +5,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -103,8 +104,12 @@ exit 1`+"\n")
 		}
 	}
 	info, err := os.Stat(profileNpmrc)
-	if err != nil || info.Mode().Perm() != 0o600 {
-		t.Fatalf("profile .npmrc 权限应为 600：%v %v", info, err)
+	if err != nil || !info.Mode().IsRegular() || info.Mode().Perm()&0o600 != 0o600 {
+		t.Fatalf("profile .npmrc 应为可读写的普通文件：%v %v", info, err)
+	}
+	// NTFS exposes the read-only attribute here. POSIX group/other bits are not available.
+	if runtime.GOOS != "windows" && info.Mode().Perm() != 0o600 {
+		t.Fatalf("profile .npmrc 权限应为 600：%v", info)
 	}
 
 	noProfileHome := filepath.Join(root, "no-profile-home")
