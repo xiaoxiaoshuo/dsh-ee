@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router";
 import { WhaleMark } from "../components/whale-mark";
@@ -144,7 +146,9 @@ export default function Login() {
       )}
       <form onSubmit={submit} className="relative w-full max-w-[400px] rounded-xl bg-card p-7 shadow-modal sm:p-8">
         <h1 className="text-[22px] leading-7 font-bold tracking-[-0.02em] text-neutral-900">{t("login.title")}</h1>
-        <p className="mt-1.5 text-sm leading-6 text-neutral-600">{ldap ? t("login.ldapHint") : t("login.subtitle")}</p>
+        <p className="mt-1.5 text-sm leading-6 text-neutral-600">
+          {sso?.casdoorManaged && sso.autoCreate ? t("oidcAdmin.casdoor.staffWelcome") : ldap ? t("login.ldapHint") : t("login.subtitle")}
+        </p>
         {(reauth || handoffExpired || handoffOtherSession) && (
           <Notice role="status" className="mt-4">
             {t(reauth ? "login.reauth" : handoffOtherSession ? "login.handoffOtherSession" : "login.handoffExpired")}
@@ -184,7 +188,7 @@ export default function Login() {
         {sso && (
           <>
             <a href={`/api/auth/oidc/start?next=${encodeURIComponent(next)}`} className={buttonCls("primary", "lg", "mt-6 w-full")}>
-              {t("ssoLogin.button", { name: sso.name })}
+              {sso.casdoorManaged ? sso.name : t("ssoLogin.button", { name: sso.name })}
             </a>
             {sso2 && (
               <a href={`/api/auth/oidc/start?provider=${sso2.provider}&next=${encodeURIComponent(next)}`} className={buttonCls("secondary", "lg", "mt-3 w-full")} data-sso-secondary="">

@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 import { useState, type FormEvent } from "react";
 import { api, formatTime, type Role, type User } from "../../lib/api";
 import { useAuth } from "../../lib/auth";
@@ -285,7 +287,7 @@ export default function AdminUsers() {
                     <KeyRound /> {t("users.resetPassword")}
                   </DropdownMenuItem>
                 )}
-                {canManage && !self && u.auth_source === "oidc" && u.external_dn && (
+                {canManage && !self && u.auth_source === "oidc" && u.external_dn && !u.external_dn.startsWith("casdoor:") && (
                   <DropdownMenuItem
                     onSelect={async () => {
                       if (!(await confirm({ kind: "unbind", description: t("users.unbindConfirm", { name: u.username }) }))) return;

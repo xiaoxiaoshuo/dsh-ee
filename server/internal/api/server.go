@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 // Package api 是 dsh-ee 的 HTTP 层：登录与会话、管理接口、以及 OpenAI 兼容的模型网关。
 package api
 
@@ -67,7 +69,9 @@ type Options struct {
 	// dshfind 插件目录地址；为空时用默认的 api.dshfind.com。
 	FeedURL string
 	// 访问 OIDC 身份提供方的客户端；测试里可替换。
-	OIDCClient         *http.Client
+	OIDCClient *http.Client
+	// Casdoor 非空时主登录入口由独立密钥文件管理，原有登录设置保留用于回退。
+	Casdoor            *CasdoorStaff
 	DingTalkStreamDial dingtalk.DialStream
 	// 数据中台（datahub.go）；为空表示没开，DataHubErr 说明原因
 	DataHub    *datahub.Hub

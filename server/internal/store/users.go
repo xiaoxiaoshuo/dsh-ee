@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 package store
 
 import (
@@ -120,6 +122,10 @@ func (s *Store) CountUsers(ctx context.Context) (int, error) {
 }
 
 func (s *Store) CreateUser(ctx context.Context, u *User) error {
+	return createUser(ctx, s.db, u)
+}
+
+func createUser(ctx context.Context, db execer, u *User) error {
 	t := now()
 	if u.AuthSource == "" {
 		u.AuthSource = AuthLocal
@@ -127,7 +133,7 @@ func (s *Store) CreateUser(ctx context.Context, u *User) error {
 	if u.AccountType == "" {
 		u.AccountType = AccountHuman
 	}
-	res, err := s.db.ExecContext(ctx,
+	res, err := db.ExecContext(ctx,
 		`INSERT INTO users (username, display_name, department, password_hash, disabled, created_at, updated_at, monthly_token_limit,
 		                    auth_source, email, external_dn, account_type, owner_id, language)
 		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,

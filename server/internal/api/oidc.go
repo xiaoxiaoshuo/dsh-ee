@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 package api
 
 import (
@@ -53,6 +55,12 @@ func (s *Server) loadOIDC(ctx context.Context) (*oidc.Config, error) {
 }
 
 func (s *Server) loadOIDCSlot(ctx context.Context, key string) (*oidc.Config, error) {
+	if staff := s.opts.Casdoor; staff != nil {
+		if key == oidcSettingsKey {
+			return staff.loginConfig(), nil
+		}
+		return &oidc.Config{}, nil
+	}
 	st := oidcStored{Config: *oidc.Defaults()}
 	if key == oidcSecondaryKey {
 		st.Preset, st.Name = "", ""
@@ -203,6 +211,11 @@ func (s *Server) oidcHTTP() *oidc.Client {
 		if hc == nil {
 			hc = &http.Client{Timeout: 15 * time.Second, Transport: s.opts.DemoSite.guard(&http.Transport{Proxy: http.ProxyFromEnvironment})}
 		}
+		if s.opts.Casdoor != nil {
+			c := *hc
+			c.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+			hc = &c
+		}
 		s.oidcClient = oidc.NewClient(hc)
 	})
 	return s.oidcClient
@@ -233,7 +246,9 @@ func dingTalkLoginTarget(cfg *oidc.Config) string {
 
 type oidcView struct {
 	oidc.Config
-	ClientSecretSet bool `json:"clientSecretSet"`
+	CasdoorManaged      bool   `json:"casdoorManaged,omitempty"`
+	CasdoorOrganization string `json:"casdoorOrganization,omitempty"`
+	ClientSecretSet     bool   `json:"clientSecretSet"`
 	// 飞书 Encrypt Key 只告诉页面填没填，不回显
 	FeishuEncryptKeySet bool `json:"feishuEncryptKeySet"`
 	// 飞书 Verification Token 同样只写不读：这里只说填没填
@@ -248,7 +263,13 @@ func (s *Server) handleGetOIDC(w http.ResponseWriter, r *http.Request) {
 		s.internalErr(w, r, err)
 		return
 	}
+	var org string
+	if s.opts.Casdoor != nil {
+		org = s.opts.Casdoor.Organization
+	}
 	writeJSON(w, http.StatusOK, oidcView{
+		CasdoorManaged:             org != "",
+		CasdoorOrganization:        org,
 		Config:                     *cfg,
 		ClientSecretSet:            cfg.ClientSecret != "",
 		FeishuEncryptKeySet:        cfg.FeishuEncryptKey != "",
@@ -384,6 +405,10 @@ func (s *Server) checkOIDCSecretTarget(in *oidcInput, cfg, cur *oidc.Config) str
 
 // PUT /api/admin/auth/oidc
 func (s *Server) handlePutOIDC(w http.ResponseWriter, r *http.Request) {
+	if s.opts.Casdoor != nil {
+		writeErr(w, http.StatusConflict, "员工统一登录由服务端托管，请通过部署配置修改")
+		return
+	}
 	var in oidcInput
 	if !readJSON(w, r, &in) {
 		return
@@ -448,6 +473,10 @@ func (s *Server) handlePutOIDC(w http.ResponseWriter, r *http.Request) {
 
 // POST /api/admin/auth/oidc/test：用页面上还没保存的配置读一次发现配置与公钥。
 func (s *Server) handleTestOIDC(w http.ResponseWriter, r *http.Request) {
+	if s.opts.Casdoor != nil {
+		writeErr(w, http.StatusConflict, "员工统一登录由服务端托管")
+		return
+	}
 	var in oidcInput
 	if !readJSON(w, r, &in) {
 		return
@@ -625,7 +654,7 @@ func (s *Server) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
 		authURL = s.dingTalkClient(cfg).AuthCodeURL(s.oidcRedirect(r), state, cfg.DingTalkCorpID)
 	} else {
 		p, err := s.oidcHTTP().Discover(ctx, cfg.Issuer)
-		if err != nil {
+		if err != nil || (s.opts.Casdoor != nil && !staffEndpoints(p, cfg.Issuer)) {
 			s.log.Warn("OIDC 发现配置读取失败", "err", err)
 			loginError(w, r, "企业统一登录暂时不可用，请稍后再试或联系管理员")
 			return
@@ -699,6 +728,22 @@ func (s *Server) handleOIDCCallback(w http.ResponseWriter, r *http.Request) {
 	}
 	cl := s.oidcHTTP()
 	p, err := cl.Discover(ctx, cfg.Issuer)
+	if s.opts.Casdoor != nil {
+		if err != nil || !staffEndpoints(p, cfg.Issuer) || pending.bindUser != 0 || pending.slot != oidcSettingsKey {
+			loginError(w, r, "统一登录配置已变化，请重新登录")
+			return
+		}
+		// 员工身份只采信验签的 ID Token，不能用 UserInfo 补填缺失的组织或飞书身份。
+		signed := *p
+		signed.UserinfoURL = ""
+		claims, exchangeErr := cl.Exchange(ctx, &signed, cfg, s.oidcRedirect(r), q.Get("code"), pending.verifier, pending.nonce)
+		if exchangeErr != nil {
+			s.staffFailure(w, r, "exchange", "统一登录验证失败，请重新登录或联系管理员")
+			return
+		}
+		s.finishStaffLogin(w, r.WithContext(ctx), cfg, claims, pending.next)
+		return
+	}
 	if err == nil {
 		var claims oidc.Claims
 		claims, err = cl.Exchange(ctx, p, cfg, s.oidcRedirect(r), q.Get("code"), pending.verifier, pending.nonce)
@@ -758,14 +803,18 @@ func (s *Server) finishOIDCLogin(w http.ResponseWriter, r *http.Request, cfg *oi
 		loginError(w, r, "登录失败，请联系管理员")
 		return
 	}
+	s.issueOIDCSession(w, r, u, bound, next, "oidc")
+}
+
+func (s *Server) issueOIDCSession(w http.ResponseWriter, r *http.Request, u *store.User, bound bool, next, via string) {
 	// 新账号自动建号、预建账号首次登录、管理员解除绑定后重新绑定：记一条身份绑定审计。
 	if bound {
-		s.auditAs(r, u, auditOIDCBind, u.Username, map[string]any{"via": "oidc", "source": u.AuthSource, "subject": u.ExternalDN})
+		s.auditAs(r, u, auditOIDCBind, u.Username, map[string]any{"via": via, "source": u.AuthSource, "subject": u.ExternalDN})
 	}
 	if err := s.store.TouchLogin(r.Context(), u.ID); err != nil {
 		s.log.Warn("记录登录时间失败", "err", err)
 	}
-	s.auditAs(r, u, auditLogin, u.Username, map[string]any{"via": "oidc", "source": u.AuthSource})
+	s.auditAs(r, u, auditLogin, u.Username, map[string]any{"via": via, "source": u.AuthSource})
 	token := secret.Token()
 	if err := s.store.CreateSession(r.Context(), secret.Hash(token), u.ID, s.opts.SessionTTL); err != nil {
 		s.internalErr(w, r, err)
@@ -803,6 +852,9 @@ func oidcUsername(raw string) string {
 // 本地账号、LDAP 账号与机器人不能借 OIDC 登录；没开自动建号时只有预先建好的 OIDC 账号能登录。
 // 第二个返回值表示这次是否新建立/写入了 sub 绑定（用于记身份绑定审计）。
 func (s *Server) provisionOIDC(ctx context.Context, cfg *oidc.Config, id oidc.Identity) (*store.User, bool, error) {
+	if strings.HasPrefix(strings.ToLower(id.Subject), "casdoor:") {
+		return nil, false, errOIDCConflict
+	}
 	if id.Subject == "" {
 		return nil, false, errOIDCNoSubject
 	}
@@ -830,7 +882,7 @@ func (s *Server) provisionOIDC(ctx context.Context, cfg *oidc.Config, id oidc.Id
 			return nil, false, err
 		}
 	}
-	if u != nil && (u.AccountType != store.AccountHuman || u.AuthSource != store.AuthOIDC) {
+	if u != nil && (u.AccountType != store.AccountHuman || u.AuthSource != store.AuthOIDC || strings.HasPrefix(u.ExternalDN, "casdoor:")) {
 		return nil, false, errOIDCConflict
 	}
 	if u == nil {

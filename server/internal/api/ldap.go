@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 package api
 
 import (
@@ -411,6 +413,9 @@ func (s *Server) handleAuthMethods(w http.ResponseWriter, r *http.Request) {
 	var sso any
 	if cfg, ok := s.oidcEnabled(r.Context()); ok {
 		sso = map[string]string{"name": cfg.Name}
+		if s.opts.Casdoor != nil {
+			sso = map[string]any{"name": cfg.Name, "casdoorManaged": true, "autoCreate": cfg.AutoCreate}
+		}
 	}
 	// 第二登录入口（飞书 + 钉钉同时开）：登录页多一个按钮
 	var second any

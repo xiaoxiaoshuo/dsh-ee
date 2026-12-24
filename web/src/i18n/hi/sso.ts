@@ -1,9 +1,23 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 // एंटरप्राइज़ सिंगल साइन-ऑन (OIDC) और मासिक AI अपनाने की रिपोर्ट।
 import type zhNs from "../zh/sso";
 import type { Messages } from "../types";
 
 export default {
   "oidcAdmin": {
+    "casdoor": {
+      "staffWelcome": "अपने संगठन के Feishu खाते से साइन इन करें। पहली बार हम आपकी रोज़गार स्थिति की पुष्टि करके आपका कार्यक्षेत्र चालू करेंगे।",
+      "managed": "सर्वर द्वारा प्रबंधित · केवल पढ़ने के लिए",
+      "issuerDomain": "जारीकर्ता का डोमेन",
+      "organization": "कर्मचारी संगठन",
+      "verification": "रोज़गार की स्थिति",
+      "feishu": "Feishu डायरेक्टरी से जाँच",
+      "firstLogin": "पहला साइन इन",
+      "create": "जाँच के बाद खाता बनाएँ",
+      "existingOnly": "केवल मौजूदा खाते",
+      "account": "दोबारा साइन इन करने पर कर्मचारी का खाता वही रहता है। एडमिन DSH-EE में अनुमतियाँ और मॉडल कोटा तय करते हैं।",
+    },
     "title": "एंटरप्राइज़ सिंगल साइन-ऑन (OIDC)",
     "desc": "कंपनी SSO जोड़ें; स्थानीय पासवर्ड लॉगिन उपलब्ध रहेगा।",
     "enabled": "एंटरप्राइज़ सिंगल साइन-ऑन सक्षम करें",

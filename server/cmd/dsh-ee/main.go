@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 // dsh-ee 服务端入口。
 package main
 
@@ -11,6 +13,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
@@ -63,6 +66,13 @@ func run(log *slog.Logger) error {
 	cfg, err := config.Load()
 	if err != nil {
 		return err
+	}
+	staff, err := api.LoadCasdoorStaff(os.Getenv("DSH_EE_CASDOOR_STAFF_FILE"))
+	if err != nil {
+		return err
+	}
+	if staff != nil && (!cfg.CookieSecure || !strings.HasPrefix(cfg.PublicURL, "https://")) {
+		return errors.New("Casdoor 员工登录需要 HTTPS 公网地址和安全 Cookie")
 	}
 	if cfg.SecretKeyCreated {
 		log.Warn("没有设置 DSH_EE_SECRET_KEY，已生成主密钥；请把它和数据库一起备份，丢了就解不开已保存的凭据", "file", cfg.SecretKeyFile)
@@ -170,6 +180,7 @@ func run(log *slog.Logger) error {
 	inlineScriptHashes := webui.InlineScriptHashes()
 	_, embeddedWeb := webui.IndexHTML()
 	srv := api.New(st, box, api.Options{
+		Casdoor:        staff,
 		CookieSecure:   cfg.CookieSecure,
 		SessionTTL:     cfg.SessionTTL,
 		Version:        version,

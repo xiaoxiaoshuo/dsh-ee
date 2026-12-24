@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { copyText } from "../../lib/clipboard";
@@ -21,8 +23,53 @@ const PRESETS: Record<OidcConfig["preset"], Partial<OidcConfig>> = {
 };
 
 function configOf(v: OidcView): OidcConfig {
-  const { clientSecretSet: _s, feishuVerificationTokenSet: _t, redirectUri: _r, ...c } = v;
+  const { clientSecretSet: _s, feishuVerificationTokenSet: _t, redirectUri: _r, casdoorManaged: _m, casdoorOrganization: _o, ...c } = v;
   return c;
+}
+
+function issuerDomain(issuer: string) {
+  try {
+    const url = new URL(issuer);
+    if (url.protocol === "https:" || url.protocol === "http:") return url.hostname;
+  } catch {
+    // 无效地址也不回显原文，避免暴露地址中的凭据或查询参数。
+  }
+  return "";
+}
+
+function CasdoorSummary({ data }: { data: OidcView }) {
+  const { t } = useTranslation();
+  return (
+    <div className="space-y-4 text-sm" data-casdoor-managed="">
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="break-all font-medium text-neutral-900">{data.name || "Casdoor"}</h3>
+        <Badge tone="brand">{t("oidcAdmin.casdoor.managed")}</Badge>
+      </div>
+      <dl className="grid gap-4 rounded-lg border border-neutral-200 p-4 sm:grid-cols-2">
+        <div>
+          <dt className="mb-1 text-xs text-neutral-500">{t("oidcAdmin.casdoor.issuerDomain")}</dt>
+          <dd className="break-all font-mono text-neutral-900">{issuerDomain(data.issuer) || t("common.none")}</dd>
+        </div>
+        <div>
+          <dt className="mb-1 text-xs text-neutral-500">{t("oidcAdmin.casdoor.organization")}</dt>
+          <dd className="break-all font-mono text-neutral-900">{data.casdoorOrganization || t("common.none")}</dd>
+        </div>
+        <div>
+          <dt className="mb-1 text-xs text-neutral-500">{t("oidcAdmin.casdoor.verification")}</dt>
+          <dd>{t("oidcAdmin.casdoor.feishu")}</dd>
+        </div>
+        <div>
+          <dt className="mb-1 text-xs text-neutral-500">{t("oidcAdmin.casdoor.firstLogin")}</dt>
+          <dd>
+            <Badge tone={data.autoCreate ? "green" : "slate"}>
+              {t(data.autoCreate ? "oidcAdmin.casdoor.create" : "oidcAdmin.casdoor.existingOnly")}
+            </Badge>
+          </dd>
+        </div>
+      </dl>
+      <p className="leading-6 text-neutral-600">{t("oidcAdmin.casdoor.account")}</p>
+    </div>
+  );
 }
 
 function SubHeading({ children }: { children: ReactNode }) {
@@ -53,19 +100,35 @@ function SyncReport({ last, ns }: { last: FeishuSyncResult; ns: "oidcAdmin.feish
 /**
  * 系统设置里的企业统一登录（OIDC）。Client secret 只写不读。
  * slot="secondary" 是第二登录入口：只能选主登录方式之外的那个（only：飞书或钉钉），只管登录、组织同步和身份关联。
- * onSaved 在保存成功后回调，登录方式页据此决定要不要显示第二登录入口。
+ * 首次加载和保存成功后通知登录方式页，主入口和第二入口共用同一份配置判断。
  */
-export default function OidcSettings({ slot = "primary", only, onSaved }: { slot?: OidcSlot; only?: "feishu" | "dingtalk"; onSaved?: (v: OidcView) => void }) {
+type OidcSettingsProps = { slot?: OidcSlot; only?: "feishu" | "dingtalk"; onConfig?: (v: OidcView) => void };
+
+export default function OidcSettings({ slot = "primary", only, onConfig }: OidcSettingsProps) {
+  const { data, error, loading, reload } = useApi(() => api.oidc(slot));
+  useEffect(() => {
+    if (data) onConfig?.(data);
+  }, [data, onConfig]);
+
+  return (
+    <LoadState loading={loading} error={error} onRetry={reload}>
+      {data && (data.casdoorManaged
+        ? <CasdoorSummary data={data} />
+        : <OidcEditor initial={data} slot={slot} only={only} onConfig={onConfig} />)}
+    </LoadState>
+  );
+}
+
+function OidcEditor({ initial, slot, only, onConfig }: OidcSettingsProps & { initial: OidcView }) {
   const secondary = slot === "secondary";
   const { t } = useTranslation();
   const { can } = useAuth();
   const { notify } = useStore();
   const L = useLabels();
-  const { data, error, loading, reload } = useApi(() => api.oidc(slot));
   const canRoles = can("roles.manage");
   const roles = useApi(() => (canRoles || can("users.manage") ? api.roles() : Promise.resolve(null)));
-  const [saved, setSaved] = useState<OidcView | null>(null);
-  const [form, setForm] = useState<OidcConfig | null>(null);
+  const [saved, setSaved] = useState(initial);
+  const [form, setForm] = useState(() => configOf(initial));
   const [secret, setSecret] = useState("");
   const [saveError, setSaveError] = useState<string | null>(null);
   const [test, setTest] = useState<OidcTestResult | null>(null);
@@ -78,21 +141,7 @@ export default function OidcSettings({ slot = "primary", only, onSaved }: { slot
   const [workspaceNext, setWorkspaceNext] = useState("/go");
   const [workspaceLink, setWorkspaceLink] = useState("");
 
-  useEffect(() => {
-    if (!data) return;
-    setSaved(data);
-    setForm(configOf(data));
-  }, [data]);
-
-  if (!form || !saved) {
-    return (
-      <LoadState loading={loading} error={error} onRetry={reload}>
-        {null}
-      </LoadState>
-    );
-  }
-
-  const set = (patch: Partial<OidcConfig>) => setForm((f) => (f ? { ...f, ...patch } : f));
+  const set = (patch: Partial<OidcConfig>) => setForm((f) => ({ ...f, ...patch }));
   const dirty = JSON.stringify(form) !== JSON.stringify(configOf(saved)) || secret !== "";
   const input = () => ({ ...form, ...(secret ? { clientSecret: secret } : {}) });
   const off = !form.enabled;
@@ -110,7 +159,7 @@ export default function OidcSettings({ slot = "primary", only, onSaved }: { slot
     setSaved(r.value);
     setForm(configOf(r.value));
     setSecret("");
-    onSaved?.(r.value);
+    onConfig?.(r.value);
     notify(t("oidcAdmin.saved"));
   };
 

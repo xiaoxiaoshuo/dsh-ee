@@ -1,9 +1,23 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 // Inicio de sesión único corporativo (OIDC) e informe mensual de adopción de IA
 import type zhNs from "../zh/sso";
 import type { Messages } from "../types";
 
 export default {
   "oidcAdmin": {
+    "casdoor": {
+      "staffWelcome": "Usa tu cuenta corporativa de Feishu. La primera vez, verificamos que trabajas en la empresa y activamos tu espacio de trabajo.",
+      "managed": "Gestionado por el servidor · Solo lectura",
+      "issuerDomain": "Dominio del emisor",
+      "organization": "Organización de empleados",
+      "verification": "Verificación laboral",
+      "feishu": "Se comprueba en el directorio de Feishu",
+      "firstLogin": "Primer inicio de sesión",
+      "create": "Crear cuenta tras verificar",
+      "existingOnly": "Solo cuentas existentes",
+      "account": "Los empleados conservan su cuenta al volver a iniciar sesión. Los administradores gestionan los permisos y las cuotas de los modelos en DSH-EE.",
+    },
     "title": "Inicio de sesión único corporativo (OIDC)",
     "desc": "Conecta el SSO de empresa; el acceso con contraseña local sigue disponible.",
     "enabled": "Activar el inicio de sesión único corporativo",

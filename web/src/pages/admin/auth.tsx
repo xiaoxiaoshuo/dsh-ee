@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { api, type OidcView } from "../../lib/api";
-import { useApi } from "../../lib/use-api";
+import type { OidcView } from "../../lib/api";
 import { PageHeader } from "../../components/ui";
 import LdapSettings from "./ldap-settings";
 import OidcSettings from "./oidc-settings";
@@ -11,11 +12,7 @@ import { Section } from "./settings";
 export default function AdminAuth() {
   const { t } = useTranslation();
   // 第二登录入口只在主登录方式是飞书或钉钉并已开启时可配，而且只能配另一个
-  const { data } = useApi(() => api.oidc());
   const [primary, setPrimary] = useState<OidcView | null>(null);
-  useEffect(() => {
-    if (data) setPrimary(data);
-  }, [data]);
   const other = !primary?.enabled ? null : primary.preset === "feishu" ? "dingtalk" : primary.preset === "dingtalk" ? "feishu" : null;
   return (
     <div className="max-w-3xl">
@@ -25,11 +22,13 @@ export default function AdminAuth() {
           <LdapSettings />
         </Section>
         <Section id="auth-oidc" title={t("oidcAdmin.title")}>
-          <OidcSettings onSaved={setPrimary} />
+          <OidcSettings onConfig={setPrimary} />
         </Section>
-        <Section id="auth-oidc-secondary" title={t("oidcAdmin.secondary.title")} desc={t("oidcAdmin.secondary.desc")}>
-          {other ? <OidcSettings key={other} slot="secondary" only={other} /> : <p className="text-sm text-neutral-600">{t("oidcAdmin.secondary.needPrimary")}</p>}
-        </Section>
+        {primary && !primary.casdoorManaged && (
+          <Section id="auth-oidc-secondary" title={t("oidcAdmin.secondary.title")} desc={t("oidcAdmin.secondary.desc")}>
+            {other ? <OidcSettings key={other} slot="secondary" only={other} /> : <p className="text-sm text-neutral-600">{t("oidcAdmin.secondary.needPrimary")}</p>}
+          </Section>
+        )}
       </div>
     </div>
   );

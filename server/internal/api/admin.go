@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 package api
 
 import (
@@ -267,6 +269,10 @@ func (s *Server) handleUpdateUser(w http.ResponseWriter, r *http.Request) {
 	if req.UnbindIdentity {
 		if u, err := s.store.GetUser(r.Context(), id); err != nil || u.AuthSource != store.AuthOIDC {
 			writeErrCode(w, http.StatusBadRequest, codeUserNoIdentityBinding, nil, "只有企业统一登录（OIDC）的账号有身份绑定可以解除")
+			return
+		} else if strings.HasPrefix(u.ExternalDN, "casdoor:") {
+			// 普通 OIDC 可重绑 sub，托管员工则需要两个身份在同一事务中始终对应同一个 UID。
+			writeErr(w, http.StatusConflict, "Casdoor 员工身份由统一登录管理。如需撤销访问，请停用账号。")
 			return
 		}
 		none := ""

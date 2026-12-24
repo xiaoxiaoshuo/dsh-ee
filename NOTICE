@@ -38,7 +38,8 @@ Modifications in xiaoxiaoshuo/dsh-ee
 This distribution is derived from hikariming/dsh-ee v0.4.3-preview
 (938a229d7acffeaee56663c6c3728ddad319b668). Changes include the employee
 home page, account menu, department recommendations, request routing,
-DSH 0.3.0-rc.3 compatibility, release notices and associated tests.
+DSH 0.3.0-rc.3 compatibility, Casdoor employee sign-in with first-login
+provisioning, Feishu employment checks, release notices and associated tests.
 The fork is maintained independently. See dsh-plugin/EMPLOYEE_HOME.md
 for feature and deployment notes, and dsh-plugin/THIRD_PARTY_NOTICES.txt
 for the licenses of components distributed in the connection plugin.

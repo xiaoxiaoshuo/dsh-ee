@@ -1,9 +1,23 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 // Login único corporativo (OIDC) e relatório mensal de adoção de IA.
 import type zhNs from "../zh/sso";
 import type { Messages } from "../types";
 
 export default {
   oidcAdmin: {
+    casdoor: {
+      staffWelcome: "Entre com sua conta corporativa do Feishu. No primeiro acesso, confirmamos seu vínculo com a empresa e ativamos seu espaço de trabalho.",
+      managed: "Gerenciado pelo servidor · Somente leitura",
+      issuerDomain: "Domínio do emissor",
+      organization: "Organização de funcionários",
+      verification: "Vínculo empregatício",
+      feishu: "Verificação no diretório do Feishu",
+      firstLogin: "Primeiro acesso",
+      create: "Criar conta após a verificação",
+      existingOnly: "Apenas contas existentes",
+      account: "Os funcionários mantêm a mesma conta nos próximos acessos. Os administradores gerenciam as permissões e as cotas dos modelos no DSH-EE.",
+    },
     title: "Login único corporativo (OIDC)",
     desc: "Conecte o SSO da empresa; o login com senha local continua disponível.",
     enabled: "Ativar login único corporativo",

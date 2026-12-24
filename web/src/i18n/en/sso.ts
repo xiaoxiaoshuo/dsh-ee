@@ -1,8 +1,22 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 import type zh from "../zh/sso";
 import type { Messages } from "../types";
 
 export default {
   oidcAdmin: {
+    casdoor: {
+      staffWelcome: "Sign in with your company Feishu account. On your first visit, we check your employment status and set up your workspace.",
+      managed: "Server-managed · Read only",
+      issuerDomain: "Issuer domain",
+      organization: "Employee organization",
+      verification: "Employment check",
+      feishu: "Verified through the Feishu directory",
+      firstLogin: "First sign-in",
+      create: "Create after verification",
+      existingOnly: "Existing accounts only",
+      account: "Employees keep their account when they sign in again. Administrators manage permissions and model quotas in DSH-EE.",
+    },
     title: "Single sign-on (OIDC)",
     desc: "Connect company SSO; local password login remains available.",
     enabled: "Enable single sign-on",

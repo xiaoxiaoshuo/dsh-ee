@@ -1,6 +1,20 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 /** 企业统一登录（OIDC）与月度 AI 落地报告。 */
 export default {
   oidcAdmin: {
+    casdoor: {
+      staffWelcome: "请使用企业飞书登录。首次登录时，系统会核验在职状态并自动开通工作台。",
+      managed: "由服务端管理 · 只读",
+      issuerDomain: "签发方域名",
+      organization: "员工组织",
+      verification: "在职核验",
+      feishu: "通过飞书通讯录核验",
+      firstLogin: "首次登录",
+      create: "核验通过后自动开通",
+      existingOnly: "仅限已有账号",
+      account: "员工再次登录时沿用原账号。管理员在 DSH-EE 中分配权限和模型额度。",
+    },
     title: "企业统一登录（OIDC）",
     desc: "接入企业统一登录；本地密码登录始终可用。",
     enabled: "开启企业统一登录",

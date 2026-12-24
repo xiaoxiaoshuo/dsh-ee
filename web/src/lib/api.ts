@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee v0.4.3-preview.
+
 /** 与 server/ 对接的接口层。类型与 server/internal/store 的 JSON 字段一一对应。 */
 import i18n from "../i18n";
 import { resolveApiErrorText } from "./api-error-i18n";
@@ -640,6 +642,9 @@ export interface IdentityBinding {
 }
 
 export interface OidcView extends OidcConfig {
+  /** Casdoor 员工登录由服务端托管，管理页只展示登录策略。 */
+  casdoorManaged?: boolean;
+  casdoorOrganization?: string;
   clientSecretSet: boolean;
   /** 飞书 Verification Token 只告诉页面填没填，不回传 token 本身 */
   feishuVerificationTokenSet: boolean;
@@ -2030,7 +2035,7 @@ export const api = {
   revokeTokens: (input: { ids?: string[]; user_id?: number; client_name?: string; department?: string }) =>
     request<{ revoked: number }>("POST", "/api/admin/tokens/revoke", input),
 
-  authMethods: () => request<{ ldap: boolean; oidc: { name: string } | null; oidc_secondary?: { name: string; provider: "feishu" | "dingtalk" } | null; demo: DemoSite | null; init_admin?: boolean }>("GET", "/api/auth/methods", undefined, { silent401: true }),
+  authMethods: () => request<{ ldap: boolean; oidc: { name: string; casdoorManaged?: boolean; autoCreate?: boolean } | null; oidc_secondary?: { name: string; provider: "feishu" | "dingtalk" } | null; demo: DemoSite | null; init_admin?: boolean }>("GET", "/api/auth/methods", undefined, { silent401: true }),
   dingTalkChatStatus: () => request<{ available: boolean; enabled: boolean; bound: boolean; online: boolean }>("GET", "/api/me/dingtalk-chat"),
   oidc: (slot: OidcSlot = "primary") => request<OidcView>("GET", `/api/admin/auth/oidc?slot=${slot}`),
   saveOidc: (c: OidcInput, slot: OidcSlot = "primary") => request<OidcView>("PUT", `/api/admin/auth/oidc?slot=${slot}`, c),
