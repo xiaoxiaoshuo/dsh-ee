@@ -51,6 +51,7 @@
 ### DSH 0.3.0-rc.3
 
 - 桌面版和网页版各自从 `profiles/desktop`、`profiles/web` 加载接入插件。更新其中一处不会自动更新另一处。升级后应完全退出并重新打开对应宿主，让本地服务和前端同时加载。已打开的网页刷新只能更新前端。
+- 已经添加个人模型的员工，更新接入插件并重启后，可在「设置 → 模型」和会话的模型选择器中看到「企业模型 (dsh-ee)」。原有个人提供商和已保存的默认模型保留。接入包使用独立的 `llm-pi-ai-dsh-ee` 配置行，旧宿主不支持独立来源时沿用原配置。企业模型列表随接入包发布，管理员增删模型后需要更新接入包，实际调用权限仍由网关核验。
 - 接入插件使用 `@deepseek-ai/dsh-typert-protocol@0.3.0-rc.3` 和 Cordis 4.2.1。旧版 DSH 0.2.2-rc.5 使用 Cordis 4.1，插件只在自身的子上下文里适配根对象。新版会话状态由 `uiSession.sessionStatus` 单独提供，挂载后再订阅，卸载时取消订阅。旧版沿用会话实例上的状态。
 - 桌面版的独立 Node 宿主可从 `DSH_PRIMARY_RUNTIME/runtime.json` 读取安装包版本。插件请求与新生成的模型配置共用识别逻辑。Windows x64 桌面版上报 `desktop/0.3.0-rc.3/win-x64`，命令行和网页宿主沿用 `cli`。已安装的旧模型配置保持原样。
 - 运行 `npm ci`、`npm run build`、`npm test`。提交源码时同时更新 `server/internal/api/connectpkg` 下的 `index.js`、`client.js` 和 `host.js`。最后一项供服务端写入模型请求头的 Cordis 表达式使用。正式分发沿用 DSH-EE 的接入插件发布流程。

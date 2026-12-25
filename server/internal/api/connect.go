@@ -100,6 +100,40 @@ func connectInputModalities(modalities []string) []string {
 	return out
 }
 
+// 0.2.x 没有独立 provider 入口。判断宿主安装目录的导出，不能以插件加载
+// 顺序（piAiProviders 是否已启动）或员工工作区里恰好安装的包为准。
+const connectProviderUnavailable = "(() => { try { process.getBuiltinModule('node:module').createRequire(ctx.get('profileContext').installAnchor).resolve('@deepseek-ai/dsh-llm-pi-ai/provider'); return false } catch { return true } })()"
+
+func writeConnectModels(p *strings.Builder, base, version, def string, models []connectModel) {
+	if len(models) == 0 {
+		return
+	}
+	if !slices.ContainsFunc(models, func(m connectModel) bool { return m.Name == def }) {
+		def = models[0].Name
+	}
+	// DSH 按行替换整份 config。个人设置会覆盖 llm-pi-ai 的 providers 字典。
+	// 0.3 的独立来源与个人设置并存，同名的兼容项只生效一次。
+	var profile strings.Builder
+	fmt.Fprintf(&profile, "        apiKeyEnv: %s\n        api: openai-completions\n        baseURL: %s\n", connectTokenEnv, yamlQuote(base+"/v1"))
+	fmt.Fprintf(&profile, "        headers:\n          X-DshEE-Client: %s\n          X-DshEE-Host: !!js %s\n        models:\n",
+		yamlQuote("dsh-connect/"+version), yamlQuote(strings.TrimSpace(connectHostJS)))
+	for _, m := range models {
+		fmt.Fprintf(&profile, "          - id: %s\n            input:\n", yamlQuote(m.Name))
+		for _, modality := range m.Input {
+			fmt.Fprintf(&profile, "              - %s\n", modality)
+		}
+		// DSH 0.2.2 起默认申请 128000，超过网关上限会直接返回 400。
+		fmt.Fprintf(&profile, "            maxTokens: %d\n", maxTokensPerRequest)
+	}
+	p.WriteString("- id: llm-pi-ai\n  config:\n    providers:\n      dsh-ee:\n")
+	p.WriteString(profile.String())
+	p.WriteString("- insert:\n    - id: llm-pi-ai-dsh-ee\n      name: '@deepseek-ai/dsh-llm-pi-ai/provider'\n")
+	fmt.Fprintf(p, "      disabled: !!js %s\n", yamlQuote(connectProviderUnavailable))
+	p.WriteString("      config:\n        provider: dsh-ee\n        displayName: '企业模型 (dsh-ee)'\n")
+	p.WriteString(profile.String())
+	fmt.Fprintf(p, "- id: agent-default-model\n  config:\n    provider: dsh-ee\n    model: %s\n", yamlQuote(def))
+}
+
 // buildConnect 生成接入插件的文件内容与内容摘要（摘要不含版本号）。
 func (s *Server) buildConnect(ctx context.Context, base, version string) (string, map[string][]byte, string, error) {
 	set, err := s.appSettings(ctx)
@@ -149,27 +183,7 @@ func (s *Server) buildConnect(ctx context.Context, base, version string) (string
 			models = append(models, connectModel{Name: m.Name, Input: connectInputModalities(m.InputModalities)})
 		}
 	}
-	if len(models) > 0 {
-		names := make([]string, len(models))
-		for i, m := range models {
-			names[i] = m.Name
-		}
-		def := set.Connect.DefaultModel
-		if !slices.Contains(names, def) {
-			def = models[0].Name
-		}
-		fmt.Fprintf(&p, "- id: llm-pi-ai\n  config:\n    providers:\n      dsh-ee:\n        apiKeyEnv: %s\n        api: openai-completions\n        baseURL: %s\n        headers:\n          X-DshEE-Client: %s\n          X-DshEE-Host: !!js %s\n        models:\n",
-			connectTokenEnv, yamlQuote(base+"/v1"), yamlQuote("dsh-connect/"+version), yamlQuote(strings.TrimSpace(connectHostJS)))
-		for _, m := range models {
-			fmt.Fprintf(&p, "          - id: %s\n            input:\n", yamlQuote(m.Name))
-			for _, modality := range m.Input {
-				fmt.Fprintf(&p, "              - %s\n", modality)
-			}
-			// 写明网关的单次输出上限：DSH 0.2.2 起默认申请 128000 个，超过 maxTokensPerRequest 网关直接 400
-			fmt.Fprintf(&p, "            maxTokens: %d\n", maxTokensPerRequest)
-		}
-		fmt.Fprintf(&p, "- id: agent-default-model\n  config:\n    provider: dsh-ee\n    model: %s\n", yamlQuote(def))
-	}
+	writeConnectModels(&p, base, version, set.Connect.DefaultModel, models)
 	patch := []byte(p.String())
 
 	readme := fmt.Sprintf(`# %s · DSH 接入插件
