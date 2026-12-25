@@ -14,14 +14,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tanstack/react-table": "^9.3.4",
+    "@tanstack/react-table": "^9.3.5",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",
     "cn": "^0.5.2",
     "date-fns": "^4.4.0",
     "i18next": "^27.2.16",
     "i18next-browser-languagedetector": "^8.3.2",
-    "lucide-react": "^1.94.0",
+    "lucide-react": "^1.95.0",
     "radix-ui": "^1.9.1",
     "react": "^19.3.1",
     "react-day-picker": "^10.0.3",
