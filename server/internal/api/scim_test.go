@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork of hikariming/dsh-ee v0.5.0-preview to keep Casdoor identities under the existing provisioning policy.
+
 package api_test
 
 import (
@@ -13,6 +15,7 @@ import (
 
 	"github.com/hikariming/dsh-ee/server/internal/api"
 	"github.com/hikariming/dsh-ee/server/internal/secret"
+	"github.com/hikariming/dsh-ee/server/internal/store"
 )
 
 func TestSCIMProvisioning(t *testing.T) {
@@ -106,6 +109,25 @@ func TestSCIMProvisioning(t *testing.T) {
 	expect(t, "建本地用户", code, 201, body)
 	code, body = scim.do("POST", "/scim/v2/Users", map[string]any{"userName": "localuser", "displayName": "Nope"}, auth)
 	expect(t, "SCIM 不能接管本地用户", code, 409, body)
+
+	managed, createdManaged, err := st.ProvisionCasdoor(ctx, store.CasdoorIdentity{
+		Issuer: "https://sso.example.org", Subject: "employee", FeishuAppID: "example",
+		FeishuOpenID: "ou_example", DisplayName: "Managed employee",
+	}, true)
+	if err != nil || !createdManaged {
+		t.Fatalf("创建 Casdoor 测试员工失败：%v", err)
+	}
+	code, body = scim.do("POST", "/scim/v2/Users", map[string]any{
+		"userName": managed.Username, "displayName": "Other", "active": false,
+	}, auth)
+	expect(t, "SCIM 不能接管 Casdoor 员工", code, 409, body)
+	after, err := st.GetUserByUsername(ctx, managed.Username)
+	if err != nil || after.Disabled || after.DisplayName != managed.DisplayName || after.ExternalDN != managed.ExternalDN {
+		t.Fatalf("Casdoor 员工资料或状态发生变化：%v", err)
+	}
+	if _, err := st.GetScimUserLink(ctx, managed.ID); err != store.ErrNotFound {
+		t.Fatalf("Casdoor 员工不应绑定 SCIM：%v", err)
+	}
 
 	code, body = scim.do("PATCH", "/scim/v2/Users/"+created.ID, map[string]any{
 		"schemas": []string{"urn:ietf:params:scim:api:messages:2.0:PatchOp"},

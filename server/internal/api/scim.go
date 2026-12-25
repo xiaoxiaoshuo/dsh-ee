@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork of hikariming/dsh-ee v0.5.0-preview to keep Casdoor identities under the existing provisioning policy.
+
 package api
 
 import (
@@ -492,6 +494,11 @@ func (s *Server) handleSCIMCreateUser(w http.ResponseWriter, r *http.Request) {
 	existing, err := s.store.GetUserByUsername(ctx, parsed.UserName)
 	switch {
 	case err == nil:
+		// Casdoor 账号由首次登录绑定的双身份管理，不能按用户名交给 SCIM。
+		if strings.HasPrefix(existing.ExternalDN, "casdoor:") {
+			writeSCIMError(w, http.StatusConflict, "uniqueness", "userName already exists")
+			return
+		}
 		if existing.AccountType != store.AccountHuman || existing.AuthSource != store.AuthOIDC {
 			writeSCIMError(w, http.StatusConflict, "uniqueness", "userName conflicts with a non-OIDC account")
 			return
