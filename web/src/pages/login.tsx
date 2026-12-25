@@ -48,8 +48,9 @@ export default function Login() {
   const demo = methods.data?.demo ?? null;
   // 企业统一登录失败时，回调在对应的错误参数中带回原因
   const ssoError = params.get("saml_error") ?? params.get("oidc_error");
-  const resumeStaff = sso?.casdoorManaged && !ssoError &&
+  const staffSetup = sso?.casdoorManaged &&
     /^\/(get-started|device(\?code=[A-Za-z0-9]{4}-?[A-Za-z0-9]{4})?)$/.test(next);
+  const resumeStaff = staffSetup && !ssoError;
   const oidcStart = `/api/auth/oidc/start?next=${encodeURIComponent(next)}`;
   // 从 DSH 自动登录的会话只带员工权限：带 reauth=1 进来时照常显示登录表单
   const reauth = params.get("reauth") === "1" && !!user?.limited;
@@ -204,14 +205,18 @@ export default function Login() {
         )}
         {(sso || saml) && !mfaToken && (
           <>
-            {resumeStaff && (
-              <a href={`${oidcStart}&use_session=1`} className={buttonCls("primary", "lg", "mt-6 w-full")}>
-                {t("getStarted.useCasdoor")}
+            {sso && (
+              <a
+                href={resumeStaff ? `${oidcStart}&use_session=1` : oidcStart}
+                referrerPolicy={staffSetup ? "no-referrer" : undefined}
+                className={buttonCls("primary", "lg", "mt-6 w-full")}
+              >
+                {sso.casdoorManaged ? sso.name : t("ssoLogin.button", { name: sso.name })}
               </a>
             )}
-            {sso && (
-              <a href={oidcStart} className={buttonCls(resumeStaff ? "secondary" : "primary", "lg", resumeStaff ? "mt-3 w-full" : "mt-6 w-full")}>
-                {sso.casdoorManaged ? sso.name : t("ssoLogin.button", { name: sso.name })}
+            {resumeStaff && (
+              <a href={oidcStart} referrerPolicy="no-referrer" className={buttonCls("secondary", "lg", "mt-3 w-full")}>
+                {t("getStarted.otherAccount")}
               </a>
             )}
             {sso2 && (
@@ -254,7 +259,7 @@ export default function Login() {
                 <input
                   className={inputCls}
                   autoComplete="username"
-                  autoFocus
+                  autoFocus={!staffSetup}
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}

@@ -521,6 +521,8 @@ const oidcStateKind = "oidc_state"
 
 type oidcPending struct {
 	nonce, verifier, next, dingTalkTarget string
+	// 只有服务端实际发过 prompt=none 才允许在会话缺失时转入交互登录。
+	staffSessionProbe bool
 	// 这次登录走的是哪个配置（主登录方式或第二登录入口）
 	slot string
 	// 非 0 表示这不是登录，而是已登录的这个账号在绑定另一个身份
@@ -530,12 +532,13 @@ type oidcPending struct {
 // oidcStatePlain 是 OIDC 登录请求里真正要带过回调的东西；PKCE verifier 与 nonce 是敏感值，
 // 不能明文落库，所以整段密封后才放进 payload。
 type oidcStatePlain struct {
-	Nonce          string `json:"nonce"`
-	Verifier       string `json:"verifier"`
-	Next           string `json:"next"`
-	DingTalkTarget string `json:"dingTalkTarget,omitempty"`
-	Slot           string `json:"slot,omitempty"`
-	BindUser       int64  `json:"bindUser,omitempty"`
+	Nonce             string `json:"nonce"`
+	Verifier          string `json:"verifier"`
+	Next              string `json:"next"`
+	DingTalkTarget    string `json:"dingTalkTarget,omitempty"`
+	Slot              string `json:"slot,omitempty"`
+	BindUser          int64  `json:"bindUser,omitempty"`
+	StaffSessionProbe bool   `json:"staffSessionProbe,omitempty"`
 }
 
 // oidcStateSealed 是落库的 payload：enc 是 oidcStatePlain 用主密钥 AES-GCM 加密后的 base64。
@@ -547,7 +550,10 @@ type oidcStateSealed struct {
 // putOIDCState 保存一次登录请求（state 只存 sha256，nonce/PKCE verifier 加密后存）。
 // 多实例：回调可能落到任意实例，所以放在共享表 ephemeral_states 里。
 func (s *Server) putOIDCState(ctx context.Context, state string, p oidcPending, ttl time.Duration) error {
-	plain, err := json.Marshal(oidcStatePlain{Nonce: p.nonce, Verifier: p.verifier, Next: p.next, DingTalkTarget: p.dingTalkTarget, Slot: p.slot, BindUser: p.bindUser})
+	plain, err := json.Marshal(oidcStatePlain{
+		Nonce: p.nonce, Verifier: p.verifier, Next: p.next, DingTalkTarget: p.dingTalkTarget,
+		Slot: p.slot, BindUser: p.bindUser, StaffSessionProbe: p.staffSessionProbe,
+	})
 	if err != nil {
 		return err
 	}
@@ -590,7 +596,10 @@ func (s *Server) takeOIDCState(ctx context.Context, state string) (*oidcPending,
 	if err := json.Unmarshal(plain, &p); err != nil {
 		return nil, err
 	}
-	return &oidcPending{nonce: p.Nonce, verifier: p.Verifier, next: p.Next, dingTalkTarget: p.DingTalkTarget, slot: p.Slot, bindUser: p.BindUser}, nil
+	return &oidcPending{
+		nonce: p.Nonce, verifier: p.Verifier, next: p.Next, dingTalkTarget: p.DingTalkTarget,
+		slot: p.Slot, bindUser: p.BindUser, staffSessionProbe: p.StaffSessionProbe,
+	}, nil
 }
 
 func randString(n int) string {
@@ -613,6 +622,19 @@ func safeNext(raw string) string {
 // Only an employee who is connecting a device can request Casdoor session
 // reuse here. All other destinations keep the usual interactive sign-in.
 var staffSetupPage = regexp.MustCompile(`^/(get-started|device(\?code=[A-Za-z0-9]{4}-?[A-Za-z0-9]{4})?)$`)
+
+// 仅在一次性 state 和浏览器 Cookie 已验证后调用。新请求不带 use_session，
+// 由正常登录入口重新生成 state、nonce 和 PKCE，并保留原设备的人工确认。
+func (p *oidcPending) canPromptStaff(errCode string) bool {
+	if !p.staffSessionProbe || p.slot != oidcSettingsKey || p.bindUser != 0 || !staffSetupPage.MatchString(p.next) {
+		return false
+	}
+	switch errCode {
+	case "login_required", "interaction_required", "account_selection_required", "consent_required":
+		return true
+	}
+	return false
+}
 
 func staffSetupError(w http.ResponseWriter, r *http.Request, next, message string) {
 	if !staffSetupPage.MatchString(next) {
@@ -668,6 +690,7 @@ func (s *Server) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
 	state, nonce, verifier := randString(24), randString(24), randString(48)
 	next := safeNext(r.URL.Query().Get("next"))
 	var authURL string
+	staffSessionProbe := false
 	if cfg.Preset == dingtalk.Preset {
 		authURL = s.dingTalkClient(cfg).AuthCodeURL(s.oidcRedirect(r), state, cfg.DingTalkCorpID)
 	} else {
@@ -678,8 +701,12 @@ func (s *Server) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		authURL = oidc.AuthCodeURL(p, cfg, s.oidcRedirect(r), state, nonce, verifier)
-		if s.opts.Casdoor != nil && slot == oidcSettingsKey && bindUser == 0 &&
-			r.URL.Query().Get("use_session") == "1" && staffSetupPage.MatchString(next) {
+		if s.opts.Casdoor != nil && slot == oidcSettingsKey && bindUser == 0 && staffSetupPage.MatchString(next) {
+			w.Header().Set("Cache-Control", "no-store")
+			w.Header().Set("Referrer-Policy", "no-referrer")
+			staffSessionProbe = r.URL.Query().Get("use_session") == "1"
+		}
+		if staffSessionProbe {
 			target, err := url.Parse(authURL)
 			if err != nil {
 				staffSetupError(w, r, next, "企业统一登录暂时不可用，请稍后再试")
@@ -689,11 +716,12 @@ func (s *Server) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
 			query.Set("prompt", "none")
 			target.RawQuery = query.Encode()
 			authURL = target.String()
-			w.Header().Set("Cache-Control", "no-store")
-			w.Header().Set("Referrer-Policy", "no-referrer")
 		}
 	}
-	if err := s.putOIDCState(r.Context(), state, oidcPending{nonce: nonce, verifier: verifier, next: next, dingTalkTarget: dingTalkLoginTarget(cfg), slot: slot, bindUser: bindUser}, oidcStateTTL); err != nil {
+	if err := s.putOIDCState(r.Context(), state, oidcPending{
+		nonce: nonce, verifier: verifier, next: next, dingTalkTarget: dingTalkLoginTarget(cfg),
+		slot: slot, bindUser: bindUser, staffSessionProbe: staffSessionProbe,
+	}, oidcStateTTL); err != nil {
 		// 状态落不了库就无法完成登录：不回退到进程内存，按暂时不可用处理。
 		s.log.Warn("保存 OIDC 登录状态失败", "err", err)
 		loginError(w, r, "企业统一登录暂时不可用，请稍后再试或联系管理员")
@@ -730,8 +758,18 @@ func (s *Server) handleOIDCCallback(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if s.opts.Casdoor != nil && q.Get("error") != "" {
-		// Only trust the return page in a validated, single-use state.
-		staffSetupError(w, r, pending.next, "未能使用已有的 Casdoor 员工会话，请使用企业账号重新登录")
+		w.Header().Set("Cache-Control", "no-store")
+		w.Header().Set("Referrer-Policy", "no-referrer")
+		if len(q["error"]) == 1 && q.Get("code") == "" && pending.canPromptStaff(q.Get("error")) {
+			next := url.Values{"next": {pending.next}}
+			http.Redirect(w, r, "/api/auth/oidc/start?"+next.Encode(), http.StatusFound)
+			return
+		}
+		message := "企业登录未完成，请重新选择企业登录"
+		if q.Get("error") == "access_denied" {
+			message = "企业登录已取消或未获授权"
+		}
+		staffSetupError(w, r, pending.next, message)
 		return
 	}
 	cfg, ok := s.oidcSlot(r.Context(), pending.slot)

@@ -3,7 +3,7 @@ import argparse
 import http.client
 from http.cookies import SimpleCookie
 import json
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 
 def check(ok, reason):
@@ -19,15 +19,30 @@ def origin(value):
     return 'https://' + u.netloc
 
 
-def fetch(host, path):
+def fetch(host, path, *, state=None):
     conn = http.client.HTTPSConnection(urlsplit(host).netloc, timeout=15)
     try:
-        conn.request('GET', path, headers={'User-Agent': 'dsh-ee-portal-check/1'})
+        headers = {'User-Agent': 'dsh-ee-portal-check/1'}
+        if state is not None:
+            headers['Cookie'] = 'dsh_ee_oidc=' + state
+        conn.request('GET', path, headers=headers)
         res = conn.getresponse()
         data = res.read(102400)
         return res.status, res.headers, data
     finally:
         conn.close()
+
+
+def no_session(ee, state):
+    # Use only a matching state and cookie from our own anonymous login start.
+    path = '/api/auth/oidc/callback?' + urlencode({'error': 'login_required', 'state': state})
+    status, headers, _ = fetch(ee, path, state=state)
+    dest = urlsplit(headers.get('Location', ''))
+    check(status == 302 and not dest.scheme and not dest.netloc and not dest.fragment
+          and 'no-store' in headers.get('Cache-Control', '')
+          and headers.get('Referrer-Policy') == 'no-referrer',
+          'unexpected login recovery redirect')
+    return dest.path, parse_qs(dest.query, keep_blank_values=True)
 
 
 def smoke(cas, ee, org):
@@ -53,7 +68,8 @@ def smoke(cas, ee, org):
     starts = []
     for path, mode in [('/sso/casdoor?silentSignin=1', ['none']),
                        ('/api/auth/oidc/start?next=%2Fapps', None),
-                       ('/api/auth/oidc/start?next=%2Fdevice&use_session=1', ['none'])]:
+                       ('/api/auth/oidc/start?next=%2Fdevice&use_session=1', ['none']),
+                       ('/api/auth/oidc/start?next=%2Fdevice', None)]:
         status, headers, _ = fetch(ee, path)
         dest = urlsplit(headers.get('Location', ''))
         args = parse_qs(dest.query)
@@ -66,7 +82,8 @@ def smoke(cas, ee, org):
               and args.get('code_challenge_method') == ['S256'], 'unexpected OIDC configuration')
         if mode:
             check('no-store' in headers.get('Cache-Control', ''), 'cacheable portal redirect')
-        if path.startswith('/api/') and mode:
+        if 'next=%2Fdevice' in path:
+            check('no-store' in headers.get('Cache-Control', ''), 'cacheable device redirect')
             check('no-referrer' in headers.get('Referrer-Policy', ''), 'missing device referrer policy')
         jar = SimpleCookie()
         for item in headers.get_all('Set-Cookie', []):
@@ -76,6 +93,13 @@ def smoke(cas, ee, org):
               and cookie['path'] == '/api/auth/oidc' and args.get('state') == [cookie.value],
               'missing or mismatched OIDC cookie')
         starts.append(args)
+        if mode and path.startswith('/api/'):
+            check(no_session(ee, cookie.value) == ('/api/auth/oidc/start', {'next': ['/device']}),
+                  'missing interactive device sign-in after login_required')
+        elif 'next=%2Fdevice' in path:
+            back, result = no_session(ee, cookie.value)
+            check(back == '/login' and result.get('next') == ['/device'] and result.get('oidc_error'),
+                  'interactive sign-in must stop and preserve the device page on error')
     for key in ['response_type', 'scope', 'redirect_uri', 'client_id']:
         check(starts[0].get(key) and all(x.get(key) == starts[0][key] for x in starts),
               'unexpected difference in ' + key)
@@ -84,6 +108,7 @@ def smoke(cas, ee, org):
               and len({x[key][0] for x in starts}) == len(starts),
               'expected independent ' + key)
     print('PASS  portal, direct and device sign-in, redirect, PKCE and session binding')
+    print('PASS  missing employee session leads to interactive sign-in once')
     print('Browser checks still required for employee identity, authorization and account reuse.')
 
 
