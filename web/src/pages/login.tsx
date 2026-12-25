@@ -45,6 +45,9 @@ export default function Login() {
   const demo = methods.data?.demo ?? null;
   // 企业统一登录失败时，回调把原因放在 oidc_error 里带回来
   const ssoError = params.get("oidc_error");
+  const resumeStaff = sso?.casdoorManaged && !ssoError &&
+    /^\/(get-started|device(\?code=[A-Za-z0-9]{4}-?[A-Za-z0-9]{4})?)$/.test(next);
+  const oidcStart = `/api/auth/oidc/start?next=${encodeURIComponent(next)}`;
   // 从 DSH 自动登录的会话只带员工权限：带 reauth=1 进来时照常显示登录表单
   const reauth = params.get("reauth") === "1" && !!user?.limited;
   const handoffExpired = params.get("handoff") === "expired";
@@ -147,7 +150,7 @@ export default function Login() {
       <form onSubmit={submit} className="relative w-full max-w-[400px] rounded-xl bg-card p-7 shadow-modal sm:p-8">
         <h1 className="text-[22px] leading-7 font-bold tracking-[-0.02em] text-neutral-900">{t("login.title")}</h1>
         <p className="mt-1.5 text-sm leading-6 text-neutral-600">
-          {sso?.casdoorManaged && sso.autoCreate ? t("oidcAdmin.casdoor.staffWelcome") : ldap ? t("login.ldapHint") : t("login.subtitle")}
+          {resumeStaff ? t("getStarted.sessionHint") : sso?.casdoorManaged && sso.autoCreate ? t("oidcAdmin.casdoor.staffWelcome") : ldap ? t("login.ldapHint") : t("login.subtitle")}
         </p>
         {(reauth || handoffExpired || handoffOtherSession) && (
           <Notice role="status" className="mt-4">
@@ -187,7 +190,12 @@ export default function Login() {
         )}
         {sso && (
           <>
-            <a href={`/api/auth/oidc/start?next=${encodeURIComponent(next)}`} className={buttonCls("primary", "lg", "mt-6 w-full")}>
+            {resumeStaff && (
+              <a href={`${oidcStart}&use_session=1`} className={buttonCls("primary", "lg", "mt-6 w-full")}>
+                {t("getStarted.useCasdoor")}
+              </a>
+            )}
+            <a href={oidcStart} className={buttonCls(resumeStaff ? "secondary" : "primary", "lg", resumeStaff ? "mt-3 w-full" : "mt-6 w-full")}>
               {sso.casdoorManaged ? sso.name : t("ssoLogin.button", { name: sso.name })}
             </a>
             {sso2 && (

@@ -102,13 +102,14 @@ export default {
   "device": {
     "title": "Autoriza a DSH a usar tu cuenta de la empresa",
     "desc": "Revisa el dispositivo y los ámbitos solicitados antes de autorizar.",
+    "currentAccount": "Cuenta actual",
     "authorizeTitle": "Este dispositivo quiere usar tu cuenta",
     "authorizeDesc": "Comprueba el código, el dispositivo y la IP de origen. Autoriza solo dispositivos en los que confíes.",
     "code": "Código de confirmación",
     "expires": "Caduca",
     "name": "Dispositivo",
     "os": "SO",
-    "version": "Versión de DSH",
+    "version": "Versión del complemento",
     "ip": "IP de origen",
     "scopes": "Ámbitos solicitados",
     "replaceNote": "El token anterior de este dispositivo se revocará después de la autorización.",
@@ -119,7 +120,7 @@ export default {
     "denied": "Denegado",
     "deniedHint": "Se ha cancelado este inicio de sesión del dispositivo. Puedes cerrar esta página.",
     "inputCode": "Introduce el código de confirmación",
-    "inputHint": "Se ignoran las mayúsculas y los guiones.",
+    "inputHint": "Usa el código que aparece en DSH. El código de configuración tras /ee-login se usa solo en el comando de DSH.",
     "continue": "Continuar"
   }
 } satisfies Messages<typeof zhNs>;

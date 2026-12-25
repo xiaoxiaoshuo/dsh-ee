@@ -148,17 +148,17 @@ export function apply(ctx: DshContext, input: Partial<PluginConfig>): void {
       }),
       readOverview: async () => {
         const session = await commands.sessionId();
-        const signedOut = { failure: overviewFailure(config, new Error("HTTP 401")) };
+        const signedOut = { failure: overviewFailure(config, new Error("HTTP 401")), loginView: commands.loginView() };
         if (!session) return signedOut;
         try {
           const data = await readEnterpriseOverview(config, http, bridge, desktopUpdate);
           if (await commands.sessionId() !== session) return signedOut;
           return { ...data, logout_session: session };
         } catch (error) {
-          return { failure: overviewFailure(config, error) };
+          return { failure: overviewFailure(config, error), loginView: commands.loginView() };
         }
       },
-      login: () => commands.login(),
+      login: async () => ({ ...await commands.login(), loginView: commands.loginView() }),
       logout: (sessionId) => commands.logout(sessionId),
       doctor: () => runLocalDoctor(ctx, config, tokens, http, bridge, appBindings, mirrors, desktopUpdate),
       serverSettings: async () => server.read(),

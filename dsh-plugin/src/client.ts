@@ -7,6 +7,7 @@ import { z } from "zod";
 import { createBrandStore, loadCachedBrand, saveCachedBrand, themeOverrides, type BrandViewData } from "./brand-view.js";
 import { registerBrand } from "./brand-client.js";
 import type { EnterpriseOverview, OverviewFailure } from "./overview.js";
+import type { DeviceLogin } from "./device-login.js";
 import { enterpriseHeader, enterprisePanel, enterpriseTabId, registerEnterpriseStatus, type DoctorViewData } from "./status-view.js";
 import { registerApps } from "./apps-client.js";
 import { registerWorkbench } from "./workbench-client.js";
@@ -73,6 +74,7 @@ function unwrapRemote(result: any): any {
 }
 
 interface OverviewSnapshot {
+  loginView?: DeviceLogin;
   data?: EnterpriseOverview;
   failed: boolean;
   failure?: OverviewFailure;
@@ -113,9 +115,9 @@ function createOverviewStore(remote: any) {
         }),
       ]));
       if (started !== generation) return;
-      if (data?.me) update({ data, failed: false, failure: undefined });
+      if (data?.me) update({ data, failed: false, failure: undefined, loginView: undefined });
       else if (data?.failure?.reason === "auth" || data?.failure?.detail === "HTTP 403") {
-        update({ data: undefined, failed: true, failure: data.failure });
+        update({ data: undefined, failed: true, failure: data.failure, loginView: data.loginView });
       } else update({ failed: true, failure: data?.failure });
     } catch {
       if (started === generation) update({ failed: true, failure: undefined });
@@ -137,6 +139,25 @@ function createOverviewStore(remote: any) {
     if (!snapshot.failed && snapshot.data?.me && Date.now() - checkedAt < 60_000) return;
     void refresh(true);
   };
+  // The account menu, header, enterprise pane and catalog all observe the
+  // same device request. Do not open a window on a remote DSH Web host.
+  let submitting = false;
+  const startLogin = async () => {
+    if (submitting || snapshot.data?.me) return;
+    submitting = true;
+    const started = generation;
+    update({ busy: true });
+    try {
+      const result = unwrapRemote(await remote.login());
+      if (result?.kind !== "success") throw new Error();
+      if (started === generation && !snapshot.data?.me) update({ loginView: result.loginView });
+    } catch {
+      if (started === generation && !snapshot.data?.me) update({ loginView: { state: "failed" } });
+    } finally {
+      submitting = false;
+      if (started === generation) update({ busy: false });
+    }
+  };
   const use = () => {
     const [local, setLocal] = useState(snapshot);
     useEffect(() => {
@@ -146,7 +167,7 @@ function createOverviewStore(remote: any) {
       if (!snapshot.data) void refresh();
       return () => { listeners.delete(listener); };
     }, []);
-    return { ...local, hasData: () => !!snapshot.data, setBusy: (busy: boolean) => update({ busy }), refresh: () => refresh() };
+    return { ...local, startLogin, hasData: () => !!snapshot.data, setBusy: (busy: boolean) => update({ busy }), refresh: () => refresh() };
   };
   const onAccount = (listener: (connected: boolean) => void) => {
     accountListeners.add(listener);
@@ -156,7 +177,7 @@ function createOverviewStore(remote: any) {
     if (!sameAccount(previous, snapshot.data)) return;
     generation++;
     inflight = false;
-    update({ data: undefined, failed: true, failure: { reason: "auth", base: previous.home_base ?? "", detail: "HTTP 401" }, busy: false });
+    update({ data: undefined, failed: true, loginView: undefined, failure: { reason: "auth", base: previous.home_base ?? "", detail: "HTTP 401" }, busy: false });
   };
   const offline = () => update({ failed: true, failure: undefined });
   return { use, refresh: () => refresh(), pollLogin, onAccount, clear, offline, recheck: () => void refresh(true) };
@@ -263,18 +284,6 @@ export async function apply(ctx: any): Promise<void> {
       // 轮询发现已登录：去掉「请在浏览器确认」这类过时的提示
       const loggedIn = !!state.data?.me;
       useEffect(() => { if (loggedIn) setNotice(""); }, [loggedIn]);
-      const login = async () => {
-        state.setBusy(true);
-        try {
-          const result = unwrapRemote(await remote.login());
-          setNotice(result?.text || t("client.loginInBrowser"));
-          // 之后由全局的登录轮询（每 5 秒）发现登录成功
-        } catch {
-          setNotice(t("client.loginStartFailed"));
-        } finally {
-          state.setBusy(false);
-        }
-      };
       const diagnose = async () => {
         state.setBusy(true);
         try {
@@ -310,7 +319,7 @@ export async function apply(ctx: any): Promise<void> {
         }
       };
       return enterprisePanel(createElement, org, { ...state, notice, doctor }, {
-        login: () => void login(),
+        login: () => void state.startLogin(),
         refresh,
         doctor: () => void diagnose(),
         downloadDesktopUpdate: () => void downloadDesktopUpdate(),
@@ -321,7 +330,7 @@ export async function apply(ctx: any): Promise<void> {
       const state = useOverview(remote);
       const onClick = () => {
         ctx.sidebarRight.openTab("dsh-ee-enterprise");
-        if (state.failed) void remote.login().catch(() => undefined);
+        if (state.failed && !state.loginView) void state.startLogin();
       };
       return enterpriseHeader(createElement, state.data, state.failed, onClick);
     };

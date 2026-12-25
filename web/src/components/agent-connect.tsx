@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
+import { useAuth } from "../lib/auth";
 import { Check, Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ApiError, api, formatTime, type GetStarted, type GetStartedStatus } from "../lib/api";
@@ -14,12 +16,13 @@ type Path = "prompt" | "manual";
  */
 export function AgentConnect({ admin, onConnected }: { admin: boolean; onConnected?: () => void }) {
   const { t } = useTranslation();
+  const { user } = useAuth();
   const { busy, run } = useAction();
   const [info, setInfo] = useState<GetStarted | null>(null);
   const [status, setStatus] = useState<GetStartedStatus | null>(null);
   const [expired, setExpired] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [path, setPath] = useState<Path>("prompt");
+  const [path, setPath] = useState<Path>(admin ? "prompt" : "manual");
   const [password, setPassword] = useState("");
   const [hours, setHours] = useState<1 | 8>(1);
 
@@ -145,15 +148,24 @@ export function AgentConnect({ admin, onConnected }: { admin: boolean; onConnect
             </Button>
           </div>
         ) : stage === "waiting" ? (
-          <div className="flex flex-wrap items-center gap-2 text-sm text-neutral-600">
-            <Loader2 size={15} className="animate-spin" />
-            {t("getStarted.waiting", { code: info.code, time: formatTime(info.expires_at) })}
+          <div className="space-y-3 text-sm text-neutral-600">
+            <div className="flex flex-wrap items-center gap-2">
+              <Loader2 size={15} className="animate-spin" />
+              {t("getStarted.waiting", { code: info.code, time: formatTime(info.expires_at) })}
+            </div>
+            <div className="rounded-lg border border-neutral-200 px-3 py-2.5">
+              {t("getStarted.deviceHint")}{" "}
+              <Link to="/device" target="_blank" rel="noopener noreferrer" className="font-medium text-brand-700 underline underline-offset-2">
+                {t("getStarted.deviceLink")} ↗
+              </Link>
+            </div>
           </div>
         ) : stage === "pending" ? (
           <div className="space-y-3 rounded-md border border-brand-200/80 bg-brand-50/70 px-4 py-3 text-sm dark:border-brand-400/25 dark:bg-brand-500/10">
             <div className="text-neutral-900">{t("getStarted.pending", { client: status?.client_name || "DSH", os: status?.client_os ?? "", ip: status?.client_ip ?? "" })}</div>
             <div className="font-mono text-lg tracking-widest text-neutral-900">{status?.user_code}</div>
             <div className="text-xs text-neutral-600">{t("getStarted.pendingHint")}</div>
+            {status?.replace_existing && <Notice tone="warn">{t("device.replaceNote")}</Notice>}
             <div className="flex gap-2">
               <Button disabled={busy} onClick={() => void decide(true)}>
                 {t("getStarted.approve")}
@@ -196,7 +208,9 @@ export function AgentConnect({ admin, onConnected }: { admin: boolean; onConnect
         </section>
       )}
 
-      {connected && (!admin || status?.admin_live) && (
+      {connected && !admin && user?.monthly_token_limit === 0 ? (
+        <Notice tone="warn">{t("getStarted.noAllowance")}</Notice>
+      ) : connected && (!admin || status?.admin_live) && (
         <section className="space-y-3 border-t border-neutral-100 pt-4">
           <h3 className="text-sm font-semibold text-neutral-900">{t(admin ? "getStarted.step4Admin" : "getStarted.step3")}</h3>
           <p className="text-sm text-neutral-600">{t(admin ? "getStarted.nextDescAdmin" : "getStarted.nextDesc")}</p>

@@ -1,0 +1,16 @@
+# Casdoor portal only. Keep the DSH-EE state, nonce, PKCE and callback intact.
+location = /sso/casdoor {
+    if ($request_method != GET) { return 405; }
+    proxy_pass http://127.0.0.1:8080/api/auth/oidc/start?next=%2Fapps;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Connection "";
+    proxy_redirect https://sso.example.org/login/oauth/authorize? https://sso.example.org/login/oauth/authorize?prompt=none&;
+    proxy_cache off;
+    add_header Cache-Control "private, no-store" always;
+    add_header Referrer-Policy "no-referrer" always;
+}

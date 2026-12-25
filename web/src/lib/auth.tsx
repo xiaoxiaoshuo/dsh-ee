@@ -99,10 +99,16 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   if (loading) {
     return <div className="flex min-h-screen items-center justify-center bg-neutral-50 text-sm text-neutral-600">{t("shell.loadingAuth")}</div>;
   }
+  // Granting access to a new device requires a full web login. A limited
+  // session opened from DSH cannot approve a second DSH on its own.
+  const setup = loc.pathname === "/device" || loc.pathname === "/get-started";
+  if (setup && user?.limited) {
+    return <Navigate to={`/login?reauth=1&next=${encodeURIComponent(loc.pathname + loc.search)}`} replace />;
+  }
   if (!user) {
     // 跨站 iframe 里不能跳登录页：由 EmbedProvider 与宿主握手（v0 同站 cookie 会话不走到这里）
     if (isEmbedSearch(loc.search) && loc.pathname.startsWith("/a/")) return <EmbedGate />;
-    if (loggedOut) return <Navigate to="/login" replace />;
+    if (loggedOut && !setup) return <Navigate to="/login" replace />;
     // 带上 #L5-8：从 DSH 里点知识库出处进来、登录后还要高亮那几行
     const next = encodeURIComponent(loc.pathname + loc.search + loc.hash);
     return <Navigate to={`/login?next=${next}`} replace />;

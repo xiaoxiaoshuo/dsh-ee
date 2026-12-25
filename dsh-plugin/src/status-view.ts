@@ -1,5 +1,6 @@
 import type { EnterpriseOverview, OverviewFailure, UsageViewData } from "./overview.js";
 import { t } from "./i18n/index.js";
+import { loginCard, type DeviceLogin } from "./device-login.js";
 
 export const enterpriseTabId = "__DSH_EE_PACKAGE__";
 
@@ -9,6 +10,7 @@ export interface DoctorViewData {
 }
 
 export interface EnterprisePanelState {
+  loginView?: DeviceLogin;
   data?: EnterpriseOverview;
   failed: boolean;
   failure?: OverviewFailure;
@@ -96,9 +98,11 @@ export function enterprisePanel(createElement: (...args: any[]) => any, org: str
   const quota = effectiveQuota(data?.usage);
   const children: any[] = [createElement("h2", { key: "title", style: { margin: "0 0 16px", fontSize: 16 } }, org)];
   if (!data || !me) {
-    children.push(createElement("p", { key: "state", style: { lineHeight: 1.6 } }, failed ? failureText(failure) : t("statusView.reading")));
+    const waiting = state.loginView?.state === "pending" && state.loginView.expiresAt > Date.now();
+    children.push(loginCard(createElement, state.loginView) ??
+      createElement("p", { key: "state", style: { lineHeight: 1.6 } }, failed ? failureText(failure) : t("statusView.reading")));
     if (failed) children.push(createElement("div", { key: "actions", style: { display: "flex", gap: 8 } },
-      button(createElement, busy ? t("statusView.startingLogin") : t("common.login"), actions.login, busy),
+      !waiting && button(createElement, busy ? t("statusView.startingLogin") : t("common.login"), actions.login, busy),
       button(createElement, t("common.refresh"), actions.refresh, busy),
     ));
   } else {
@@ -114,6 +118,11 @@ export function enterprisePanel(createElement: (...args: any[]) => any, org: str
         createElement("dd", { key: `${label}-value`, style: { margin: 0 } }, value),
       ]),
     ));
+    if (data.usage?.quota?.monthly_token_limit === 0) {
+      children.push(createElement("p", { key: "unallocated", role: "status",
+        style: { padding: 10, borderRadius: 8, background: "rgba(219,145,23,.12)", lineHeight: 1.6 } },
+        t("deviceLogin.noAllowance")));
+    }
     const du = data.desktop_update;
     const avail = du?.available;
     if (du?.updateAvailable && avail) {

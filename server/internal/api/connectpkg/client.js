@@ -443,6 +443,17 @@ var zh = {
     enterpriseApps: "企业应用"
   },
   // commands.ts：/ee-login /ee-status /ee-logout 的对话文案与命令描述
+  deviceLogin: {
+    noAllowance: "企业登录已成功。此账号尚未分配模型额度，请联系管理员分配后再发送对话。",
+    code: "设备确认码",
+    until: "{{time}} 前有效",
+    hint: "在当前浏览器打开企业工作台，核对账号、电脑和确认码后授权。请勿把确认码发给他人。",
+    open: "在此浏览器确认",
+    denied: "已拒绝。需要接入时可重新登录。",
+    expired: "确认码已过期，请重新登录。",
+    failed: "未能完成设备登录，请检查网络后重试。",
+    attachFailed: "网页接入码未关联。请打开 {{url}} 核对当前设备确认码 {{code}}，确认后返回 DSH。"
+  },
   commands: {
     pending: "请在浏览器确认，确认码 {{code}}，链接 {{url}}",
     starting: "正在发起企业登录，请稍候…",
@@ -1075,6 +1086,17 @@ var en = {
     enterpriseApps: "Enterprise apps"
   },
   // commands.ts：/ee-login /ee-status /ee-logout 的对话文案与命令描述
+  deviceLogin: {
+    noAllowance: "Signed in to your company account. Ask an administrator to assign a model allowance before starting a chat.",
+    code: "Device code",
+    until: "Valid until {{time}}",
+    hint: "Open the company site in this browser. Check the account, computer and code before approving. Keep this code private.",
+    open: "Verify in this browser",
+    denied: "Request declined. Sign in again to retry.",
+    expired: "This code expired. Sign in again.",
+    failed: "Device sign-in failed. Check your connection and retry.",
+    attachFailed: "Could not link the setup page. Open {{url}}, check the device code {{code}}, then return to DSH after approval."
+  },
   commands: {
     pending: "Confirm in your browser. Code {{code}}, link {{url}}",
     starting: "Starting enterprise sign-in…",
@@ -1707,6 +1729,17 @@ var es = {
     enterpriseApps: "Aplicaciones de empresa"
   },
   // commands.ts：/ee-login /ee-status /ee-logout 的对话文案与命令描述
+  deviceLogin: {
+    noAllowance: "Has iniciado sesión. Pide al administrador que te asigne una cuota de modelos antes de iniciar un chat.",
+    code: "Código de dispositivo",
+    until: "Válido hasta las {{time}}",
+    hint: "Abre el portal en este navegador. Comprueba la cuenta, el equipo y el código antes de autorizar. No compartas el código.",
+    open: "Confirmar en este navegador",
+    denied: "Solicitud rechazada. Vuelve a iniciar sesión para reintentar.",
+    expired: "El código ha caducado. Vuelve a iniciar sesión.",
+    failed: "No se pudo iniciar sesión. Comprueba la conexión e inténtalo de nuevo.",
+    attachFailed: "No se pudo vincular la página de configuración. Abre {{url}}, comprueba el código {{code}} y vuelve a DSH tras autorizar."
+  },
   commands: {
     pending: "Confirma en el navegador. Código de confirmación {{code}}, enlace {{url}}",
     starting: "Iniciando sesión de empresa…",
@@ -2339,6 +2372,17 @@ var pt = {
     enterpriseApps: "Aplicativos da empresa"
   },
   // commands.ts: textos de conversa e descrições dos comandos /ee-login /ee-status /ee-logout
+  deviceLogin: {
+    noAllowance: "Você entrou na conta corporativa. Peça ao administrador uma cota de modelos antes de iniciar uma conversa.",
+    code: "Código do dispositivo",
+    until: "Válido até {{time}}",
+    hint: "Abra o portal neste navegador. Confira a conta, o computador e o código antes de autorizar. Não compartilhe o código.",
+    open: "Confirmar neste navegador",
+    denied: "Solicitação recusada. Entre novamente para tentar de novo.",
+    expired: "O código expirou. Entre novamente.",
+    failed: "Não foi possível entrar. Verifique a conexão e tente de novo.",
+    attachFailed: "Não foi possível vincular a página de configuração. Abra {{url}}, confira o código {{code}} e volte ao DSH após autorizar."
+  },
   commands: {
     pending: "Confirme no navegador. Código {{code}}, link {{url}}",
     starting: "Iniciando o login da empresa…",
@@ -2971,6 +3015,17 @@ var hi = {
     enterpriseApps: "एंटरप्राइज़ ऐप्स"
   },
   // commands.ts: chat messages and command descriptions for /ee-login /ee-status /ee-logout
+  deviceLogin: {
+    noAllowance: "आपने कंपनी खाते में साइन इन कर लिया है। चैट करने से पहले व्यवस्थापक से मॉडल कोटा देने के लिए कहें।",
+    code: "डिवाइस कोड",
+    until: "{{time}} तक मान्य",
+    hint: "इस ब्राउज़र में कंपनी का पोर्टल खोलें। अनुमति देने से पहले खाता, कंप्यूटर और कोड जाँचें। कोड साझा न करें।",
+    open: "इसी ब्राउज़र में पुष्टि करें",
+    denied: "अनुरोध अस्वीकार हुआ। फिर से साइन इन करें।",
+    expired: "कोड की समय सीमा खत्म हो गई। फिर से साइन इन करें।",
+    failed: "साइन इन नहीं हुआ। कनेक्शन जाँचकर फिर कोशिश करें।",
+    attachFailed: "सेटअप पेज लिंक नहीं हुआ। {{url}} खोलें, कोड {{code}} जाँचें और अनुमति देने के बाद DSH पर लौटें।"
+  },
   commands: {
     pending: "कृपया ब्राउज़र में पुष्टि करें, पुष्टि कोड {{code}}, लिंक {{url}}",
     starting: "एंटरप्राइज़ साइन इन शुरू हो रहा है, कृपया प्रतीक्षा करें…",
@@ -24405,6 +24460,65 @@ function registerBrand(ctx, store, react, doc = typeof document !== "undefined" 
   };
 }
 
+// src/device-login.ts
+function loginCard(h4, view) {
+  if (!view) return null;
+  const key = "dsh-ee-device-login";
+  if (view.state !== "pending" || view.expiresAt <= Date.now()) {
+    const message = view.state === "denied" ? t("deviceLogin.denied") : view.state === "failed" ? t("deviceLogin.failed") : t("deviceLogin.expired");
+    return h4("p", { key, role: "status", style: { lineHeight: 1.6 } }, message);
+  }
+  let host;
+  try {
+    const target = new URL(view.url);
+    if (!/^https?:$/.test(target.protocol) || target.username || target.password || target.hash || !target.pathname.endsWith("/device") || target.search !== "?code=" + view.code || !/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(view.code) || !Number.isFinite(view.expiresAt)) throw new Error();
+    host = target.host;
+  } catch {
+    return h4("p", { key, role: "alert" }, t("client.loginStartFailed"));
+  }
+  const time3 = new Date(view.expiresAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  return h4(
+    "section",
+    {
+      key,
+      "data-ee-device-login": "",
+      role: "status",
+      style: {
+        display: "grid",
+        gap: 8,
+        margin: "12px 0",
+        padding: 14,
+        borderRadius: 12,
+        fontSize: 13,
+        lineHeight: 1.5,
+        border: "1px solid color-mix(in srgb, currentColor 14%, transparent)",
+        overflowWrap: "anywhere"
+      }
+    },
+    h4(
+      "div",
+      { style: { display: "flex", alignItems: "baseline", justifyContent: "space-between", flexWrap: "wrap", gap: 4 } },
+      h4("strong", null, t("deviceLogin.code")),
+      h4("small", { style: { opacity: 0.76 } }, t("deviceLogin.until", { time: time3 }))
+    ),
+    h4("code", { dir: "ltr", style: { fontSize: 22, fontWeight: 650, letterSpacing: "0.08em", userSelect: "all" } }, view.code),
+    h4("span", null, t("deviceLogin.hint")),
+    h4(
+      "a",
+      {
+        href: view.url,
+        target: "_blank",
+        rel: "noopener noreferrer",
+        referrerPolicy: "no-referrer",
+        style: { background: "#3555cd", color: "#fff", borderRadius: 7, fontWeight: 600, padding: "8px 10px", textAlign: "center", textDecoration: "none" }
+      },
+      t("deviceLogin.open"),
+      " ↗"
+    ),
+    h4("small", { dir: "ltr", style: { opacity: 0.75, textAlign: "center", userSelect: "text" } }, host + "/device")
+  );
+}
+
 // src/status-view.ts
 var enterpriseTabId = "__DSH_EE_PACKAGE__";
 function effectiveQuota(usage) {
@@ -24471,11 +24585,12 @@ function enterprisePanel(createElement7, org, state, actions, AppsPanel) {
   const quota = effectiveQuota(data?.usage);
   const children = [createElement7("h2", { key: "title", style: { margin: "0 0 16px", fontSize: 16 } }, org)];
   if (!data || !me) {
-    children.push(createElement7("p", { key: "state", style: { lineHeight: 1.6 } }, failed ? failureText(failure2) : t("statusView.reading")));
+    const waiting = state.loginView?.state === "pending" && state.loginView.expiresAt > Date.now();
+    children.push(loginCard(createElement7, state.loginView) ?? createElement7("p", { key: "state", style: { lineHeight: 1.6 } }, failed ? failureText(failure2) : t("statusView.reading")));
     if (failed) children.push(createElement7(
       "div",
       { key: "actions", style: { display: "flex", gap: 8 } },
-      button(createElement7, busy ? t("statusView.startingLogin") : t("common.login"), actions.login, busy),
+      !waiting && button(createElement7, busy ? t("statusView.startingLogin") : t("common.login"), actions.login, busy),
       button(createElement7, t("common.refresh"), actions.refresh, busy)
     ));
   } else {
@@ -24493,6 +24608,17 @@ function enterprisePanel(createElement7, org, state, actions, AppsPanel) {
         createElement7("dd", { key: `${label}-value`, style: { margin: 0 } }, value)
       ])
     ));
+    if (data.usage?.quota?.monthly_token_limit === 0) {
+      children.push(createElement7(
+        "p",
+        {
+          key: "unallocated",
+          role: "status",
+          style: { padding: 10, borderRadius: 8, background: "rgba(219,145,23,.12)", lineHeight: 1.6 }
+        },
+        t("deviceLogin.noAllowance")
+      ));
+    }
     const du = data.desktop_update;
     const avail = du?.available;
     if (du?.updateAvailable && avail) {
@@ -25085,7 +25211,8 @@ function appsSection(createElement7, state, actions) {
       "section",
       { "data-dsh-ee-ui": "apps", style: { padding: "10px 12px", fontSize: 13 } },
       createElement7("div", { style: { marginBottom: 8 } }, t("appsView.loginToSee")),
-      createElement7("button", { type: "button", onClick: actions.login, style: { ...buttonStyle, border: "1px solid currentColor", borderRadius: 6, padding: "5px 10px" } }, t("common.login"))
+      loginCard(createElement7, state.loginView),
+      (state.loginView?.state !== "pending" || state.loginView.expiresAt <= Date.now()) && createElement7("button", { type: "button", onClick: actions.login, style: { ...buttonStyle, border: "1px solid currentColor", borderRadius: 6, padding: "5px 10px" } }, t("common.login"))
     );
   }
   if (!state.apps.length && !(state.available ?? []).length) return null;
@@ -27215,11 +27342,9 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
   const web = (app) => {
     if (app.web_url) void openWeb(app.web_url);
   };
-  const useActions = (setNotice, launch, setConfirmDisable = () => {
+  const useActions = (login, setNotice, launch, setConfirmDisable = () => {
   }) => ({
-    login: () => {
-      void remote.login().then((result) => setNotice(unwrapRemote2(result)?.text || t("apps.loginInBrowser"))).catch(() => setNotice(t("apps.loginStartFailed")));
-    },
+    login,
     open: (app) => {
       markSeen(app);
       void openWithFallback(app, launch).then(setNotice);
@@ -27373,7 +27498,7 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
     if (sidebar && mode === "hidden") return null;
     const collapsed = sidebar ? mode === "collapsed" : panelCollapsed;
     const actions = {
-      ...useActions(setNotice, launchSidebar, setConfirmDisable),
+      ...useActions(overview.startLogin, setNotice, launchSidebar, setConfirmDisable),
       search: layers.setQuery,
       toggleAvailable: () => setAvailableOpen(!availableOpen),
       toggleCollapsed: () => {
@@ -27403,6 +27528,7 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
       availableOpen,
       confirmDisable,
       loggedIn: !!overview.data?.me,
+      loginView: overview.loginView,
       collapsed,
       galleryOpen: layers.galleryOpen,
       menuFor: layers.menuFor,
@@ -27500,7 +27626,7 @@ function registerApps(ctx, remote, useOverview, unwrapRemote2) {
     const query = layers.query.trim().toLowerCase();
     const filtered = state.apps.filter((app) => !query || `${app.title} ${app.description} ${app.name}`.toLowerCase().includes(query));
     const gallery = appsGallery(import_react3.createElement, { apps: state.apps, available: state.available, loggedIn: true, galleryOpen: layers.galleryOpen, query: layers.query, sidebarHidden: mode === "hidden", tab: layers.tab, center: state.center, centerLoading: state.centerLoading, notice }, {
-      ...useActions(setNotice, launchHero),
+      ...useActions(overview.startLogin, setNotice, launchHero),
       open: open2,
       search: layers.setQuery,
       setTab: layers.setTab,
@@ -29825,7 +29951,8 @@ function centerPanel(h4, state, actions) {
   if (!state.loggedIn) {
     return root(
       h4("div", { style: muted3 }, "登录企业账号后，可以在这里召唤专家、启用技能和连接企业系统。"),
-      h4("button", { type: "button", style: smallButton(true), onClick: actions.login }, "登录"),
+      loginCard(h4, state.loginView),
+      (state.loginView?.state !== "pending" || state.loginView.expiresAt <= Date.now()) && h4("button", { type: "button", style: smallButton(true), onClick: actions.login }, "登录"),
       state.notice ? h4("p", { role: "status", style: muted3 }, state.notice) : null
     );
   }
@@ -29949,9 +30076,7 @@ function registerCenter(ctx, deps) {
       if (loggedIn) void refresh();
     }, [loggedIn]);
     const actions = {
-      login: () => {
-        void remote.login().then((r) => setNotice(unwrapRemote2(r)?.text || "请在浏览器完成企业登录。")).catch(() => setNotice("发起登录失败，请稍后重试。"));
-      },
+      login: () => void overview.startLogin(),
       refresh: () => {
         setNotice("");
         void refresh();
@@ -29984,7 +30109,7 @@ function registerCenter(ctx, deps) {
         void openWeb(url2);
       }
     };
-    return centerPanel(import_react7.createElement, { data: local.data, loading: local.loading, busy: local.busy, loggedIn, tab, query, category, open: open2, notice }, actions);
+    return centerPanel(import_react7.createElement, { data: local.data, loading: local.loading, busy: local.busy, loggedIn, loginView: overview.loginView, tab, query, category, open: open2, notice }, actions);
   };
   ctx.effect(() => ctx.sidebarRightTabs.register({
     id: centerTabId,
@@ -30081,7 +30206,8 @@ function registerAccountMenu(ctx, deps) {
     const pending = (0, import_react8.useRef)(false);
     const user = sidebarIdentity(account?.me, overview.failed, online);
     const name = user?.name ?? t("accountMenu.account");
-    const detail = user?.detail ?? t(overview.failed ? "accountMenu.signedOut" : "statusView.reading");
+    const verification = overview.loginView;
+    const detail = user?.detail ?? (verification?.state === "pending" && verification.expiresAt > Date.now() ? t("deviceLogin.code") + " " + verification.code : t(overview.failed ? "accountMenu.signedOut" : "statusView.reading"));
     const restore = () => trigger.current?.focus({ preventScroll: true });
     const close = () => {
       if (pending.current) return;
@@ -30204,9 +30330,7 @@ function registerAccountMenu(ctx, deps) {
       setBusy(true);
       setPanel({ kind: "login" });
       try {
-        const result = unwrapRemote2(await remote.login());
-        if (result?.kind !== "success") throw new Error();
-        void overview.refresh();
+        await overview.startLogin();
       } catch {
         setPanel({ kind: "notice", title: t("accountMenu.login"), text: t("client.loginStartFailed") });
       } finally {
@@ -30264,7 +30388,7 @@ function registerAccountMenu(ctx, deps) {
           }
         },
         (0, import_react8.createElement)("h2", null, title),
-        body ? (0, import_react8.createElement)("p", { role: "status" }, body) : (0, import_react8.createElement)(
+        panel.kind === "login" && !busy && overview.loginView ? loginCard(import_react8.createElement, overview.loginView) : body ? (0, import_react8.createElement)("p", { role: "status" }, body) : (0, import_react8.createElement)(
           "dl",
           null,
           row(t("accountMenu.name"), name),
@@ -30409,9 +30533,9 @@ function createOverviewStore(remote) {
         })
       ]));
       if (started !== generation) return;
-      if (data?.me) update({ data, failed: false, failure: void 0 });
+      if (data?.me) update({ data, failed: false, failure: void 0, loginView: void 0 });
       else if (data?.failure?.reason === "auth" || data?.failure?.detail === "HTTP 403") {
-        update({ data: void 0, failed: true, failure: data.failure });
+        update({ data: void 0, failed: true, failure: data.failure, loginView: data.loginView });
       } else update({ failed: true, failure: data?.failure });
     } catch {
       if (started === generation) update({ failed: true, failure: void 0 });
@@ -30431,6 +30555,23 @@ function createOverviewStore(remote) {
     if (!snapshot.failed && snapshot.data?.me && Date.now() - checkedAt < 6e4) return;
     void refresh(true);
   };
+  let submitting = false;
+  const startLogin = async () => {
+    if (submitting || snapshot.data?.me) return;
+    submitting = true;
+    const started = generation;
+    update({ busy: true });
+    try {
+      const result = unwrapRemote(await remote.login());
+      if (result?.kind !== "success") throw new Error();
+      if (started === generation && !snapshot.data?.me) update({ loginView: result.loginView });
+    } catch {
+      if (started === generation && !snapshot.data?.me) update({ loginView: { state: "failed" } });
+    } finally {
+      submitting = false;
+      if (started === generation) update({ busy: false });
+    }
+  };
   const use = () => {
     const [local, setLocal] = (0, import_react9.useState)(snapshot);
     (0, import_react9.useEffect)(() => {
@@ -30442,7 +30583,7 @@ function createOverviewStore(remote) {
         listeners3.delete(listener);
       };
     }, []);
-    return { ...local, hasData: () => !!snapshot.data, setBusy: (busy) => update({ busy }), refresh: () => refresh() };
+    return { ...local, startLogin, hasData: () => !!snapshot.data, setBusy: (busy) => update({ busy }), refresh: () => refresh() };
   };
   const onAccount = (listener) => {
     accountListeners.add(listener);
@@ -30454,7 +30595,7 @@ function createOverviewStore(remote) {
     if (!sameAccount(previous, snapshot.data)) return;
     generation++;
     inflight = false;
-    update({ data: void 0, failed: true, failure: { reason: "auth", base: previous.home_base ?? "", detail: "HTTP 401" }, busy: false });
+    update({ data: void 0, failed: true, loginView: void 0, failure: { reason: "auth", base: previous.home_base ?? "", detail: "HTTP 401" }, busy: false });
   };
   const offline = () => update({ failed: true, failure: void 0 });
   return { use, refresh: () => refresh(), pollLogin, onAccount, clear, offline, recheck: () => void refresh(true) };
@@ -30549,17 +30690,6 @@ async function apply(ctx) {
       (0, import_react9.useEffect)(() => {
         if (loggedIn) setNotice("");
       }, [loggedIn]);
-      const login = async () => {
-        state.setBusy(true);
-        try {
-          const result = unwrapRemote(await remote.login());
-          setNotice(result?.text || t("client.loginInBrowser"));
-        } catch {
-          setNotice(t("client.loginStartFailed"));
-        } finally {
-          state.setBusy(false);
-        }
-      };
       const diagnose = async () => {
         state.setBusy(true);
         try {
@@ -30595,7 +30725,7 @@ async function apply(ctx) {
         }
       };
       return enterprisePanel(import_react9.createElement, org, { ...state, notice, doctor }, {
-        login: () => void login(),
+        login: () => void state.startLogin(),
         refresh,
         doctor: () => void diagnose(),
         downloadDesktopUpdate: () => void downloadDesktopUpdate(),
@@ -30606,7 +30736,7 @@ async function apply(ctx) {
       const state = useOverview(remote);
       const onClick = () => {
         ctx.sidebarRight.openTab("dsh-ee-enterprise");
-        if (state.failed) void remote.login().catch(() => void 0);
+        if (state.failed && !state.loginView) void state.startLogin();
       };
       return enterpriseHeader(import_react9.createElement, state.data, state.failed, onClick);
     };

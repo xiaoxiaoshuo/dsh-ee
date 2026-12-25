@@ -2,12 +2,14 @@
 
 import type { CatalogApp, CenterConnection, CenterData, CenterSkill } from "./skills.js";
 import { t } from "./i18n/index.js";
+import { loginCard, type DeviceLogin } from "./device-login.js";
 import type { AppSessionStatus } from "./session-status.js";
 
 /** 「查看更多」浮层顶部的分类标签：应用 / 技能 / 连接器 */
 export type GalleryTab = "apps" | "skills" | "connections";
 
 export interface AppsViewState {
+  loginView?: DeviceLogin;
   /** 浮层当前标签；默认 apps */
   tab?: GalleryTab;
   /** 技能与连接器目录（和「专家 · 技能 · 连接器」面板同一份）；没有或旧服务端时浮层只显示应用 */
@@ -448,6 +450,8 @@ export function appsSection(createElement: (...args: any[]) => any, state: AppsV
   if (!state.loggedIn) {
     return createElement("section", { "data-dsh-ee-ui": "apps", style: { padding: "10px 12px", fontSize: 13 } },
       createElement("div", { style: { marginBottom: 8 } }, t("appsView.loginToSee")),
+      loginCard(createElement, state.loginView),
+      (state.loginView?.state !== "pending" || state.loginView.expiresAt <= Date.now()) &&
       createElement("button", { type: "button", onClick: actions.login, style: { ...buttonStyle, border: "1px solid currentColor", borderRadius: 6, padding: "5px 10px" } }, t("common.login")));
   }
   if (!state.apps.length && !(state.available ?? []).length) return null;

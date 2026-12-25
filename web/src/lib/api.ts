@@ -197,6 +197,7 @@ export interface GetStarted {
 }
 
 export interface GetStartedStatus {
+  replace_existing?: boolean;
   stage: "waiting" | "pending" | "approved" | "connected" | "denied";
   expires_at: string;
   user_code?: string;

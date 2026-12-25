@@ -82,6 +82,53 @@ type deviceCodeReq struct {
 	SetupCode string `json:"setup_code"`
 }
 
+// The employee may have clicked Login in DSH before pasting /ee-login.
+// Only the original polling client holds device_code. The visible confirmation
+// code cannot be used to attach, authorize or obtain a token.
+func (s *Server) handleAttachDeviceSetup(w http.ResponseWriter, r *http.Request) {
+	if !s.deviceCodeRate.allow(s.clientIP(r)) {
+		writeDeviceErr(w, http.StatusTooManyRequests, "rate_limited")
+		return
+	}
+	var req struct {
+		DeviceCode string `json:"device_code"`
+		SetupCode  string `json:"setup_code"`
+	}
+	if !readJSON(w, r, &req) {
+		return
+	}
+	if strings.TrimSpace(req.DeviceCode) == "" || strings.TrimSpace(req.SetupCode) == "" {
+		writeErr(w, http.StatusBadRequest, "缺少设备登录信息或接入码")
+		return
+	}
+	d, err := s.store.DeviceByHash(r.Context(), secret.Hash(req.DeviceCode))
+	if err != nil && !notFound(err) {
+		s.internalErr(w, r, err)
+		return
+	}
+	// This page is for the standard DSH bundle only. Custom clients with
+	// other scopes must use the full device approval page.
+	if err != nil || d.Status != "pending" || !d.ExpiresAt.After(time.Now()) ||
+		d.Scopes != strings.Join(defaultDeviceScopes(), ",") {
+		writeDeviceErr(w, http.StatusBadRequest, "expired_token")
+		return
+	}
+	ok, err := s.attachSetupCode(r.Context(), req.SetupCode, d.UserCode)
+	if err != nil && !notFound(err) && !errors.Is(err, store.ErrEphemeralStateExpired) {
+		s.internalErr(w, r, err)
+		return
+	}
+	if !ok {
+		writeErrCode(w, http.StatusBadRequest, codeDeviceSetupCodeExpired, nil, setupCodeExpired)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func defaultDeviceScopes() []string {
+	return []string{rbac.ScopeModels, rbac.ScopeRegistryRead, rbac.ScopeHub, rbac.ScopeConnections, rbac.ScopeAgent}
+}
+
 func cleanClientField(v string, max int) string {
 	v = strings.TrimSpace(v)
 	v = strings.Map(func(r rune) rune {
@@ -123,7 +170,7 @@ func (s *Server) handleDeviceCode(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if len(req.Scopes) == 0 {
-		req.Scopes = []string{rbac.ScopeModels, rbac.ScopeRegistryRead, rbac.ScopeHub, rbac.ScopeConnections, rbac.ScopeAgent}
+		req.Scopes = defaultDeviceScopes()
 	}
 	if !validDeviceScopes(req.Scopes) {
 		writeErrCode(w, http.StatusBadRequest, codeDeviceScopeUnsupported, nil, "scope 不受支持")
@@ -245,27 +292,32 @@ func (s *Server) handleDeviceToken(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, resp)
 }
 
+func (s *Server) replacesDevice(r *http.Request, clientName string) bool {
+	if clientName == "" {
+		return false
+	}
+	tokens, err := s.store.ListUserTokens(r.Context(), currentUser(r).ID)
+	if err != nil {
+		return false
+	}
+	for _, t := range tokens {
+		if t.Source == "device" && t.ClientName == clientName && t.RevokedAt == nil {
+			return true
+		}
+	}
+	return false
+}
+
 func (s *Server) handleDeviceInfo(w http.ResponseWriter, r *http.Request) {
 	d, err := s.store.DeviceByUserCode(r.Context(), r.PathValue("user_code"))
 	if err != nil || d.ExpiresAt.Before(time.Now()) {
 		writeErrCode(w, http.StatusNotFound, codeDeviceCodeNotFound, nil, "确认码不存在或已过期")
 		return
 	}
-	replace := false
-	if d.ClientName != "" {
-		tokens, err := s.store.ListUserTokens(r.Context(), currentUser(r).ID)
-		if err == nil {
-			for _, t := range tokens {
-				if t.Source == "device" && t.ClientName == d.ClientName && t.RevokedAt == nil {
-					replace = true
-				}
-			}
-		}
-	}
 	writeJSON(w, http.StatusOK, map[string]any{
 		"user_code": store.FormatUserCode(d.UserCode), "client_name": d.ClientName, "client_os": d.ClientOS,
 		"client_version": d.ClientVersion, "client_ip": d.ClientIP, "scopes": strings.Split(d.Scopes, ","),
-		"expires_at": d.ExpiresAt, "replace_existing": replace,
+		"expires_at": d.ExpiresAt, "replace_existing": s.replacesDevice(r, d.ClientName),
 	})
 }
 

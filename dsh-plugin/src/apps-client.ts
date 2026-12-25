@@ -176,8 +176,8 @@ export function registerApps(ctx: any, remote: any, useOverview: () => any, unwr
     if (app.web_url) void openWeb(app.web_url);
   };
 
-  const useActions = (setNotice: (notice: string) => void, launch: (app: CatalogApp) => Promise<void>, setConfirmDisable: (name: string) => void = () => {}): AppsViewActions => ({
-    login: () => { void remote.login().then((result: any) => setNotice(unwrapRemote(result)?.text || t("apps.loginInBrowser"))).catch(() => setNotice(t("apps.loginStartFailed"))); },
+  const useActions = (login: () => void, setNotice: (notice: string) => void, launch: (app: CatalogApp) => Promise<void>, setConfirmDisable: (name: string) => void = () => {}): AppsViewActions => ({
+    login,
     open: (app) => { markSeen(app); void openWithFallback(app, launch).then(setNotice); },
     newSession: (app) => { void openWithFallback(app, (target) => launcher.launchNew(target)).then(setNotice); },
     startWith: (app, starter) => { void openWithFallback(app, (target) => launcher.launchNew(target, starter)).then(setNotice); },
@@ -292,7 +292,7 @@ export function registerApps(ctx: any, remote: any, useOverview: () => any, unwr
     if (sidebar && mode === "hidden") return null;
     const collapsed = sidebar ? mode === "collapsed" : panelCollapsed;
     const actions = {
-      ...useActions(setNotice, launchSidebar, setConfirmDisable),
+      ...useActions(overview.startLogin, setNotice, launchSidebar, setConfirmDisable),
       search: layers.setQuery,
       toggleAvailable: () => setAvailableOpen(!availableOpen),
       toggleCollapsed: () => { if (sidebar) setSidebarMode(collapsed ? "shown" : "collapsed"); else setPanelCollapsed(!collapsed); layers.closeMenu(); },
@@ -307,7 +307,7 @@ export function registerApps(ctx: any, remote: any, useOverview: () => any, unwr
       return [app.name, id ? visibleAppStatus(applicationStatus(state.sessionSnapshot, id), `${app.name}:${id}`, seen) : undefined];
     }));
     const view = {
-      apps: state.apps, available: state.available, availableOpen, confirmDisable, loggedIn: !!overview.data?.me, collapsed,
+      apps: state.apps, available: state.available, availableOpen, confirmDisable, loggedIn: !!overview.data?.me, loginView: overview.loginView, collapsed,
       galleryOpen: layers.galleryOpen, menuFor: layers.menuFor, menuAnchor: layers.menuAnchor, query: layers.query, notice, statuses,
       limit: sidebar ? 3 : 6, hideable: sidebar, sidebarHidden: mode === "hidden",
       tab: layers.tab, center: state.center, centerLoading: state.centerLoading,
@@ -399,7 +399,7 @@ export function registerApps(ctx: any, remote: any, useOverview: () => any, unwr
     const query = layers.query.trim().toLowerCase();
     const filtered = state.apps.filter((app) => !query || `${app.title} ${app.description} ${app.name}`.toLowerCase().includes(query));
     const gallery = appsGallery(createElement, { apps: state.apps, available: state.available, loggedIn: true, galleryOpen: layers.galleryOpen, query: layers.query, sidebarHidden: mode === "hidden", tab: layers.tab, center: state.center, centerLoading: state.centerLoading, notice }, {
-      ...useActions(setNotice, launchHero),
+      ...useActions(overview.startLogin, setNotice, launchHero),
       open,
       search: layers.setQuery,
       setTab: layers.setTab,

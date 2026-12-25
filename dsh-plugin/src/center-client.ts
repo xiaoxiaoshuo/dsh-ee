@@ -83,7 +83,7 @@ export function registerCenter(ctx: any, deps: CenterDeps) {
     const loggedIn = !!overview.data?.me;
     useEffect(() => { if (loggedIn) void refresh(); }, [loggedIn]);
     const actions: CenterViewActions = {
-      login: () => { void remote.login().then((r: any) => setNotice(unwrapRemote(r)?.text || "请在浏览器完成企业登录。")).catch(() => setNotice("发起登录失败，请稍后重试。")); },
+      login: () => void overview.startLogin(),
       refresh: () => { setNotice(""); void refresh(); },
       setTab: (next) => { setTab(next); setCategory(0); setQuery(""); },
       search: setQuery,
@@ -103,7 +103,7 @@ export function registerCenter(ctx: any, deps: CenterDeps) {
       },
       web: (url) => { void openWeb(url); },
     };
-    return centerPanel(createElement, { data: local.data, loading: local.loading, busy: local.busy, loggedIn, tab, query, category, open, notice }, actions);
+    return centerPanel(createElement, { data: local.data, loading: local.loading, busy: local.busy, loggedIn, loginView: overview.loginView, tab, query, category, open, notice }, actions);
   };
 
   ctx.effect(() => ctx.sidebarRightTabs.register({

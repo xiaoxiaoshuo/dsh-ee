@@ -114,6 +114,42 @@ func TestGetStartedSetupCode(t *testing.T) {
 		t.Fatal("重新生成应得到新接入码")
 	}
 
+	// Employees may use the login button first, then paste /ee-login from
+	// a newly opened web page. Re-associate the pending request, never approve it.
+	attach := func(secret, setup string, want int) {
+		t.Helper()
+		rc, payload := anonymous.do("POST", "/api/device/setup/attach", map[string]string{
+			"device_code": secret, "setup_code": setup,
+		}, nil)
+		expect(t, "关联网页与设备", rc, want, payload)
+		if want == 204 && len(payload) != 0 {
+			t.Fatal("关联响应不应包含任何凭据")
+		}
+	}
+	attach(deviceCode, again.Code, 400) // consumed
+	pollSecret, shown := device("")
+	attach(shown, again.Code, 400)   // a visible code is not proof of possession
+	attach(pollSecret, sc.Code, 400) // obsolete setup code
+	if status(c, again.Code)["stage"] != "waiting" {
+		t.Fatal("无效关联改变了接入进度")
+	}
+	attach(pollSecret, again.Code, 204)
+	attach(pollSecret, again.Code, 204)
+	if s := status(c, again.Code); s["stage"] != "pending" || s["user_code"] != shown || s["token_id"] != nil || s["replace_existing"] != true {
+		t.Fatal("关联后应等待原设备的手动确认")
+	}
+	code, body = anonymous.do("POST", "/api/device/token", map[string]string{"device_code": pollSecret}, nil)
+	expect(t, "未经确认不能领取", code, 400, body)
+	if !strings.Contains(string(body), "authorization_pending") {
+		t.Fatal("关联后尚未确认")
+	}
+	code, body = c.do("POST", "/api/device/"+shown, map[string]bool{"approve": false}, nil)
+	expect(t, "拒绝设备登录", code, 200, body)
+	attach(pollSecret, again.Code, 400)
+	if status(c, again.Code)["stage"] != "denied" {
+		t.Fatal("重新关联不可恢复已拒绝的请求")
+	}
+
 	// 管理员：接入后在同一页开启管理模式
 	ac := issue(f.admin, true)
 	if !strings.Contains(ac.Prompt, "管理员") || !strings.Contains(ac.NextPrompt, "dsh-ee-setup") {

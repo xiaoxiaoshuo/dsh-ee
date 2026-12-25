@@ -1,5 +1,6 @@
 import type { CatalogApp, CenterCategory, CenterConnection, CenterData, CenterSkill } from "./skills.js";
 import { appTileIcon } from "./apps-view.js";
+import { loginCard, type DeviceLogin } from "./device-login.js";
 
 /**
  * 「专家 · 技能 · 连接器」面板（docs/expert-center.md §7）：右侧栏一个标签页，三个 Tab，
@@ -9,6 +10,7 @@ import { appTileIcon } from "./apps-view.js";
 export type CenterTab = "experts" | "skills" | "connections";
 
 export interface CenterViewState {
+  loginView?: DeviceLogin;
   data?: CenterData;
   loggedIn: boolean;
   /** 还没拿到过数据 */
@@ -176,7 +178,9 @@ export function centerPanel(h: any, state: CenterViewState, actions: CenterViewA
   if (!state.loggedIn) {
     return root(
       h("div", { style: muted }, "登录企业账号后，可以在这里召唤专家、启用技能和连接企业系统。"),
-      h("button", { type: "button", style: smallButton(true), onClick: actions.login }, "登录"),
+      loginCard(h, state.loginView),
+      (state.loginView?.state !== "pending" || state.loginView.expiresAt <= Date.now()) &&
+        h("button", { type: "button", style: smallButton(true), onClick: actions.login }, "登录"),
       state.notice ? h("p", { role: "status", style: muted }, state.notice) : null);
   }
   const data = state.data;

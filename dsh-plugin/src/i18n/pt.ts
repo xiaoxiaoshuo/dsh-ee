@@ -77,6 +77,17 @@ const pt: DeepPartial<Messages<typeof zh>> = {
     enterpriseApps: "Aplicativos da empresa",
   },
   // commands.ts: textos de conversa e descrições dos comandos /ee-login /ee-status /ee-logout
+  deviceLogin: {
+    noAllowance: "Você entrou na conta corporativa. Peça ao administrador uma cota de modelos antes de iniciar uma conversa.",
+    code: "Código do dispositivo",
+    until: "Válido até {{time}}",
+    hint: "Abra o portal neste navegador. Confira a conta, o computador e o código antes de autorizar. Não compartilhe o código.",
+    open: "Confirmar neste navegador",
+    denied: "Solicitação recusada. Entre novamente para tentar de novo.",
+    expired: "O código expirou. Entre novamente.",
+    failed: "Não foi possível entrar. Verifique a conexão e tente de novo.",
+    attachFailed: "Não foi possível vincular a página de configuração. Abra {{url}}, confira o código {{code}} e volte ao DSH após autorizar.",
+  },
   commands: {
     pending: "Confirme no navegador. Código {{code}}, link {{url}}",
     starting: "Iniciando o login da empresa…",

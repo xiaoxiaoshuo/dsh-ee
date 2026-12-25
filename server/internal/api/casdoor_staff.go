@@ -112,16 +112,16 @@ func (c *CasdoorStaff) identity(claims oidc.Claims) (store.CasdoorIdentity, bool
 	return store.CasdoorIdentity{Subject: sub, Issuer: c.Issuer, FeishuAppID: c.FeishuAppID, FeishuOpenID: lark, Username: name}, true
 }
 
-func (s *Server) staffFailure(w http.ResponseWriter, r *http.Request, reason, message string) {
+func (s *Server) staffFailure(w http.ResponseWriter, r *http.Request, next, reason, message string) {
 	s.auditAs(r, nil, auditLoginFailed, "", map[string]any{"via": "casdoor", "reason": reason})
-	loginError(w, r, message)
+	staffSetupError(w, r, next, message)
 }
 
 func (s *Server) finishStaffLogin(w http.ResponseWriter, r *http.Request, cfg *oidc.Config, claims oidc.Claims, next string) {
 	staff := s.opts.Casdoor
 	id, ok := staff.identity(claims)
 	if !ok {
-		s.staffFailure(w, r, "staff_identity", "请使用已绑定本企业飞书的员工账号登录")
+		s.staffFailure(w, r, next, "staff_identity", "请使用已绑定本企业飞书的员工账号登录")
 		return
 	}
 	ctx, cancel := context.WithTimeout(r.Context(), 12*time.Second)
@@ -129,11 +129,11 @@ func (s *Server) finishStaffLogin(w http.ResponseWriter, r *http.Request, cfg *o
 	client := feishu.NewClient("", staff.FeishuAppID, staff.FeishuAppSecret, s.oidcHTTP().HTTP)
 	emp, err := client.LookupActiveEmployee(ctx, id.FeishuOpenID)
 	if errors.Is(err, feishu.ErrEmployeeDenied) {
-		s.staffFailure(w, r, "directory_denied", "未能确认飞书在职状态或部门，请联系管理员核对通讯录授权")
+		s.staffFailure(w, r, next, "directory_denied", "未能确认飞书在职状态或部门，请联系管理员核对通讯录授权")
 		return
 	}
 	if err != nil {
-		s.staffFailure(w, r, "directory_unavailable", "飞书通讯录暂时不可用，请稍后再试")
+		s.staffFailure(w, r, next, "directory_unavailable", "飞书通讯录暂时不可用，请稍后再试")
 		return
 	}
 	id.DisplayName = emp.Name
@@ -145,11 +145,11 @@ func (s *Server) finishStaffLogin(w http.ResponseWriter, r *http.Request, cfg *o
 	u, created, err := s.store.ProvisionCasdoor(r.Context(), id, cfg.AutoCreate)
 	switch {
 	case errors.Is(err, store.ErrNotFound):
-		s.staffFailure(w, r, "not_provisioned", "尚未开通员工账号，请联系管理员")
+		s.staffFailure(w, r, next, "not_provisioned", "尚未开通员工账号，请联系管理员")
 	case errors.Is(err, store.ErrConflict):
-		s.staffFailure(w, r, "identity_conflict", "员工账号已停用或身份存在冲突，请联系管理员核实")
+		s.staffFailure(w, r, next, "identity_conflict", "员工账号已停用或身份存在冲突，请联系管理员核实")
 	case err != nil:
-		s.staffFailure(w, r, "provision_failed", "开通员工账号失败，请稍后再试或联系管理员")
+		s.staffFailure(w, r, next, "provision_failed", "开通员工账号失败，请稍后再试或联系管理员")
 	default:
 		s.issueOIDCSession(w, r, u, created, next, "casdoor")
 	}

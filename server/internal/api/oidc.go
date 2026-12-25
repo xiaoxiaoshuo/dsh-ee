@@ -13,6 +13,7 @@ import (
 	"net"
 	"net/http"
 	"net/url"
+	"regexp"
 	"slices"
 	"strings"
 	"time"
@@ -607,6 +608,20 @@ func safeNext(raw string) string {
 	return "/go"
 }
 
+// Only an employee who is connecting a device can request Casdoor session
+// reuse here. All other destinations keep the usual interactive sign-in.
+var staffSetupPage = regexp.MustCompile(`^/(get-started|device(\?code=[A-Za-z0-9]{4}-?[A-Za-z0-9]{4})?)$`)
+
+func staffSetupError(w http.ResponseWriter, r *http.Request, next, message string) {
+	if !staffSetupPage.MatchString(next) {
+		loginError(w, r, message)
+		return
+	}
+	// Return to the explicit sign-in option. Never retry silent login in a loop.
+	q := url.Values{"next": {next}, "reauth": {"1"}, "oidc_error": {message}}
+	http.Redirect(w, r, "/login?"+q.Encode(), http.StatusFound)
+}
+
 // loginError 回到登录页并带上原因（登录页显示）。
 func loginError(w http.ResponseWriter, r *http.Request, msg string) {
 	http.Redirect(w, r, "/login?oidc_error="+url.QueryEscape(msg), http.StatusFound)
@@ -649,6 +664,7 @@ func (s *Server) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 20*time.Second)
 	defer cancel()
 	state, nonce, verifier := randString(24), randString(24), randString(48)
+	next := safeNext(r.URL.Query().Get("next"))
 	var authURL string
 	if cfg.Preset == dingtalk.Preset {
 		authURL = s.dingTalkClient(cfg).AuthCodeURL(s.oidcRedirect(r), state, cfg.DingTalkCorpID)
@@ -660,8 +676,22 @@ func (s *Server) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		authURL = oidc.AuthCodeURL(p, cfg, s.oidcRedirect(r), state, nonce, verifier)
+		if s.opts.Casdoor != nil && slot == oidcSettingsKey && bindUser == 0 &&
+			r.URL.Query().Get("use_session") == "1" && staffSetupPage.MatchString(next) {
+			target, err := url.Parse(authURL)
+			if err != nil {
+				staffSetupError(w, r, next, "企业统一登录暂时不可用，请稍后再试")
+				return
+			}
+			query := target.Query()
+			query.Set("prompt", "none")
+			target.RawQuery = query.Encode()
+			authURL = target.String()
+			w.Header().Set("Cache-Control", "no-store")
+			w.Header().Set("Referrer-Policy", "no-referrer")
+		}
 	}
-	if err := s.putOIDCState(r.Context(), state, oidcPending{nonce: nonce, verifier: verifier, next: safeNext(r.URL.Query().Get("next")), dingTalkTarget: dingTalkLoginTarget(cfg), slot: slot, bindUser: bindUser}, oidcStateTTL); err != nil {
+	if err := s.putOIDCState(r.Context(), state, oidcPending{nonce: nonce, verifier: verifier, next: next, dingTalkTarget: dingTalkLoginTarget(cfg), slot: slot, bindUser: bindUser}, oidcStateTTL); err != nil {
 		// 状态落不了库就无法完成登录：不回退到进程内存，按暂时不可用处理。
 		s.log.Warn("保存 OIDC 登录状态失败", "err", err)
 		loginError(w, r, "企业统一登录暂时不可用，请稍后再试或联系管理员")
@@ -676,7 +706,7 @@ func (s *Server) handleOIDCStart(w http.ResponseWriter, r *http.Request) {
 func (s *Server) handleOIDCCallback(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	http.SetCookie(w, &http.Cookie{Name: oidcStateCookie, Value: "", Path: "/api/auth/oidc", MaxAge: -1, HttpOnly: true, Secure: s.opts.CookieSecure, SameSite: http.SameSiteLaxMode})
-	if e := q.Get("error"); e != "" {
+	if e := q.Get("error"); e != "" && s.opts.Casdoor == nil {
 		loginError(w, r, "企业统一登录没有完成："+truncate(strings.TrimSpace(e+" "+q.Get("error_description")), 200))
 		return
 	}
@@ -695,6 +725,11 @@ func (s *Server) handleOIDCCallback(w http.ResponseWriter, r *http.Request) {
 		// 数据库不可用或主密钥不匹配：不能继续登录，也不能回退到进程内存。
 		s.log.Warn("读取 OIDC 登录状态失败", "err", err)
 		loginError(w, r, "企业统一登录暂时不可用，请稍后再试或联系管理员")
+		return
+	}
+	if s.opts.Casdoor != nil && q.Get("error") != "" {
+		// Only trust the return page in a validated, single-use state.
+		staffSetupError(w, r, pending.next, "未能使用已有的 Casdoor 员工会话，请使用企业账号重新登录")
 		return
 	}
 	cfg, ok := s.oidcSlot(r.Context(), pending.slot)
@@ -738,7 +773,7 @@ func (s *Server) handleOIDCCallback(w http.ResponseWriter, r *http.Request) {
 		signed.UserinfoURL = ""
 		claims, exchangeErr := cl.Exchange(ctx, &signed, cfg, s.oidcRedirect(r), q.Get("code"), pending.verifier, pending.nonce)
 		if exchangeErr != nil {
-			s.staffFailure(w, r, "exchange", "统一登录验证失败，请重新登录或联系管理员")
+			s.staffFailure(w, r, pending.next, "exchange", "统一登录验证失败，请重新登录或联系管理员")
 			return
 		}
 		s.finishStaffLogin(w, r.WithContext(ctx), cfg, claims, pending.next)

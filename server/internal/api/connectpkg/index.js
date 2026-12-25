@@ -464,6 +464,17 @@ var zh = {
     enterpriseApps: "企业应用"
   },
   // commands.ts：/ee-login /ee-status /ee-logout 的对话文案与命令描述
+  deviceLogin: {
+    noAllowance: "企业登录已成功。此账号尚未分配模型额度，请联系管理员分配后再发送对话。",
+    code: "设备确认码",
+    until: "{{time}} 前有效",
+    hint: "在当前浏览器打开企业工作台，核对账号、电脑和确认码后授权。请勿把确认码发给他人。",
+    open: "在此浏览器确认",
+    denied: "已拒绝。需要接入时可重新登录。",
+    expired: "确认码已过期，请重新登录。",
+    failed: "未能完成设备登录，请检查网络后重试。",
+    attachFailed: "网页接入码未关联。请打开 {{url}} 核对当前设备确认码 {{code}}，确认后返回 DSH。"
+  },
   commands: {
     pending: "请在浏览器确认，确认码 {{code}}，链接 {{url}}",
     starting: "正在发起企业登录，请稍候…",
@@ -1096,6 +1107,17 @@ var en = {
     enterpriseApps: "Enterprise apps"
   },
   // commands.ts：/ee-login /ee-status /ee-logout 的对话文案与命令描述
+  deviceLogin: {
+    noAllowance: "Signed in to your company account. Ask an administrator to assign a model allowance before starting a chat.",
+    code: "Device code",
+    until: "Valid until {{time}}",
+    hint: "Open the company site in this browser. Check the account, computer and code before approving. Keep this code private.",
+    open: "Verify in this browser",
+    denied: "Request declined. Sign in again to retry.",
+    expired: "This code expired. Sign in again.",
+    failed: "Device sign-in failed. Check your connection and retry.",
+    attachFailed: "Could not link the setup page. Open {{url}}, check the device code {{code}}, then return to DSH after approval."
+  },
   commands: {
     pending: "Confirm in your browser. Code {{code}}, link {{url}}",
     starting: "Starting enterprise sign-in…",
@@ -1728,6 +1750,17 @@ var es = {
     enterpriseApps: "Aplicaciones de empresa"
   },
   // commands.ts：/ee-login /ee-status /ee-logout 的对话文案与命令描述
+  deviceLogin: {
+    noAllowance: "Has iniciado sesión. Pide al administrador que te asigne una cuota de modelos antes de iniciar un chat.",
+    code: "Código de dispositivo",
+    until: "Válido hasta las {{time}}",
+    hint: "Abre el portal en este navegador. Comprueba la cuenta, el equipo y el código antes de autorizar. No compartas el código.",
+    open: "Confirmar en este navegador",
+    denied: "Solicitud rechazada. Vuelve a iniciar sesión para reintentar.",
+    expired: "El código ha caducado. Vuelve a iniciar sesión.",
+    failed: "No se pudo iniciar sesión. Comprueba la conexión e inténtalo de nuevo.",
+    attachFailed: "No se pudo vincular la página de configuración. Abre {{url}}, comprueba el código {{code}} y vuelve a DSH tras autorizar."
+  },
   commands: {
     pending: "Confirma en el navegador. Código de confirmación {{code}}, enlace {{url}}",
     starting: "Iniciando sesión de empresa…",
@@ -2360,6 +2393,17 @@ var pt = {
     enterpriseApps: "Aplicativos da empresa"
   },
   // commands.ts: textos de conversa e descrições dos comandos /ee-login /ee-status /ee-logout
+  deviceLogin: {
+    noAllowance: "Você entrou na conta corporativa. Peça ao administrador uma cota de modelos antes de iniciar uma conversa.",
+    code: "Código do dispositivo",
+    until: "Válido até {{time}}",
+    hint: "Abra o portal neste navegador. Confira a conta, o computador e o código antes de autorizar. Não compartilhe o código.",
+    open: "Confirmar neste navegador",
+    denied: "Solicitação recusada. Entre novamente para tentar de novo.",
+    expired: "O código expirou. Entre novamente.",
+    failed: "Não foi possível entrar. Verifique a conexão e tente de novo.",
+    attachFailed: "Não foi possível vincular a página de configuração. Abra {{url}}, confira o código {{code}} e volte ao DSH após autorizar."
+  },
   commands: {
     pending: "Confirme no navegador. Código {{code}}, link {{url}}",
     starting: "Iniciando o login da empresa…",
@@ -2992,6 +3036,17 @@ var hi = {
     enterpriseApps: "एंटरप्राइज़ ऐप्स"
   },
   // commands.ts: chat messages and command descriptions for /ee-login /ee-status /ee-logout
+  deviceLogin: {
+    noAllowance: "आपने कंपनी खाते में साइन इन कर लिया है। चैट करने से पहले व्यवस्थापक से मॉडल कोटा देने के लिए कहें।",
+    code: "डिवाइस कोड",
+    until: "{{time}} तक मान्य",
+    hint: "इस ब्राउज़र में कंपनी का पोर्टल खोलें। अनुमति देने से पहले खाता, कंप्यूटर और कोड जाँचें। कोड साझा न करें।",
+    open: "इसी ब्राउज़र में पुष्टि करें",
+    denied: "अनुरोध अस्वीकार हुआ। फिर से साइन इन करें।",
+    expired: "कोड की समय सीमा खत्म हो गई। फिर से साइन इन करें।",
+    failed: "साइन इन नहीं हुआ। कनेक्शन जाँचकर फिर कोशिश करें।",
+    attachFailed: "सेटअप पेज लिंक नहीं हुआ। {{url}} खोलें, कोड {{code}} जाँचें और अनुमति देने के बाद DSH पर लौटें।"
+  },
   commands: {
     pending: "कृपया ब्राउज़र में पुष्टि करें, पुष्टि कोड {{code}}, लिंक {{url}}",
     starting: "एंटरप्राइज़ साइन इन शुरू हो रहा है, कृपया प्रतीक्षा करें…",
@@ -4300,6 +4355,11 @@ import { randomUUID } from "node:crypto";
 // src/device.ts
 import { execFile } from "node:child_process";
 import os2 from "node:os";
+function deviceName(host = os2.hostname(), label = process.env.DSH_EE_DEVICE_LABEL ?? "") {
+  const suffix = Array.from(label.trim().replace(/\s+/g, " ")).slice(0, 24).join("");
+  if (!suffix || !/^[\p{L}\p{N} ._-]+$/u.test(suffix)) return host;
+  return Array.from(host).slice(0, 100).join("") + " · " + suffix;
+}
 var DeviceFlow = class {
   constructor(config, fetchImpl = fetch) {
     this.config = config;
@@ -4313,13 +4373,24 @@ var DeviceFlow = class {
       method: "POST",
       headers: { "content-type": "application/json" },
       signal: AbortSignal.timeout(3e4),
-      body: JSON.stringify({ client_name: os2.hostname(), client_os: `${process.platform} ${os2.release()}`, client_version: this.config.version, ...setupCode ? { setup_code: setupCode } : {} })
+      body: JSON.stringify({ client_name: deviceName(), client_os: `${process.platform} ${os2.release()}`, client_version: this.config.version, ...setupCode ? { setup_code: setupCode } : {} })
     });
     if (!response.ok) {
       const body = await response.json().catch(() => null);
       throw new Error(body?.error ? t("device.startFailed", { error: body.error }) : t("device.startHttpFailed", { status: response.status }));
     }
     return response.json();
+  }
+  /** Link the same pending request without issuing another code or changing the poll interval. */
+  async attach(deviceCode, setupCode) {
+    const response = await this.fetchImpl(`${this.config.base}/api/device/setup/attach`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ device_code: deviceCode, setup_code: setupCode }),
+      redirect: "error",
+      signal: AbortSignal.timeout(1e4)
+    });
+    return response.status === 204;
   }
   async wait(deviceCode, intervalSeconds = 5, timeoutMs = 6e5, signal) {
     const deadline = Date.now() + timeoutMs;
@@ -4363,6 +4434,17 @@ function openBrowser(url) {
   });
 }
 
+// src/device-login.ts
+function confirmation(base, code, ttl = 600) {
+  const origin = new URL(base);
+  if (!/^https?:$/.test(origin.protocol) || origin.username || origin.password || origin.search || origin.hash || !/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code) || !Number.isFinite(ttl) || ttl <= 0) {
+    throw new Error(t("client.loginStartFailed"));
+  }
+  origin.pathname = origin.pathname.replace(/\/+$/, "") + "/device";
+  origin.searchParams.set("code", code);
+  return { state: "pending", code, url: origin.href, expiresAt: Date.now() + ttl * 1e3 };
+}
+
 // src/commands.ts
 function parseSetupCode(rawInput) {
   const code = String(rawInput ?? "").trim().toUpperCase();
@@ -4371,8 +4453,15 @@ function parseSetupCode(rawInput) {
 function registerCommands(ctx, config, tokens, onLogin = async () => {
 }, onLogout = () => {
 }) {
-  const flow = new DeviceFlow(config);
   let pending = null;
+  let outcome;
+  const loginView = () => pending ? pending.base === config.base ? pending.view : void 0 : outcome;
+  const cancel = () => {
+    pending?.abort.abort();
+    pending = null;
+    outcome = void 0;
+  };
+  ctx.effect?.(() => cancel);
   let starting = false;
   let signingOut = false;
   let session;
@@ -4419,35 +4508,63 @@ function registerCommands(ctx, config, tokens, onLogin = async () => {
       signingOut = false;
     }
   };
-  const login = async (rawInput) => {
+  const login = async (rawInput, fromCommand = false) => {
     if (signingOut) return { kind: "error", text: t("accountMenu.pending") };
-    if (pending) return { kind: "success", text: t("commands.pending", { code: pending.code, url: pending.url }) };
-    if (starting) return { kind: "success", text: t("commands.starting") };
     const setupCode = parseSetupCode(rawInput);
     if (String(rawInput ?? "").trim() && !setupCode) return { kind: "error", text: t("commands.badSetupCode") };
+    if (starting) return { kind: "success", text: t("commands.starting") };
+    if (pending && (pending.base !== config.base || pending.view.expiresAt <= Date.now())) cancel();
+    if (pending) {
+      const request2 = pending;
+      const { code: code2, url: url2 } = request2.view;
+      if (setupCode && request2.setup !== setupCode.replace("-", "")) {
+        starting = true;
+        try {
+          const ok = await request2.flow.attach(request2.secret, setupCode).catch(() => false);
+          if (pending !== request2 || request2.base !== config.base) return changed();
+          if (!ok) return { kind: "error", text: t("deviceLogin.attachFailed", { code: code2, url: url2 }) };
+          request2.setup = setupCode.replace("-", "");
+        } finally {
+          starting = false;
+        }
+      }
+      return { kind: "success", text: t(setupCode ? "commands.setupConfirm" : "commands.pending", { code: code2, url: url2 }) };
+    }
     starting = true;
+    outcome = void 0;
+    const base = config.base;
+    const flow = new DeviceFlow({ ...config });
     let started;
     try {
       started = await flow.start(setupCode);
+    } catch (error) {
+      if (base === config.base) outcome = { state: "failed" };
+      throw error;
     } finally {
       starting = false;
     }
-    const url = started.verification_uri_complete;
-    if (!setupCode) openBrowser(url);
-    const task = (async () => {
+    if (base !== config.base) return changed();
+    const view = confirmation(base, started.user_code, started.expires_in);
+    const { code, url } = view;
+    const request = { view, base, setup: setupCode.replace("-", ""), flow, secret: started.device_code, abort: new AbortController() };
+    pending = request;
+    if (fromCommand && !setupCode) openBrowser(url);
+    void (async () => {
       try {
-        const result = await flow.wait(started.device_code, started.interval);
+        const result = await flow.wait(request.secret, started.interval, view.expiresAt - Date.now(), request.abort.signal);
+        if (pending !== request || base !== config.base) return;
         await tokens.set(result.access_token);
         await tokens.syncNpmrc(result.access_token);
         await onLogin().catch(() => void 0);
+      } catch (error) {
+        if (pending !== request || base !== config.base) return;
+        const message = error instanceof Error ? error.message : "";
+        outcome = { state: message === "access_denied" ? "denied" : message === "expired_token" || view.expiresAt <= Date.now() ? "expired" : "failed" };
       } finally {
-        pending = null;
+        if (pending === request) pending = null;
       }
     })();
-    pending = { code: started.user_code, url, task };
-    void task.catch(() => void 0);
-    if (setupCode) return { kind: "success", text: t("commands.setupConfirm", { code: started.user_code, url }) };
-    return { kind: "success", text: t("commands.pending", { code: started.user_code, url }) };
+    return { kind: "success", text: t(setupCode ? "commands.setupConfirm" : "commands.pending", { code, url }) };
   };
   const commands = ctx.get("commands");
   if (commands) {
@@ -4459,7 +4576,7 @@ function registerCommands(ctx, config, tokens, onLogin = async () => {
       name: "ee-login",
       description: t("commands.loginDescription"),
       input: { hint: t("commands.setupCodeHint") },
-      handler: (invocation) => login(invocation?.rawInput)
+      handler: (invocation) => login(invocation?.rawInput, true)
     });
     register({
       name: "ee-status",
@@ -4489,7 +4606,7 @@ function registerCommands(ctx, config, tokens, onLogin = async () => {
       handler: () => logout()
     });
   }
-  return { login, logout, sessionId };
+  return { login, loginView, logout, sessionId };
 }
 
 // src/plugins.ts
@@ -9725,17 +9842,17 @@ function apply(ctx, input) {
       }),
       readOverview: async () => {
         const session = await commands.sessionId();
-        const signedOut = { failure: overviewFailure(config, new Error("HTTP 401")) };
+        const signedOut = { failure: overviewFailure(config, new Error("HTTP 401")), loginView: commands.loginView() };
         if (!session) return signedOut;
         try {
           const data = await readEnterpriseOverview(config, http, bridge, desktopUpdate);
           if (await commands.sessionId() !== session) return signedOut;
           return { ...data, logout_session: session };
         } catch (error) {
-          return { failure: overviewFailure(config, error) };
+          return { failure: overviewFailure(config, error), loginView: commands.loginView() };
         }
       },
-      login: () => commands.login(),
+      login: async () => ({ ...await commands.login(), loginView: commands.loginView() }),
       logout: (sessionId) => commands.logout(sessionId),
       doctor: () => runLocalDoctor(ctx, config, tokens, http, bridge, appBindings, mirrors, desktopUpdate),
       serverSettings: async () => server.read(),

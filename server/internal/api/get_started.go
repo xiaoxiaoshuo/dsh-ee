@@ -245,13 +245,14 @@ func (s *Server) handleSetupCodeStatus(w http.ResponseWriter, r *http.Request) {
 		case err != nil && !notFound(err):
 			s.internalErr(w, r, err)
 			return
-		case err == nil && (d.Status != "pending" || d.ExpiresAt.After(time.Now())):
+		case err == nil && (d.UserID == nil || *d.UserID == sc.UserID) && (d.Status != "pending" || d.ExpiresAt.After(time.Now())):
 			// 已过期且没处理的登录当作还没开始，用户再输一次 /ee-login 即可
 			resp["user_code"] = store.FormatUserCode(d.UserCode)
 			resp["client_name"], resp["client_os"], resp["client_ip"] = d.ClientName, d.ClientOS, d.ClientIP
 			switch d.Status {
 			case "pending":
 				resp["stage"] = "pending"
+				resp["replace_existing"] = s.replacesDevice(r, d.ClientName)
 			case "approved":
 				resp["stage"] = "approved"
 			case "consumed":

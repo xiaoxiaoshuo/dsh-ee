@@ -1,30 +1,30 @@
 import { CircleCheck, CircleSlash } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import { api, formatTime } from "../lib/api";
 import { useAction, useApi } from "../lib/use-api";
 import { ErrorNote, LoadState } from "../components/api-ui";
 import { useStore } from "../lib/store";
+import { useAuth } from "../lib/auth";
 import { Badge, Button, Card, Field, inputCls, PageHeader, Notice, Empty } from "../components/ui";
 
 export default function DevicePage() {
-  const { t } = useTranslation();
-  const [params, setParams] = useSearchParams();
+  const [params] = useSearchParams();
   const code = params.get("code") ?? "";
+  // Never reuse the previously rendered device or approval after a URL change.
+  return <DeviceRequest key={code} code={code} />;
+}
+
+function DeviceRequest({ code }: { code: string }) {
+  const { t } = useTranslation();
+  const { user } = useAuth();
+  const [, setParams] = useSearchParams();
   const { data, error, loading, reload } = useApi(() => (code ? api.deviceInfo(code) : Promise.resolve(null)));
   const { busy, run } = useAction();
   const { notify } = useStore();
   const [manual, setManual] = useState("");
   const [done, setDone] = useState<"approved" | "denied" | null>(null);
-  const initial = useRef(true);
-  useEffect(() => {
-    if (initial.current) {
-      initial.current = false;
-      return;
-    }
-    reload();
-  }, [code, reload]);
 
   const decide = async (approve: boolean) => {
     const r = await run(() => api.approveDevice(code, approve));
@@ -41,6 +41,13 @@ export default function DevicePage() {
   return (
     <div className="mx-auto max-w-2xl py-8">
       <PageHeader title={t("device.title")} desc={t("device.desc")} />
+      <p className="mb-4 text-sm text-neutral-700">
+        {t("device.currentAccount")} <strong>{user?.display_name || user?.username}</strong>
+        {user?.display_name && user.display_name !== user.username && <span> ({user.username})</span>}
+      </p>
+      {done === "approved" && user?.monthly_token_limit === 0 && (
+        <Notice tone="warn">{t("getStarted.noAllowance")}</Notice>
+      )}
       {done ? (
         <Card>
           <Empty icon={done === "approved" ? CircleCheck : CircleSlash} title={<Badge tone={done === "approved" ? "green" : "amber"}>{t(`device.${done}`)}</Badge>}>
@@ -68,7 +75,7 @@ export default function DevicePage() {
                 </div>
               )}
             </LoadState>
-            {!code && (
+            {(!code || (!loading && error)) && (
               <form onSubmit={submit} className="space-y-4">
                 <Field label={t("device.inputCode")} hint={t("device.inputHint")}><input className={inputCls} required value={manual} onChange={(e) => setManual(e.target.value)} placeholder="KQ7M-4XPD" /></Field>
                 <Button type="submit">{t("device.continue")}</Button>

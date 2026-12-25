@@ -68,6 +68,17 @@ const zh = {
     enterpriseApps: "企业应用",
   },
   // commands.ts：/ee-login /ee-status /ee-logout 的对话文案与命令描述
+  deviceLogin: {
+    noAllowance: "企业登录已成功。此账号尚未分配模型额度，请联系管理员分配后再发送对话。",
+    code: "设备确认码",
+    until: "{{time}} 前有效",
+    hint: "在当前浏览器打开企业工作台，核对账号、电脑和确认码后授权。请勿把确认码发给他人。",
+    open: "在此浏览器确认",
+    denied: "已拒绝。需要接入时可重新登录。",
+    expired: "确认码已过期，请重新登录。",
+    failed: "未能完成设备登录，请检查网络后重试。",
+    attachFailed: "网页接入码未关联。请打开 {{url}} 核对当前设备确认码 {{code}}，确认后返回 DSH。",
+  },
   commands: {
     pending: "请在浏览器确认，确认码 {{code}}，链接 {{url}}",
     starting: "正在发起企业登录，请稍候…",

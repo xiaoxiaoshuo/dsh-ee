@@ -71,6 +71,17 @@ const en = {
     enterpriseApps: "Enterprise apps",
   },
   // commands.ts：/ee-login /ee-status /ee-logout 的对话文案与命令描述
+  deviceLogin: {
+    noAllowance: "Signed in to your company account. Ask an administrator to assign a model allowance before starting a chat.",
+    code: "Device code",
+    until: "Valid until {{time}}",
+    hint: "Open the company site in this browser. Check the account, computer and code before approving. Keep this code private.",
+    open: "Verify in this browser",
+    denied: "Request declined. Sign in again to retry.",
+    expired: "This code expired. Sign in again.",
+    failed: "Device sign-in failed. Check your connection and retry.",
+    attachFailed: "Could not link the setup page. Open {{url}}, check the device code {{code}}, then return to DSH after approval.",
+  },
   commands: {
     pending: "Confirm in your browser. Code {{code}}, link {{url}}",
     starting: "Starting enterprise sign-in…",

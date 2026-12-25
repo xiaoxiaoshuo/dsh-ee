@@ -190,6 +190,7 @@ var agentExcluded = map[string]string{
 	"POST /api/auth/refresh":                    "刷新令牌由客户端 SDK 自己轮换；换出来的令牌不进模型上下文",
 	"POST /api/auth/password":                   "凭据只在网页上由本人操作",
 	"POST /api/device/code":                     "设备登录协议入口",
+	"POST /api/device/setup/attach":             "持有设备密钥的客户端关联网页接入码，仍须员工确认",
 	"POST /api/device/token":                    "设备登录协议入口",
 	"GET /api/device/{user_code}":               "授权必须由人在浏览器完成",
 	"POST /api/device/{user_code}":              "授权必须由人在浏览器完成，Agent 不能替自己授权",

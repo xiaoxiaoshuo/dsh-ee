@@ -178,6 +178,7 @@ func (s *Server) routes() []route {
 		// 个人界面偏好（语言）：员工本人在网页上切换，见 preferences.go
 		usr("PUT /api/me/preferences", s.handlePutMyPreferences),
 		pub("POST /api/device/code", s.handleDeviceCode),
+		pub("POST /api/device/setup/attach", s.handleAttachDeviceSetup),
 		pub("POST /api/device/token", s.handleDeviceToken),
 		usr("GET /api/device/{user_code}", s.handleDeviceInfo),
 		usr("POST /api/device/{user_code}", s.handleDeviceApprove),

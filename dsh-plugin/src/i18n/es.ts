@@ -76,6 +76,17 @@ const es: DeepPartial<Messages<typeof zh>> = {
     enterpriseApps: "Aplicaciones de empresa",
   },
   // commands.ts：/ee-login /ee-status /ee-logout 的对话文案与命令描述
+  deviceLogin: {
+    noAllowance: "Has iniciado sesión. Pide al administrador que te asigne una cuota de modelos antes de iniciar un chat.",
+    code: "Código de dispositivo",
+    until: "Válido hasta las {{time}}",
+    hint: "Abre el portal en este navegador. Comprueba la cuenta, el equipo y el código antes de autorizar. No compartas el código.",
+    open: "Confirmar en este navegador",
+    denied: "Solicitud rechazada. Vuelve a iniciar sesión para reintentar.",
+    expired: "El código ha caducado. Vuelve a iniciar sesión.",
+    failed: "No se pudo iniciar sesión. Comprueba la conexión e inténtalo de nuevo.",
+    attachFailed: "No se pudo vincular la página de configuración. Abre {{url}}, comprueba el código {{code}} y vuelve a DSH tras autorizar.",
+  },
   commands: {
     pending: "Confirma en el navegador. Código de confirmación {{code}}, enlace {{url}}",
     starting: "Iniciando sesión de empresa…",

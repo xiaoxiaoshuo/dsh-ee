@@ -3,12 +3,21 @@ import os from "node:os";
 import { t } from "./i18n/index.js";
 import type { PluginConfig } from "./dsh.js";
 
+/** The server rotates credentials by (employee, client_name). Separate DSH
+ * profiles on one machine may opt in to distinct, recognizable labels. */
+export function deviceName(host = os.hostname(), label = process.env.DSH_EE_DEVICE_LABEL ?? "") {
+  const suffix = Array.from(label.trim().replace(/\s+/g, " ")).slice(0, 24).join("");
+  if (!suffix || !/^[\p{L}\p{N} ._-]+$/u.test(suffix)) return host;
+  return Array.from(host).slice(0, 100).join("") + " · " + suffix;
+}
+
 export interface DeviceStart {
   device_code: string;
   user_code: string;
   verification_uri: string;
   verification_uri_complete: string;
   interval: number;
+  expires_in?: number;
 }
 
 export class DeviceFlow {
@@ -20,13 +29,23 @@ export class DeviceFlow {
       method: "POST",
       headers: { "content-type": "application/json" },
       signal: AbortSignal.timeout(30_000),
-      body: JSON.stringify({ client_name: os.hostname(), client_os: `${process.platform} ${os.release()}`, client_version: this.config.version, ...(setupCode ? { setup_code: setupCode } : {}) }),
+      body: JSON.stringify({ client_name: deviceName(), client_os: `${process.platform} ${os.release()}`, client_version: this.config.version, ...(setupCode ? { setup_code: setupCode } : {}) }),
     });
     if (!response.ok) {
       const body = await response.json().catch(() => null) as { error?: string } | null;
       throw new Error(body?.error ? t("device.startFailed", { error: body.error }) : t("device.startHttpFailed", { status: response.status }));
     }
     return response.json() as Promise<DeviceStart>;
+  }
+
+  /** Link the same pending request without issuing another code or changing the poll interval. */
+  async attach(deviceCode: string, setupCode: string): Promise<boolean> {
+    const response = await this.fetchImpl(`${this.config.base}/api/device/setup/attach`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ device_code: deviceCode, setup_code: setupCode }),
+      redirect: "error", signal: AbortSignal.timeout(10_000),
+    });
+    return response.status === 204;
   }
 
   async wait(deviceCode: string, intervalSeconds = 5, timeoutMs = 600_000, signal?: AbortSignal): Promise<{ access_token: string; scopes: string[]; user: { username: string; department: string }; expires_at: string }> {

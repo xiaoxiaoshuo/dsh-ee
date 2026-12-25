@@ -13,6 +13,13 @@ const data = {
 };
 const actions = { login() {}, refresh() {}, doctor() {} };
 
+test("a zero allowance is distinct from a failed employee login", () => {
+  const usage = { quota: { monthly_token_limit: 0, month_tokens: 0 } };
+  const tree = enterprisePanel(createElement, "示例企业", { data: { ...data, usage }, failed: false }, actions);
+  assert.equal(tree.props["data-dsh-ee-state"], "connected");
+  assert.match(JSON.stringify(tree), /尚未分配模型额度/);
+});
+
 test("企业面板显示账号、有效额度、模型、版本与诊断入口", () => {
   const panel = enterprisePanel(createElement, "示例企业", { data, failed: false }, actions);
   assert.equal(panel.props["data-dsh-ee-state"], "connected");

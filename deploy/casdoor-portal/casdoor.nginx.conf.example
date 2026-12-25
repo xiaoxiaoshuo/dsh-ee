@@ -1,0 +1,21 @@
+# Staff-specific sign-in: reuse a staff session, show the employee form for other orgs.
+location = /staff {
+    add_header Cache-Control "private, no-store" always;
+    return 302 /login/staff?from=%2Fapps&silentSignin=1;
+}
+
+# /apps is the employee entry. Keep all authenticated organizations on the native page.
+location = /apps {
+    add_header Cache-Control "private, no-store" always;
+    if ($cookie_casdoor_session_id = "") {
+        return 302 /login/staff?from=%2Fapps;
+    }
+    proxy_pass http://127.0.0.1:8000;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Connection "";
+    proxy_cache off;
+}

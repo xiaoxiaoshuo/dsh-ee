@@ -10,6 +10,7 @@ import {
   type MenuAction,
 } from "./sidebar-account.js";
 import type { EnterpriseOverview } from "./overview.js";
+import { loginCard, type DeviceLogin } from "./device-login.js";
 
 interface Owner {
   wide: boolean;
@@ -20,7 +21,7 @@ interface Owner {
 interface AccountDeps {
   remote: any;
   unwrapRemote: (result: any) => any;
-  useOverview: () => { data?: EnterpriseOverview; failed: boolean; refresh: () => Promise<void> };
+  useOverview: () => { data?: EnterpriseOverview; failed: boolean; loginView?: DeviceLogin; startLogin: () => Promise<void>; refresh: () => Promise<void> };
   clear: (previous: EnterpriseOverview) => void;
 }
 type Panel =
@@ -80,7 +81,10 @@ export function registerAccountMenu(ctx: any, deps: AccountDeps) {
     const pending = useRef(false);
     const user = sidebarIdentity(account?.me, overview.failed, online);
     const name = user?.name ?? t("accountMenu.account");
-    const detail = user?.detail ?? t(overview.failed ? "accountMenu.signedOut" : "statusView.reading");
+    const verification = overview.loginView;
+    const detail = user?.detail ?? (verification?.state === "pending" && verification.expiresAt > Date.now()
+      ? t("deviceLogin.code") + " " + verification.code
+      : t(overview.failed ? "accountMenu.signedOut" : "statusView.reading"));
     const restore = () => trigger.current?.focus({ preventScroll: true });
     const close = () => {
       if (pending.current) return;
@@ -204,9 +208,7 @@ export function registerAccountMenu(ctx: any, deps: AccountDeps) {
       setBusy(true);
       setPanel({ kind: "login" });
       try {
-        const result = unwrapRemote(await remote.login());
-        if (result?.kind !== "success") throw new Error();
-        void overview.refresh();
+        await overview.startLogin();
       } catch {
         setPanel({ kind: "notice", title: t("accountMenu.login"), text: t("client.loginStartFailed") });
       } finally {
@@ -280,7 +282,9 @@ export function registerAccountMenu(ctx: any, deps: AccountDeps) {
           },
         },
         h("h2", null, title),
-        body
+        panel.kind === "login" && !busy && overview.loginView
+          ? loginCard(h, overview.loginView)
+          : body
           ? h("p", { role: "status" }, body)
           : h(
               "dl",
