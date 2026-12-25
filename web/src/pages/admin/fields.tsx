@@ -68,7 +68,7 @@ export default function AdminFields() {
       {(tab === "fields" || tab === "rules" || tab === "sync") && (
       <LoadState loading={data.loading && !data.data} error={data.error} onRetry={data.reload}>
         {data.data && tab === "fields" && <FieldsTab fields={data.data.fields} reload={data.reload} />}
-        {data.data && tab === "rules" && <RulesTab fields={data.data.fields} rules={data.data.rules} builtins={data.data.builtins} reload={data.reload} />}
+        {data.data && tab === "rules" && <RulesTab fields={data.data.fields} rules={data.data.rules} builtins={data.data.builtins} docBuiltins={data.data.doc_builtins ?? []} reload={data.reload} />}
         {data.data && tab === "sync" && <SyncTab fields={data.data.fields} />}
       </LoadState>
       )}
@@ -118,7 +118,7 @@ function FieldForm({ onDone, onCancel }: { onDone: () => void; onCancel: () => v
   const { t } = useTranslation();
   const { notify } = useStore();
   const { busy, run } = useAction();
-  const [f, setF] = useState<AccessField>({ object: "document", key: "", label: "", type: "select", options: [], access: true });
+  const [f, setF] = useState<AccessField>({ object: "document", key: "", label: "", type: "select", options: [], access: true, sensitive: false });
   const [opts, setOpts] = useState("");
   const withOptions = f.type === "select" || f.type === "tags" || f.type === "level";
   const save = async () => {
@@ -158,6 +158,9 @@ function FieldForm({ onDone, onCancel }: { onDone: () => void; onCancel: () => v
         <div className="sm:col-span-2">
           <ToggleRow label={t("fieldsAdmin.access")} desc={t("fieldsAdmin.accessHint")} checked={f.access} onChange={(v) => setF({ ...f, access: v })} />
         </div>
+        <div className="sm:col-span-2">
+          <ToggleRow label={t("fieldsAdmin.sensitive")} desc={t("fieldsAdmin.sensitiveHint")} checked={!!f.sensitive} onChange={(v) => setF({ ...f, sensitive: v })} />
+        </div>
       </div>
       <div className="mt-4 flex justify-end gap-2">
         <Button variant="secondary" onClick={onCancel}>
@@ -179,8 +182,9 @@ function FieldRow({ f, reload }: { f: FieldItem; reload: () => void }) {
   const [editing, setEditing] = useState(false);
   const [label, setLabel] = useState(f.label);
   const [opts, setOpts] = useState((f.options ?? []).join("\n"));
+  const [sensitive, setSensitive] = useState(!!f.sensitive);
   const withOptions = f.type === "select" || f.type === "tags" || f.type === "level";
-  const patch = async (p: { label?: string; options?: string[]; access?: boolean }) => {
+  const patch = async (p: { label?: string; options?: string[]; access?: boolean; sensitive?: boolean }) => {
     const r = await run(() => extApi.patchField(f.id!, p));
     notify(r.ok ? t("fieldsAdmin.saved") : r.error);
     if (r.ok) {
@@ -195,6 +199,7 @@ function FieldRow({ f, reload }: { f: FieldItem; reload: () => void }) {
         <span className="font-mono text-xs text-neutral-500">{f.key}</span>
         <Badge>{t(`fieldsAdmin.type.${f.type}`)}</Badge>
         {f.access && <Badge tone="amber">{t("objectFields.accessBadge")}</Badge>}
+        {f.sensitive && <Badge tone="red">{t("objectFields.sensitiveBadge")}</Badge>}
         {f.source && <Badge tone="brand">{t("fieldsAdmin.source", { source: f.source })}</Badge>}
         <span className="ml-auto flex items-center gap-2">
           <Toggle checked={f.access} disabled={busy} onChange={(v) => void patch({ access: v })} />
@@ -232,8 +237,11 @@ function FieldRow({ f, reload }: { f: FieldItem; reload: () => void }) {
               <textarea className={textareaCls} rows={4} value={opts} onChange={(e) => setOpts(e.target.value)} />
             </Field>
           )}
+          <div className="sm:col-span-2">
+            <ToggleRow label={t("fieldsAdmin.sensitive")} desc={t("fieldsAdmin.sensitiveHint")} checked={sensitive} onChange={setSensitive} />
+          </div>
           <div className="flex gap-2 sm:col-span-2">
-            <Button size="sm" disabled={busy} onClick={() => void patch({ label: label.trim(), ...(withOptions ? { options: lines(opts) } : {}) })}>
+            <Button size="sm" disabled={busy} onClick={() => void patch({ label: label.trim(), sensitive, ...(withOptions ? { options: lines(opts) } : {}) })}>
               {t("common.save")}
             </Button>
             <Button size="sm" variant="secondary" onClick={() => setEditing(false)}>
@@ -250,7 +258,7 @@ function FieldRow({ f, reload }: { f: FieldItem; reload: () => void }) {
 
 const emptyRule: AccessRule = { name: "", enabled: true, op: "level_gte", user_field: "", doc_field: "", missing: "deny", kbases: [] };
 
-function RulesTab({ fields, rules, builtins, reload }: { fields: FieldItem[]; rules: AccessRule[]; builtins: string[]; reload: () => void }) {
+function RulesTab({ fields, rules, builtins, docBuiltins, reload }: { fields: FieldItem[]; rules: AccessRule[]; builtins: string[]; docBuiltins: string[]; reload: () => void }) {
   const { t } = useTranslation();
   const [editing, setEditing] = useState<AccessRule | null>(null);
   return (
@@ -260,7 +268,7 @@ function RulesTab({ fields, rules, builtins, reload }: { fields: FieldItem[]; ru
           <Plus size={14} /> {t("fieldsAdmin.newRule")}
         </Button>
       </div>
-      {editing && !editing.id && <RuleForm rule={editing} fields={fields} builtins={builtins} onDone={() => { setEditing(null); reload(); }} onCancel={() => setEditing(null)} />}
+      {editing && !editing.id && <RuleForm rule={editing} fields={fields} builtins={builtins} docBuiltins={docBuiltins} onDone={() => { setEditing(null); reload(); }} onCancel={() => setEditing(null)} />}
       <Card>
         {rules.length === 0 ? (
           <p className="p-5 text-sm text-neutral-500">{t("fieldsAdmin.noRules")}</p>
@@ -269,7 +277,7 @@ function RulesTab({ fields, rules, builtins, reload }: { fields: FieldItem[]; ru
             {rules.map((r) =>
               editing?.id === r.id ? (
                 <li key={r.id} className="p-3">
-                  <RuleForm rule={r} fields={fields} builtins={builtins} onDone={() => { setEditing(null); reload(); }} onCancel={() => setEditing(null)} />
+                  <RuleForm rule={r} fields={fields} builtins={builtins} docBuiltins={docBuiltins} onDone={() => { setEditing(null); reload(); }} onCancel={() => setEditing(null)} />
                 </li>
               ) : (
                 <RuleRow key={r.id} r={r} fields={fields} onEdit={() => setEditing({ ...r })} reload={reload} />
@@ -337,7 +345,7 @@ function RuleRow({ r, fields, onEdit, reload }: { r: AccessRule; fields: FieldIt
   );
 }
 
-function RuleForm({ rule, fields, builtins, onDone, onCancel }: { rule: AccessRule; fields: FieldItem[]; builtins: string[]; onDone: () => void; onCancel: () => void }) {
+function RuleForm({ rule, fields, builtins, docBuiltins, onDone, onCancel }: { rule: AccessRule; fields: FieldItem[]; builtins: string[]; docBuiltins: string[]; onDone: () => void; onCancel: () => void }) {
   const { t } = useTranslation();
   const { notify } = useStore();
   const { busy, run } = useAction();
@@ -394,12 +402,17 @@ function RuleForm({ rule, fields, builtins, onDone, onCancel }: { rule: AccessRu
             ))}
           </select>
         </Field>
-        <Field label={t("fieldsAdmin.docField")}>
+        <Field label={t("fieldsAdmin.docField")} hint={r.doc_field === "@folder" ? t("fieldsAdmin.docFolderHint") : undefined}>
           <select className={inputCls} value={r.doc_field} onChange={(e) => setR({ ...r, doc_field: e.target.value })}>
             <option value="">—</option>
             {docFields.map((f) => (
               <option key={f.key} value={f.key}>
                 {f.label}
+              </option>
+            ))}
+            {docBuiltins.map((b) => (
+              <option key={b} value={b}>
+                {t(`fieldsAdmin.builtin.${b}` as never)}
               </option>
             ))}
           </select>

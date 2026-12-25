@@ -91,7 +91,7 @@ async function fakeFeishu() {
       }
       if (url.pathname.startsWith("/open-apis/")) {
         if (req.headers.authorization !== "Bearer tenant-chat") return json(401, { error: "unauthorized" });
-        if (url.pathname.includes("/departments/parentchildren")) return json(200, { code: 0, data: { items: [{ open_department_id: "dep-rd", name: "研发部" }], has_more: false } });
+        if ((url.pathname.includes("/departments/") && url.pathname.endsWith("/children"))) return json(200, { code: 0, data: { items: [{ open_department_id: "dep-rd", name: "研发部" }], has_more: false } });
         if (url.pathname.includes("/users/find_by_department")) return json(200, { code: 0, data: { items: [profile], has_more: false } });
         const match = url.pathname.match(/^\/open-apis\/im\/v1\/messages\/([^/]+)\/reply$/);
         if (match && req.method === "POST") {

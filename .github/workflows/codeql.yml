@@ -8,8 +8,10 @@ on:
   schedule:
     # 每周日 03:00 Asia/Shanghai（UTC 19:00 周日）
     - cron: "0 19 * * 0"
+  # 纯文档改动不需要重新扫描；每周的定时任务兜底
   push:
     branches: [main]
+    paths-ignore: ["docs/**", "promo/**", "**/*.md", "**/*.png", "**/*.jpg", "**/*.gif"]
 
 permissions:
   contents: read
@@ -18,7 +20,8 @@ permissions:
 
 concurrency:
   group: codeql-${{ github.ref }}
-  cancel-in-progress: false
+  # 连续合并时只扫最新一次即可
+  cancel-in-progress: true
 
 jobs:
   analyze:
@@ -32,10 +35,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: 初始化 CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
       - name: 自动构建
-        uses: github/codeql-action/autobuild@v3
+        uses: github/codeql-action/autobuild@v4
       - name: 上传分析结果
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4

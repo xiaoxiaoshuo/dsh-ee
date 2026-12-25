@@ -152,7 +152,7 @@ export interface Settings {
     logoShape: BrandLogoShape;
     theme: BrandTheme;
   };
-  auth: "local" | "ldap" | "oidc";
+  auth: "local" | "ldap" | "oidc" | "saml";
   /** DSH 接入插件（<主作用域>/dsh-connect）：由 dsh-ee 生成并发布到自己的 npm 源。 */
   connect: {
     enabled: boolean;
@@ -187,6 +187,10 @@ export interface Settings {
     apps: string[];
     /** ee_emb_ 会话有效期（分钟）；0 = 跟随部署配置 */
     sessionMinutes: number;
+  };
+  /** 审计日志保留；0 表示不自动清理。 */
+  audit: {
+    retentionDays: number;
   };
 }
 

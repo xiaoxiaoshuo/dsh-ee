@@ -27,8 +27,8 @@ export interface User {
   quota_expires_at: string | null;
   /** 本月（UTC）已用 token，管理端列表查询时填充。 */
   month_tokens: number;
-  /** local：本地密码 / ldap：由企业目录认证，资料在每次登录时同步。 */
-  auth_source: "local" | "ldap" | "oidc";
+  /** local：本地密码 / ldap：由企业目录认证 / oidc、saml：企业统一登录。 */
+  auth_source: "local" | "ldap" | "oidc" | "saml";
   account_type: "human" | "bot";
   owner_id: number | null;
   email: string;
@@ -68,12 +68,26 @@ export interface DemoPersona {
 export interface Me extends User {
   is_super: boolean;
   permissions: string[];
+  /** 当前账号是否启用了 TOTP 多因素认证。 */
+  mfa_enabled: boolean;
   /** 从 DSH 直接打开的网页会话：只带员工权限，「我的令牌」和管理功能要输入密码登录 */
   limited?: boolean;
   /** 账号本身有管理权限，输入密码登录后可用 */
   reauth?: boolean;
   /** 跨站嵌入会话（ee_emb_）才有：绑定被嵌入的应用与宿主 origin */
   embed?: { app: string; host: string };
+}
+
+/** 密码登录成功后，启用了 MFA 的账号需要再用验证码完成第二步。 */
+export interface MfaChallenge {
+  mfa_required: true;
+  mfa_token: string;
+}
+
+export interface MfaSetup {
+  secret: string;
+  otpauth_url: string;
+  qr_png: string;
 }
 
 /** 管理端嵌入设置页：部署基线（只读）+ 有效值 + 数据库里保存的段。 */
@@ -108,6 +122,46 @@ export interface Role {
   builtin: boolean;
   permissions: string[];
   user_count: number;
+}
+
+/** 访问评审：创建时的角色分配快照；全部决定后关闭。 */
+export interface AccessReviewItem {
+  id: number;
+  review_id: number;
+  user_id: number;
+  role_id: number;
+  username: string;
+  display_name: string;
+  department: string;
+  auth_source: string;
+  disabled: boolean;
+  role_code: string;
+  role_name: string;
+  role_is_super: boolean;
+  decision: "pending" | "keep" | "revoke";
+  decided_by: number | null;
+  decided_by_name: string;
+  decided_at: string | null;
+  created_at: string;
+  review_status?: string;
+}
+
+export interface AccessReview {
+  id: number;
+  title: string;
+  scope: "privileged" | "all";
+  status: "open" | "closed";
+  created_by: number | null;
+  created_by_name: string;
+  created_at: string;
+  closed_by: number | null;
+  closed_by_name: string;
+  closed_at: string | null;
+  item_count: number;
+  pending_count: number;
+  keep_count: number;
+  revoke_count: number;
+  items?: AccessReviewItem[];
 }
 
 export interface Permission {
@@ -181,6 +235,10 @@ export interface Model {
   reasoning_efforts: string[];
   /** 接受的请求输入模态（text/image/file，text 始终存在）；只用于能力公布与 dsh-connect 配置。 */
   input_modalities: string[];
+  /** 模型价格，单位：元 / 百万 token；0 表示未定价。 */
+  input_price: number;
+  output_price: number;
+  cached_input_price: number;
 }
 
 export interface GetStarted {
@@ -479,6 +537,14 @@ export interface TokenView {
   admin_until?: string | null;
 }
 
+export interface ScimTokenView {
+  id: number;
+  name: string;
+  created_at: string;
+  last_used_at: string | null;
+  revoked_at?: string;
+}
+
 export interface TokenInput {
   name: string;
   scopes: TokenScope[];
@@ -653,6 +719,29 @@ export interface OidcView extends OidcConfig {
 
 export type OidcInput = OidcConfig & { clientSecret?: string };
 
+export interface SamlConfig {
+  enabled: boolean;
+  name: string;
+  idpMetadataXml: string;
+  /** 留空使用 NameID */
+  usernameAttr: string;
+  /** 留空使用用户名 */
+  displayNameAttr: string;
+  emailAttr: string;
+  departmentAttr: string;
+  autoCreate: boolean;
+}
+
+export interface SamlView extends SamlConfig {
+  metadataUrl: string;
+  acsUrl: string;
+  entityId: string;
+  idpEntityId: string;
+  idpSsoUrl: string;
+  spKeySet: boolean;
+  spMetadataXml: string;
+}
+
 export interface FeishuSyncResult {
   at: string;
   ok: boolean;
@@ -709,10 +798,12 @@ export interface MonthlyReport {
     apps: ReportUsage[];
     capabilities: ReportUsage[];
     questions: { query: string; count: number; users: number; misses: number }[];
-    departments: { department: string; users: number; active_users: number; app_runs: number; tokens: number }[];
+    departments: { department: string; users: number; active_users: number; app_runs: number; tokens: number; model_cost: number }[];
     days: { date: string; active_users: number; app_runs: number }[];
+    /** 窗口内模型调用费用（元，按调用时价格快照累加）。 */
+    model_cost: number;
   };
-  previous: { users: number; active_users: number; app_runs: number; tool_calls: number; kb_searches: number; tokens: number };
+  previous: { users: number; active_users: number; app_runs: number; tool_calls: number; kb_searches: number; tokens: number; model_cost: number };
   params: ReportParams;
   estimate: { app_hours: number; tool_hours: number; kb_hours: number; hours: number; cost: number };
   satisfaction: number | null;
@@ -724,6 +815,7 @@ export interface ReportParams {
   minutesPerToolCall: number;
   minutesPerKbHit: number;
   hourlyCost: number;
+  monthlyModelBudget: number;
 }
 
 export interface LdapTestResult {
@@ -1026,6 +1118,8 @@ export interface ConnectionTool {
   enabled: boolean;
   roles: number[] | null;
   updated_at: string;
+  /** 上游工具定义在上次批准后发生变化；重新启用即确认。 */
+  needs_review?: boolean;
 }
 
 export interface ConnectionCall {
@@ -1117,7 +1211,7 @@ export interface ExtPlan {
   oauth_client?: boolean;
   oauth_client_id?: string;
   /** 扩展带进来的字段（access-control.md §6.0） */
-  fields?: { object: string; key: string; label: unknown; type: string; options?: string[]; access?: boolean }[];
+  fields?: { object: string; key: string; label: unknown; type: string; options?: string[]; access?: boolean; sensitive?: boolean }[];
   /** 签名状态（docs/plugins.md §9.3）：没签名、验签有效、验签无效、签名者公钥已撤销；默认不阻断，配了强制签名才拦，撤销后一律拦新装。 */
   signature?: { status: "unsigned" | "valid" | "invalid" | "revoked"; key_id?: string; identity?: string; key_state?: "active" | "retired" | "revoked"; message?: string };
 }
@@ -1922,7 +2016,12 @@ export const api = {
   /** 演示站：一键以示例员工的身份登录 */
   demoLogin: (username: string) => request<Me>("POST", "/api/auth/demo-login", { username }),
   login: (username: string, password: string) =>
-    request<User>("POST", "/api/auth/login", { username, password }, { silent401: true }),
+    request<User | MfaChallenge>("POST", "/api/auth/login", { username, password }, { silent401: true }),
+  loginMfa: (mfa_token: string, code: string) =>
+    request<User>("POST", "/api/auth/login/mfa", { mfa_token, code }, { silent401: true }),
+  setupMfa: (password: string) => request<MfaSetup>("POST", "/api/me/mfa/setup", { password }),
+  enableMfa: (code: string) => request<{ enabled: boolean }>("POST", "/api/me/mfa/enable", { code }),
+  disableMfa: (password: string, code: string) => request<void>("POST", "/api/me/mfa/disable", { password, code }),
   /** 首次初始化：凭服务端日志里的初始化码创建第一个管理员，成功后直接登录。 */
   initAdmin: (code: string, username: string, password: string) =>
     request<Me>("POST", "/api/auth/init-admin", { code, username, password }, { silent401: true }),
@@ -1957,7 +2056,7 @@ export const api = {
     display_name: string;
     department: string;
     role_ids?: number[];
-    auth_source?: "local" | "ldap" | "oidc";
+    auth_source?: "local" | "ldap" | "oidc" | "saml";
     account_type?: "human" | "bot";
     owner_id?: number;
   }) => request<User>("POST", "/api/admin/users", u),
@@ -1965,6 +2064,7 @@ export const api = {
     request<User>("PATCH", `/api/admin/users/${id}`, patch),
   setUserRoles: (id: number, role_ids: number[]) =>
     request<{ roles: RoleRef[] }>("PUT", `/api/admin/users/${id}/roles`, { role_ids }).then((r) => r.roles),
+  resetUserMfa: (id: number) => request<void>("DELETE", `/api/admin/users/${id}/mfa`),
 
   permissions: () => request<{ permissions: Permission[] }>("GET", "/api/admin/permissions").then((r) => r.permissions),
   createPermission: (p: { code: string; name: string; group: string; description: string }) =>
@@ -1976,6 +2076,13 @@ export const api = {
   updateRole: (id: number, patch: Partial<{ name: string; description: string; permissions: string[] }>) =>
     request<Role>("PATCH", `/api/admin/roles/${id}`, patch),
   deleteRole: (id: number) => request<void>("DELETE", `/api/admin/roles/${id}`),
+  accessReviews: () => request<{ reviews: AccessReview[] }>("GET", "/api/admin/access-reviews").then((r) => r.reviews),
+  accessReview: (id: number) => request<{ review: AccessReview }>("GET", `/api/admin/access-reviews/${id}`).then((r) => r.review),
+  createAccessReview: (input: { title: string; scope: "privileged" | "all" }) =>
+    request<{ review: AccessReview }>("POST", "/api/admin/access-reviews", input).then((r) => r.review),
+  decideAccessReviewItem: (reviewId: number, itemId: number, decision: "keep" | "revoke") =>
+    request<{ review: AccessReview }>("POST", `/api/admin/access-reviews/${reviewId}/items/${itemId}`, { decision }).then((r) => r.review),
+  closeAccessReview: (id: number) => request<{ review: AccessReview }>("POST", `/api/admin/access-reviews/${id}/close`).then((r) => r.review),
 
   menus: () => request<{ menus: Menu[] }>("GET", "/api/admin/menus").then((r) => r.menus),
   createMenu: (m: MenuInput) => request<Menu>("POST", "/api/admin/menus", m),
@@ -2010,6 +2117,9 @@ export const api = {
       supports_reasoning?: boolean;
       reasoning_efforts?: string[];
       input_modalities?: string[];
+      input_price?: number;
+      output_price?: number;
+      cached_input_price?: number;
     }[],
   ) => request<{ created: Model[]; skipped: string[] }>("POST", "/api/admin/models", { provider_id, items }),
   updateModel: (
@@ -2022,6 +2132,9 @@ export const api = {
       supports_reasoning: boolean;
       reasoning_efforts: string[];
       input_modalities: string[];
+      input_price: number;
+      output_price: number;
+      cached_input_price: number;
     }>,
   ) => request<Model>("PATCH", `/api/admin/models/${id}`, patch),
   deleteModel: (id: number) => request<void>("DELETE", `/api/admin/models/${id}`),
@@ -2035,11 +2148,16 @@ export const api = {
   revokeTokens: (input: { ids?: string[]; user_id?: number; client_name?: string; department?: string }) =>
     request<{ revoked: number }>("POST", "/api/admin/tokens/revoke", input),
 
-  authMethods: () => request<{ ldap: boolean; oidc: { name: string; casdoorManaged?: boolean; autoCreate?: boolean } | null; oidc_secondary?: { name: string; provider: "feishu" | "dingtalk" } | null; demo: DemoSite | null; init_admin?: boolean }>("GET", "/api/auth/methods", undefined, { silent401: true }),
+  authMethods: () => request<{ ldap: boolean; oidc: { name: string; casdoorManaged?: boolean; autoCreate?: boolean } | null; oidc_secondary?: { name: string; provider: "feishu" | "dingtalk" } | null; saml?: { name: string } | null; demo: DemoSite | null; init_admin?: boolean }>("GET", "/api/auth/methods", undefined, { silent401: true }),
   dingTalkChatStatus: () => request<{ available: boolean; enabled: boolean; bound: boolean; online: boolean }>("GET", "/api/me/dingtalk-chat"),
   oidc: (slot: OidcSlot = "primary") => request<OidcView>("GET", `/api/admin/auth/oidc?slot=${slot}`),
   saveOidc: (c: OidcInput, slot: OidcSlot = "primary") => request<OidcView>("PUT", `/api/admin/auth/oidc?slot=${slot}`, c),
   testOidc: (c: OidcInput, slot: OidcSlot = "primary") => request<OidcTestResult>("POST", `/api/admin/auth/oidc/test?slot=${slot}`, c),
+  saml: () => request<SamlView>("GET", "/api/admin/auth/saml"),
+  saveSaml: (c: SamlConfig) => request<SamlView>("PUT", "/api/admin/auth/saml", c),
+  scimTokens: () => request<{ tokens: ScimTokenView[] }>("GET", "/api/admin/scim/tokens").then((r) => r.tokens),
+  createScimToken: (name: string) => request<{ token: string; info: ScimTokenView }>("POST", "/api/admin/scim/tokens", { name }),
+  revokeScimToken: (id: number) => request<void>("DELETE", `/api/admin/scim/tokens/${id}`),
   dingTalkSyncStatus: () => request<{ last: DingTalkSyncResult | null }>("GET", "/api/admin/auth/dingtalk/sync"),
   syncDingTalk: () => request<DingTalkSyncResult>("POST", "/api/admin/auth/dingtalk/sync"),
   myIdentities: () => request<{ identities: IdentityBinding[] }>("GET", "/api/me/identities"),

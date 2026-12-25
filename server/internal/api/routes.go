@@ -115,6 +115,9 @@ func (s *Server) routes() []route {
 		pub("POST /api/auth/init-admin", s.handleInitAdmin),
 		pub("GET /api/auth/oidc/start", s.handleOIDCStart),
 		pub("GET /api/auth/oidc/callback", s.handleOIDCCallback),
+		pub("GET /api/auth/saml/start", s.handleSAMLStart),
+		pub("POST /api/auth/saml/acs", s.handleSAMLACS),
+		pub("GET /api/auth/saml/metadata", s.handleSAMLMetadata),
 		pub("POST /api/auth/feishu/card", s.handleFeishuCard),
 		pub("POST /api/auth/feishu/event", s.handleFeishuChatEvent),
 		prmt("GET /api/me/feishu-chat", s.handleFeishuChatStatus),
@@ -162,6 +165,17 @@ func (s *Server) routes() []route {
 		pub("POST /api/auth/embed/exchange", s.handleEmbedExchange),
 		usr("POST /api/auth/embed/logout", s.handleEmbedLogout),
 		pub("POST /api/auth/login", s.handleLogin),
+		pub("POST /api/auth/login/mfa", s.handleLoginMFA),
+		// SCIM 2.0：独立 Bearer 令牌，身份提供方推送 OIDC 预建账号（见 scim.go）
+		pub("GET /scim/v2/ServiceProviderConfig", s.handleSCIMServiceProviderConfig),
+		pub("GET /scim/v2/ResourceTypes", s.handleSCIMResourceTypes),
+		pub("GET /scim/v2/Schemas", s.handleSCIMSchemas),
+		pub("GET /scim/v2/Users", s.handleSCIMUsers),
+		pub("POST /scim/v2/Users", s.handleSCIMUsers),
+		pub("GET /scim/v2/Users/{id}", s.handleSCIMUser),
+		pub("PUT /scim/v2/Users/{id}", s.handleSCIMUser),
+		pub("PATCH /scim/v2/Users/{id}", s.handleSCIMUser),
+		pub("DELETE /scim/v2/Users/{id}", s.handleSCIMUser),
 		// 令牌自省：Bearer 自身（第三方 Harness/SDK）或管理员网页会话查任意令牌
 		pub("POST /api/auth/introspect", s.handleIntrospect),
 		// API 客户端 client_credentials（docs/token-lifecycle.md）：第三方 Harness / CI 用自己的
@@ -175,6 +189,9 @@ func (s *Server) routes() []route {
 		pub("POST /api/auth/logout", s.handleLogout),
 		usr("GET /api/auth/me", s.handleMe),
 		usr("POST /api/auth/password", s.handleChangePassword),
+		usr("POST /api/me/mfa/setup", s.handleMFASetup),
+		usr("POST /api/me/mfa/enable", s.handleMFAEnable),
+		usr("POST /api/me/mfa/disable", s.handleMFADisable),
 		// 个人界面偏好（语言）：员工本人在网页上切换，见 preferences.go
 		usr("PUT /api/me/preferences", s.handlePutMyPreferences),
 		pub("POST /api/device/code", s.handleDeviceCode),
@@ -226,6 +243,7 @@ func (s *Server) routes() []route {
 		prm("GET /api/admin/users", s.handleListUsers, rbac.UsersView, rbac.UsersManage, rbac.QuotasManage, rbac.KeysManage, rbac.RolesManage),
 		prm("POST /api/admin/users", s.handleCreateUser, rbac.UsersManage),
 		prm("PATCH /api/admin/users/{id}", s.handleUpdateUser, rbac.UsersManage),
+		prm("DELETE /api/admin/users/{id}/mfa", s.handleAdminResetMFA, rbac.UsersManage),
 		prm("PUT /api/admin/users/{id}/roles", s.handleSetUserRoles, rbac.RolesManage),
 		prm("PATCH /api/admin/users/{id}/quota", s.handleUpdateUserQuota, rbac.QuotasManage),
 
@@ -237,6 +255,11 @@ func (s *Server) routes() []route {
 		prm("POST /api/admin/roles", s.handleCreateRole, rbac.RolesManage),
 		prm("PATCH /api/admin/roles/{id}", s.handleUpdateRole, rbac.RolesManage),
 		prm("DELETE /api/admin/roles/{id}", s.handleDeleteRole, rbac.RolesManage),
+		prm("GET /api/admin/access-reviews", s.handleListAccessReviews, rbac.RolesManage),
+		prm("POST /api/admin/access-reviews", s.handleCreateAccessReview, rbac.RolesManage),
+		prm("GET /api/admin/access-reviews/{id}", s.handleAccessReview, rbac.RolesManage),
+		prm("POST /api/admin/access-reviews/{id}/items/{itemID}", s.handleDecideAccessReviewItem, rbac.RolesManage),
+		prm("POST /api/admin/access-reviews/{id}/close", s.handleCloseAccessReview, rbac.RolesManage),
 
 		// 菜单与页面
 		prm("GET /api/admin/menus", s.handleListMenus, rbac.MenusManage),
@@ -288,6 +311,11 @@ func (s *Server) routes() []route {
 		prm("GET /api/admin/auth/oidc", s.handleGetOIDC, rbac.SettingsManage),
 		prm("PUT /api/admin/auth/oidc", s.handlePutOIDC, rbac.SettingsManage),
 		prm("POST /api/admin/auth/oidc/test", s.handleTestOIDC, rbac.SettingsManage),
+		prm("GET /api/admin/auth/saml", s.handleGetSAML, rbac.SettingsManage),
+		prm("PUT /api/admin/auth/saml", s.handlePutSAML, rbac.SettingsManage),
+		prm("GET /api/admin/scim/tokens", s.handleListSCIMTokens, rbac.SettingsManage),
+		prm("POST /api/admin/scim/tokens", s.handleCreateSCIMToken, rbac.SettingsManage),
+		prm("DELETE /api/admin/scim/tokens/{id}", s.handleRevokeSCIMToken, rbac.SettingsManage),
 		prm("GET /api/admin/auth/feishu/sync", s.handleFeishuSyncStatus, rbac.SettingsManage),
 		prm("POST /api/admin/auth/feishu/sync", s.handleSyncFeishu, rbac.SettingsManage),
 		prm("GET /api/admin/auth/feishu/workspace-url", s.handleFeishuWorkspaceURL, rbac.SettingsManage),
@@ -482,6 +510,7 @@ func (s *Server) routes() []route {
 		// 统计与审计
 		prm("GET /api/admin/stats", s.handleStats, rbac.DashboardView),
 		prm("GET /api/admin/audit", s.handleListAudit, rbac.AuditView),
+		prm("GET /api/admin/audit/export", s.handleExportAudit, rbac.AuditView),
 		prm("GET /api/me/overview", s.handleMyOverview, rbac.PortalView),
 
 		// 能力市场与发布（员工）

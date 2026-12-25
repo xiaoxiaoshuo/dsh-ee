@@ -23,12 +23,14 @@ function safeNext(raw: string | null) {
 
 export default function Login() {
   const { t } = useTranslation();
-  const { user, loading, error: bootError, login, logout, refresh } = useAuth();
+  const { user, loading, error: bootError, login, loginMfa, logout, refresh } = useAuth();
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const next = safeNext(params.get("next"));
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [mfaToken, setMfaToken] = useState("");
+  const [otp, setOtp] = useState("");
   const [busy, setBusy] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -42,9 +44,10 @@ export default function Login() {
   const sso = methods.data?.oidc ?? null;
   // 飞书和钉钉同时开着时的第二个登录入口
   const sso2 = methods.data?.oidc_secondary ?? null;
+  const saml = methods.data?.saml ?? null;
   const demo = methods.data?.demo ?? null;
   // 企业统一登录失败时，回调把原因放在 oidc_error 里带回来
-  const ssoError = params.get("oidc_error");
+  const ssoError = params.get("saml_error") ?? params.get("oidc_error");
   // 从 DSH 自动登录的会话只带员工权限：带 reauth=1 进来时照常显示登录表单
   const reauth = params.get("reauth") === "1" && !!user?.limited;
   const handoffExpired = params.get("handoff") === "expired";
@@ -93,7 +96,18 @@ export default function Login() {
     setBusy(true);
     setError(null);
     try {
-      await login(username.trim(), password);
+      if (mfaToken) {
+        await loginMfa(mfaToken, otp);
+        navigate(next, { replace: true });
+        return;
+      }
+      const result = await login(username.trim(), password);
+      if ("mfa_required" in result) {
+        setPassword("");
+        setMfaToken(result.mfa_token);
+        setOtp("");
+        return;
+      }
       navigate(next, { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
@@ -109,7 +123,7 @@ export default function Login() {
         <WhaleMark size={36} />
         <span className="text-xl font-bold tracking-[-0.01em]">dsh-ee</span>
       </Link>
-      {personas.length > 0 && (
+      {personas.length > 0 && !mfaToken && (
         <section className="relative mb-10 w-full max-w-3xl">
           <div className="mb-6 text-center text-white">
             <h1 className="text-2xl leading-9 font-bold tracking-[-0.02em] sm:text-[28px]">{scenario === "novel" ? t("login.demo.scenarios.novel.heroTitle") : t("login.demo.heroTitle")}</h1>
@@ -145,9 +159,9 @@ export default function Login() {
         </section>
       )}
       <form onSubmit={submit} className="relative w-full max-w-[400px] rounded-xl bg-card p-7 shadow-modal sm:p-8">
-        <h1 className="text-[22px] leading-7 font-bold tracking-[-0.02em] text-neutral-900">{t("login.title")}</h1>
+        <h1 className="text-[22px] leading-7 font-bold tracking-[-0.02em] text-neutral-900">{mfaToken ? t("login.mfaTitle") : t("login.title")}</h1>
         <p className="mt-1.5 text-sm leading-6 text-neutral-600">
-          {sso?.casdoorManaged && sso.autoCreate ? t("oidcAdmin.casdoor.staffWelcome") : ldap ? t("login.ldapHint") : t("login.subtitle")}
+          {mfaToken ? t("login.mfaSubtitle") : sso?.casdoorManaged && sso.autoCreate ? t("oidcAdmin.casdoor.staffWelcome") : ldap ? t("login.ldapHint") : t("login.subtitle")}
         </p>
         {(reauth || handoffExpired || handoffOtherSession) && (
           <Notice role="status" className="mt-4">
@@ -161,7 +175,7 @@ export default function Login() {
             )}
           </Notice>
         )}
-        {demo && (
+        {demo && !mfaToken && (
           <Notice role="status" className="mt-4">
             <p className="font-medium">{t("login.demo.title")}</p>
             <p className="mt-1 font-mono text-[13px]">{t("login.demo.account", { username: demo.username, password: demo.password })}</p>
@@ -185,14 +199,21 @@ export default function Login() {
             </Button>
           </Notice>
         )}
-        {sso && (
+        {(sso || saml) && !mfaToken && (
           <>
-            <a href={`/api/auth/oidc/start?next=${encodeURIComponent(next)}`} className={buttonCls("primary", "lg", "mt-6 w-full")}>
-              {sso.casdoorManaged ? sso.name : t("ssoLogin.button", { name: sso.name })}
-            </a>
+            {sso && (
+              <a href={`/api/auth/oidc/start?next=${encodeURIComponent(next)}`} className={buttonCls("primary", "lg", "mt-6 w-full")}>
+                {sso.casdoorManaged ? sso.name : t("ssoLogin.button", { name: sso.name })}
+              </a>
+            )}
             {sso2 && (
               <a href={`/api/auth/oidc/start?provider=${sso2.provider}&next=${encodeURIComponent(next)}`} className={buttonCls("secondary", "lg", "mt-3 w-full")} data-sso-secondary="">
                 {t("ssoLogin.button", { name: sso2.name })}
+              </a>
+            )}
+            {saml && (
+              <a href={`/api/auth/saml/start?next=${encodeURIComponent(next)}`} className={buttonCls(sso ? "secondary" : "primary", "lg", sso ? "mt-3 w-full" : "mt-6 w-full")} data-sso-saml="">
+                {t("ssoLogin.button", { name: saml.name })}
               </a>
             )}
             <div className="mt-5 flex items-center gap-3 text-xs text-neutral-500">
@@ -202,41 +223,73 @@ export default function Login() {
             </div>
           </>
         )}
-        <div className={sso ? "mt-4 space-y-4" : "mt-6 space-y-4"}>
-          <label className="block">
-            <span className="mb-1.5 block text-[13px] font-medium text-neutral-700">{t("login.username")}</span>
-            <input
-              className={inputCls}
-              autoComplete="username"
-              autoFocus
-              required
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-            />
-          </label>
-          <label className="block">
-            <span className="mb-1.5 block text-[13px] font-medium text-neutral-700">{t("login.password")}</span>
-            <PasswordInput
-              label={t("login.password")}
-              className={inputCls}
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </label>
+        <div className={sso || saml ? "mt-4 space-y-4" : "mt-6 space-y-4"}>
+          {mfaToken ? (
+            <label className="block">
+              <span className="mb-1.5 block text-[13px] font-medium text-neutral-700">{t("login.mfaCode")}</span>
+              <input
+                className={inputCls}
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                autoFocus
+                required
+                maxLength={6}
+                pattern="[0-9]*"
+                value={otp}
+                onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
+              />
+            </label>
+          ) : (
+            <>
+              <label className="block">
+                <span className="mb-1.5 block text-[13px] font-medium text-neutral-700">{t("login.username")}</span>
+                <input
+                  className={inputCls}
+                  autoComplete="username"
+                  autoFocus
+                  required
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                />
+              </label>
+              <label className="block">
+                <span className="mb-1.5 block text-[13px] font-medium text-neutral-700">{t("login.password")}</span>
+                <PasswordInput
+                  label={t("login.password")}
+                  className={inputCls}
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </label>
+            </>
+          )}
         </div>
         {(error ?? bootError ?? ssoError) && (
           <div className="mt-4">
             <ErrorNote>{error ?? bootError ?? t("ssoLogin.failed", { error: ssoError })}</ErrorNote>
           </div>
         )}
-        <Button type="submit" size="lg" variant={sso ? "secondary" : "primary"} className="mt-6 w-full" disabled={busy || !username || !password}>
+        <Button type="submit" size="lg" variant={(sso || saml) && !mfaToken ? "secondary" : "primary"} className="mt-6 w-full" disabled={busy || (mfaToken ? otp.length !== 6 : !username || !password)}>
           {busy && <Spinner />}
-          {busy ? t("login.submitting") : t("login.submit")}
+          {busy ? t(mfaToken ? "login.mfaVerifying" : "login.submitting") : t(mfaToken ? "login.mfaVerify" : "login.submit")}
         </Button>
+        {mfaToken && (
+          <button
+            type="button"
+            className="mt-3 w-full text-center text-[13px] font-medium text-neutral-500 hover:text-neutral-900"
+            onClick={() => {
+              setMfaToken("");
+              setOtp("");
+              setError(null);
+            }}
+          >
+            {t("login.mfaBack")}
+          </button>
+        )}
       </form>
-      <p className="relative mt-6 text-center text-[13px] text-neutral-500">{ldap ? t("login.ldapForgot") : t("login.forgot")}</p>
+      {!mfaToken && <p className="relative mt-6 text-center text-[13px] text-neutral-500">{ldap ? t("login.ldapForgot") : t("login.forgot")}</p>}
       <div className="relative mt-3 flex items-center justify-center gap-2">
         <LangSwitch />
         <ThemeToggle />

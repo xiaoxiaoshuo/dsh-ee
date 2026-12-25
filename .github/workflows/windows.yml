@@ -2,9 +2,12 @@ name: windows
 
 on:
   # 分支 push 与 PR 重复；push 只在 main 上跑。
+  # 只测 setup.ps1 写 .env 的那段（在 server/internal/api 里），和其它改动无关
   push:
     branches: [main]
+    paths: ["server/**", ".github/workflows/windows.yml"]
   pull_request:
+    paths: ["server/**", ".github/workflows/windows.yml"]
 
 concurrency:
   group: windows-${{ github.ref }}

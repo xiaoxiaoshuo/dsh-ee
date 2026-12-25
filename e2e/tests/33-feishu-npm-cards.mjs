@@ -56,7 +56,7 @@ async function fakeFeishuServer() {
     }
     if (url.pathname === "/userinfo") return json(200, { sub: server.loginAs, department: "研发部" });
     if (url.pathname === "/open-apis/auth/v3/tenant_access_token/internal") return json(200, { code: 0, tenant_access_token: "tenant-npm-test" });
-    if (url.pathname.includes("/departments/parentchildren")) return json(200, { code: 0, data: { items: [{ open_department_id: "dep-rd", name: "研发部" }], has_more: false } });
+    if ((url.pathname.includes("/departments/") && url.pathname.endsWith("/children"))) return json(200, { code: 0, data: { items: [{ open_department_id: "dep-rd", name: "研发部" }], has_more: false } });
     if (url.pathname.includes("/users/find_by_department")) {
       return json(200, { code: 0, data: { items: Object.entries(profiles).map(([open_id, p]) => ({ open_id, ...p, department_ids: ["dep-rd"] })), has_more: false } });
     }

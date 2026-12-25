@@ -19,7 +19,65 @@ permissions:
   contents: read
 
 jobs:
+  # 按 PR 改动的路径决定跑哪些 job：只改文档、只升某个 SDK 依赖时不必跑 25 分钟的服务端全量测试。
+  # push 到 main 一律全量；分不清归属的文件（新目录、Makefile 等）也按全量处理，宁多跑不漏跑。
+  # 仓库没有设必过检查，被跳过的 job 不会挡合并。
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      server: ${{ steps.classify.outputs.server }}
+      web: ${{ steps.classify.outputs.web }}
+      e2e: ${{ steps.classify.outputs.e2e }}
+      docker: ${{ steps.classify.outputs.docker }}
+      sdk: ${{ steps.classify.outputs.sdk }}
+    steps:
+      - id: classify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          all() { for k in server web e2e docker sdk; do echo "$k=true" >> "$GITHUB_OUTPUT"; done; echo "全量：$1"; exit 0; }
+          [ "$EVENT" = "pull_request" ] || all "非 PR（$EVENT）"
+          files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[].filename') || all "取不到改动文件列表"
+          n=$(printf '%s\n' "$files" | grep -c . || true)
+          # 文件列表接口最多返回 3000 个；接近上限就按全量处理
+          [ "$n" -ge 2900 ] && all "改动文件过多（$n）"
+          server=false web=false e2e=false docker=false sdk=false
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            case "$f" in
+              # 文档类：只由 docs job 检查
+              docs/*|promo/*|README*.md|AGENTS.md|.agents/*|LICENSE|NOTICE|.github/ISSUE_TEMPLATE/*|.github/dependabot.yml|scripts/docs/*|scripts/check-docs.mjs) ;;
+              # 其它工作流各管各的，不影响本工作流
+              .github/workflows/ci.yml) all "改了 ci.yml" ;;
+              .github/workflows/*) ;;
+              # 服务端测试会读 web 的 i18n 错误码和 index.html（errcodes_test / csp_test）
+              web/src/i18n/*|web/index.html) server=true web=true e2e=true docker=true ;;
+              web/*) web=true e2e=true docker=true ;;
+              server/internal/api/connectpkg/*) server=true web=true e2e=true docker=true ;;
+              server/*) server=true e2e=true docker=true ;;
+              # 服务端测试读 extensions/examples、schemas、skills；web job 跑 sdk-local / official
+              extensions/sdk-local/*|extensions/official/legacy-local/*|extensions/official/claude-code/*) web=true ;;
+              extensions/*) server=true web=true ;;
+              dsh-plugin/*) web=true ;;
+              e2e/*) e2e=true ;;
+              Dockerfile|.dockerignore|deploy/*) docker=true ;;
+              sdk/*|scripts/sdk/*) sdk=true ;;
+              *) all "未归类的文件：$f" ;;
+            esac
+          done <<< "$files"
+          # e2e 要用 web job 产出的前端构建
+          [ "$e2e" = true ] && web=true
+          printf 'server=%s\nweb=%s\ne2e=%s\ndocker=%s\nsdk=%s\n' "$server" "$web" "$e2e" "$docker" "$sdk" | tee -a "$GITHUB_OUTPUT"
+
   web:
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -35,19 +93,13 @@ jobs:
             extensions/official/claude-code/package-lock.json
       - run: corepack enable
       - name: 缓存 pnpm store
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           # pnpm 12 的 store 默认在 XDG data 目录下；命中即跳过重复下载
           path: ~/.local/share/pnpm/store
           key: ${{ runner.os }}-pnpm-${{ hashFiles('web/pnpm-lock.yaml') }}
           restore-keys: |
             ${{ runner.os }}-pnpm-
-      # docs/ 是站内 /docs 的单一事实源：web/src/generated/dev-docs.ts 必须与 docs/ 同步
-      # （改了文档要重新生成并提交）；生成器和测试只用 Node 内置模块，不需要先装依赖。
-      - name: 校验站内文档生成物
-        run: |
-          node scripts/docs/build.mjs --check
-          node --experimental-strip-types --test scripts/docs/build.test.mjs
       - run: pnpm install --frozen-lockfile
         working-directory: web
       # tsc + vite build；缺英文翻译的键会在这里报错
@@ -80,6 +132,7 @@ jobs:
           path: web/dist
           retention-days: 3
 
+  # 文档检查很快，每次都跑
   docs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -90,6 +143,12 @@ jobs:
           node-version: 22
       # 相对链接/锚点、上游 pin 表、docs/dev front matter；只读，不需要安装依赖
       - run: node scripts/check-docs.mjs
+      # docs/ 是站内 /docs 的单一事实源：web/src/generated/dev-docs.ts 必须与 docs/ 同步
+      # （改了文档要重新生成并提交）；生成器和测试只用 Node 内置模块，不需要先装依赖。
+      - name: 校验站内文档生成物
+        run: |
+          node scripts/docs/build.mjs --check
+          node --experimental-strip-types --test scripts/docs/build.test.mjs
       # 短片生成链：语法 + OpenMotion pin 单测（不读模板、不需要网络）
       - name: 短片生成链 pin 校验
         run: |
@@ -97,6 +156,8 @@ jobs:
           node --test promo/openmotion/pin.test.mjs
 
   server:
+    needs: changes
+    if: needs.changes.outputs.server == 'true'
     runs-on: ubuntu-latest
     # 全量 `go test ./...` 在 GitHub 托管 runner 上已随测试增长到 22–30 分钟（api 包占绝大部分）。
     # 30m 的 job 预算会把正常的慢跑误杀（2026-11-23 多个 PR 的 server job 在 30m 被取消、
@@ -159,7 +220,8 @@ jobs:
         run: go vet ./... && go build -o /tmp/demo-extension .
 
   e2e:
-    needs: web
+    needs: [changes, web]
+    if: needs.changes.outputs.e2e == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     services:
@@ -187,7 +249,7 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: e2e/package-lock.json
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: web-dist
           path: server/internal/webui/build
@@ -210,6 +272,8 @@ jobs:
           retention-days: 7
 
   docker:
+    needs: changes
+    if: needs.changes.outputs.docker == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -230,6 +294,8 @@ jobs:
           echo "$out" && test "$out" = "${GITHUB_SHA::8}"
 
   sdk:
+    needs: changes
+    if: needs.changes.outputs.sdk == 'true'
     # 第三方 Harness SDK（sdk/typescript + sdk/python）独立 job，不参与 server/e2e 主链。
     # TS：构建 / 类型检查 / mock fetch 单测 / npm pack 内容；Python：unittest / 编译检查 / wheel 构建。
     # 发布工作流与包元数据检查只读，不发布（release-sdk.yml 仅手动/tag 触发）。

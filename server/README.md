@@ -2,7 +2,7 @@
 
 Go 写的 dsh-ee 服务端。目前实现：
 
-- **用户登录**：本地账号（bcrypt），HttpOnly 会话 cookie，同一用户名连续失败 5 次锁定 15 分钟；管理员可建用户、禁用、重置密码（禁用 / 重置后立即踢下线）。
+- **用户登录**：本地账号（bcrypt），HttpOnly 会话 cookie，同一用户名连续失败 5 次锁定 15 分钟；管理员可建用户、禁用、重置密码（禁用 / 重置后立即踢下线）。本地账号和 LDAP 账号可在「账号」页启用 TOTP 多因素认证（密码后再输 6 位验证码）；管理员可在「用户」页重置 MFA，重置后该用户的会话立即失效。
 - **账号月度额度**：管理员给账号分配每月 token 上限（`NULL` 不限额、`0` 未分配）、允许的模型与有效期；额度按账号共享，账号下所有 key 从同一份里扣，每月 1 日（UTC）重置。
 - **企业 API key 二次分发**：管理员录入企业在上游开通的模型服务（OpenAI 兼容，如 DeepSeek），上游 key 用主密钥 AES-256-GCM 加密存库；`sk-ee-…` 个人 key 由管理员代发或员工自助创建，随时吊销。
 - **OpenAI 兼容网关**：`/v1/chat/completions`（含流式）与 `/v1/models`。员工用个人 key 调用，dsh-ee 换成企业 key 转发，按账号校验额度与模型，并按次记录用量（即调用审计）。DeepSeek 的两个 beta 能力（FIM 补全 `/beta/completions`、Chat Prefix 续写 `/beta/chat/completions`）按原协议透传给一个 `vendor=deepseek` 的启用上游，复用同一套鉴权 / 额度 / 限流 / 用量记录，不做多厂商语义翻译。
@@ -10,7 +10,9 @@ Go 写的 dsh-ee 服务端。目前实现：
 - **上游共享文件（DeepSeek `file_id`）访问拦截**：请求里引用上游文件（`file` 块的 `file_id`、`document` / `image` 的 `source.file_id`）时，`/v1/chat/completions` 与 `/v1/messages` 在转发前检查：普通员工默认 403 `file_access_denied`（Anthropic 壳为 `permission_error` + `error.code`）且不请求上游；管理员（账号有任一管理权限）与 `account_type=bot` 机器人账号放行；`DSH_EE_DEEPSEEK_TOOLS_ALLOW_EMPLOYEE=true` 才对全体员工放行（默认 `false`，fail closed）。只做拦截，不做 Files 端点 / 审计，见 `server/internal/api/file_access.go`。
 - **内置 npm 源**（`/npm/`）：企业作用域的托管与发布、逐版本审核、上游回源与镜像、上游预载（连同依赖闭包）、离线包导入导出，以及由已上架插件生成的 DSH 插件索引（`/index/dsh-index.json`）。详见下文「npm 源」。
 - **LDAP / AD 登录**：员工用公司域账号登录网页与 `npm login`；首次登录自动开通，每次登录同步显示名、部门、邮箱与组映射的角色；每小时核对目录，离职（被删除或在 AD 里禁用）的账号自动禁用。详见下文「LDAP / AD」。
-- **运营统计与审计日志**：按本地日期统计能力安装、模型调用与 Token（含推理 / 缓存命中细项），按部门、能力、模型、终端（npm 客户端 User-Agent 里的系统与架构）汇总；登录、账号与权限、模型接入、设置、发布与审核等操作写入审计日志。
+- **SAML 2.0 企业统一登录**：支持 SP 发起的 SAML 登录（HTTP-Redirect AuthnRequest、HTTP-POST Response、RSA-SHA256 签名、加密断言、IdP 签名校验），自动建号或预建账号首次绑定，属性映射到用户名 / 显示名 / 邮箱 / 部门。详见 [../docs/saml.md](../docs/saml.md)。
+- **SCIM 2.0 用户开通/停用**：企业 IdP 用独立 Bearer 令牌调用 `/scim/v2/Users` 预建或停用 OIDC 账号；管理员在「登录方式」生成/撤销令牌。当前支持 Users（`userName` / `externalId` 过滤），Groups 未实现；SCIM 预建账号首次用 OIDC 登录时绑定身份，本地与 LDAP 账号不受 SCIM 管理。详见 [../docs/scim.md](../docs/scim.md)。
+- **运营统计与审计日志**：按本地日期统计能力安装、模型调用与 Token（含推理 / 缓存命中细项），按部门、能力、模型、终端（npm 客户端 User-Agent 里的系统与架构）汇总；登录、账号与权限、模型接入、设置、发布与审核等操作写入审计日志，并可通过 `DSH_EE_AUDIT_WEBHOOK_URL` 增量外发到 SIEM / webhook（见 [docs/operations.md](../docs/operations.md) §7.3）。
 - **能力中心**：技能、提示词、微应用与企业连接的版本、审核、可用范围（部门 / 角色 / 指定人）与下发方式（自动生效 / 自己启用）；插件也可以设范围与「自动安装」。详见下文「能力中心与 DSH 接入」。
 - **单文件部署**：前端在构建时嵌进二进制（`internal/webui`），同一个端口提供界面与全部接口。部署方式见 [../deploy](../deploy/README.md)。
 - **OpenAI Responses API 兼容入口**：`POST /v1/responses`（v0，另有 DeepSeek 习惯的等价别名 `POST /responses`），Codex / OpenAI Agents SDK 等按 Responses 协议写的客户端可用同一枚企业令牌接入。`vendor=deepseek` 的上游走**原生透传**（只改 model 后转发 `<base>/responses`；响应/SSE 逐字节转发，保留 web_search、citations、refusal、title、image/file 等；dsh-ee 只做鉴权/额度/限流/用量记账），其它 vendor 走 **chat completions 转换层（降级）**：只支持 function 工具子集、流式为完整结果回放。故障转移只在同协议/厂商内进行，详见 [../docs/dev/responses-api.md](../docs/dev/responses-api.md)。
@@ -24,6 +26,7 @@ Go 写的 dsh-ee 服务端。目前实现：
 - **菜单 / 页面**存在 `menus` 表：标题、路由、图标、分组、排序、是否显示、访问所需权限都能在线改。前端只认 `page_key` 对应的组件，路由按菜单动态生成。
 - 每个接口都在后端按权限点校验，菜单只决定显示。权限改动对已登录用户立即生效（每个请求现查）。
 - 防提权：非超级管理员只能授予自己拥有的权限，不能修改或禁用权限比自己大的用户；最后一个启用中的超级管理员不能被取消或禁用。
+- **字段与访问规则**：文档 / 知识库 / 用户可以加扩展字段，按等级、项目等规则收紧可见范围；字段可标记为敏感，非 `fields.manage` 用户只拿到空值和脱敏标记，不能改，审计里的值也脱敏。详见 [docs/access-control.md](../docs/access-control.md)。
 
 ## LDAP / AD
 
@@ -41,12 +44,13 @@ Go 写的 dsh-ee 服务端。目前实现：
 设计依据与取舍见 [docs/capability-hub.md](../docs/capability-hub.md)。
 
 - **统一接入令牌**：`ee_at_…` 同时用于 npm 源、模型网关（`/v1`）、技能目录（`/api/dsh/*`）与企业连接（`/mcp`）。每次请求按账号 RBAC 与令牌 scope 求交集，可配置令牌级月度额度、模型范围和有效期；明文只显示一次，服务端只存 sha256。旧 `ee_npm_…`、`sk-ee-…` 保持原有权限与额度行为。
-- **npm 源按需回源的并发与缓存上限**：`GET /npm/…` 触发的上游 tarball 按需回源有全局并发上限（`DSH_EE_NPM_FETCH_CONCURRENCY`，默认 16；名额满时排队等待，最多 `DSH_EE_NPM_FETCH_QUEUE_TIMEOUT`（默认 60s），超时或队列也满才返回 503 + `Retry-After`，npm 会自动退避重试），避免一个员工令牌循环请求不同大包/版本就同时拉起任意多个上游下载；已缓存 / 已上架的 tarball 直接读盘，不占名额。`blobs` 目录可设总量上限（`DSH_EE_NPM_CACHE_MAX_BYTES`，默认不限，按需开启；开启前确认上限高于当前用量）：达到上限后拒绝**新的写盘**——按需回源、同步预载、企业作用域发布与离线导入都会在写盘前返回 507（文案说明调整方式），已缓存 / 已上架 / 审核中的内容与审核动作照常工作、不会被删除；不做自动淘汰（缓存按内容寻址、无法安全判断旧 blob 是否还有版本引用，删错会导致已上架版本丢失内容），空间不足时由管理员调大上限或人工清理。用量按「启动扫盘 + 写入累加」统计，写盘前距上次全量扫描超过 5 分钟会先从磁盘重扫一次（多实例共享同一块盘时把低估压到一个扫描周期内）。`/npm/*` 也可开启每令牌限流（`DSH_EE_NPM_RATE_LIMIT`，默认关闭，按需开启），与模型协议面分开计数、额度独立。
+- **npm 源按需回源的并发与缓存上限**：`GET /npm/…` 触发的上游 tarball 按需回源有全局并发上限（`DSH_EE_NPM_FETCH_CONCURRENCY`，默认 16；名额满时排队等待，最多 `DSH_EE_NPM_FETCH_QUEUE_TIMEOUT`（默认 60s），超时或队列也满才返回 503 + `Retry-After`，npm 会自动退避重试），避免一个员工令牌循环请求不同大包/版本就同时拉起任意多个上游下载；已缓存 / 已上架的 tarball 直接读盘，不占名额。全部 tarball blob（本地 `blobs` 目录或对象存储 bucket 前缀）可设总量上限（`DSH_EE_NPM_CACHE_MAX_BYTES`，默认不限，按需开启；开启前确认上限高于当前用量）：达到上限后拒绝**新的写盘**——按需回源、同步预载、企业作用域发布与离线导入都会在写盘前返回 507（文案说明调整方式），已缓存 / 已上架 / 审核中的内容与审核动作照常工作、不会被删除；不做自动淘汰（缓存按内容寻址、无法安全判断旧 blob 是否还有版本引用，删错会导致已上架版本丢失内容），空间不足时由管理员调大上限或人工清理。用量按「启动扫描 + 写入累加」统计（本地扫目录，对象存储列出 bucket 前缀），写盘前距上次全量扫描超过 5 分钟会先重扫一次（多实例共享时把低估压到一个扫描周期内）。`/npm/*` 也可开启每令牌限流（`DSH_EE_NPM_RATE_LIMIT`，默认关闭，按需开启），与模型协议面分开计数、额度独立。
 - **接入限流与请求 ID**：`/v1/*`、`/beta/*` 与 `/mcp` 按令牌做固定窗口限流（同一令牌共用一份额度），默认每分钟 60 次，可用 `DSH_EE_RATE_LIMIT` 调整，`0` 或 `off` 关闭。计数在数据库 `shared_rate_limits` 表里：多实例连同一个库时是**所有实例合计**的一份额度，不会按实例数量放大（窗口按分钟对齐，部署建议开 NTP）。数据库不可用时退回进程内限流（每实例一份额度）并写告警日志：仍然限流，不会 fail open，也不会因为限流存储故障把协议面整体打成 5xx。超限返回 429，带 `Retry-After` 与 `X-RateLimit-Limit/Remaining/Reset`；正常响应也带 `X-RateLimit-*`，便于客户端提前退避。所有响应带 `X-Request-Id`：请求里已有合法值时原样沿用（不覆盖），否则服务端生成；同一个 id 会写进访问日志，方便和客户端 / 反向代理对账。限流只影响错误头，不改 `/v1` 的 OpenAI 错误体与 `/mcp` 的 JSON-RPC 错误体形状。
+- **链路追踪与慢请求日志**：设置 `DSH_EE_OTEL_ENDPOINT` 后通过 OTLP/HTTP 导出 OpenTelemetry traces；入口请求、模型/扩展/连接复用的 `upstream` 客户端、OIDC 与目录下载有 span，并转发 W3C `traceparent`。访问日志超过 `DSH_EE_SLOW_REQUEST_MS` 记 `WARN`；启用追踪时同一条日志带 `trace_id`。详见 [docs/operations.md](../docs/operations.md) §7、§7.2。
 - **API 客户端（client_credentials）**：给第三方 Harness / CI 按集成方注册 `client_id` / `client_secret`（`POST /api/admin/clients`，需要 `keys.manage`），客户端用 `POST /api/auth/client-token` 换 1 小时有效的 `ee_at_`，不必把管理员令牌交给对方。scope 取注册范围 ∩ owner 账号当前权限（收权立即生效）；secret 只存 sha256、只在创建时显示一次；凭据失败统一 `invalid_client`，换 token 按 IP 限流。详见 [docs/token-lifecycle.md](../docs/token-lifecycle.md) §6。
 - **设备登录**：`POST /api/device/code` 发起 RFC 8628 设备码流程，员工在 `/device` 登录并确认；设备令牌只能领取一次，默认滑动有效 90 天，同账号同设备再次登录会吊销旧令牌。机器人账号由管理员创建并指定负责人，不能会话登录。
 - **技能、提示词、微应用**：存在 `assets` / `asset_versions`；员工提交的版本在白名单模式下要审核。DSH 通过 `GET /api/dsh/catalog`（带 ETag，没变化回 304）拿到自己此刻应有的目录，`GET /api/dsh/skills/{name}` 取正文。提示词与微应用以「只给人调用」的 skill 下发（DSH 里输入 `/名字`）。
-- **企业连接（MCP 网关）**：`/mcp` 是一个 Streamable HTTP MCP 服务，聚合员工有权使用的全部连接，工具名 `<连接>__<工具>`。上游可以是 MCP 服务，也可以是导入的 OpenAPI 文档（每个操作一个工具，写操作默认关闭）。凭据用主密钥加密存在 dsh-ee，按员工逐次校验后带上凭据转发，调用记入 `connection_calls`。同一连接可有多份命名共享凭据，`spec.auth.shared_name` 选择实际使用的一份，空值继续用原来的默认凭据；最近调用记录所选名称。详见 [docs/named-shared-credentials.md](../docs/named-shared-credentials.md)。GET `/mcp` 打开事件流，能力目录变化时推 `notifications/tools/list_changed`。
+- **企业连接（MCP 网关）**：`/mcp` 是一个 Streamable HTTP MCP 服务，聚合员工有权使用的全部连接，工具名 `<连接>__<工具>`。上游可以是 MCP 服务，也可以是导入的 OpenAPI 文档（每个操作一个工具，写操作默认关闭）。凭据用主密钥加密存在 dsh-ee，按员工逐次校验后带上凭据转发，调用记入 `connection_calls`。同一连接可有多份命名共享凭据，`spec.auth.shared_name` 选择实际使用的一份，空值继续用原来的默认凭据；最近调用记录所选名称。重新同步工具时，已批准工具的定义（描述、Schema、读写属性、OpenAPI 请求定义）发生变化会先停用，并在资源详情页标记 `needs_review`，管理员重新启用即确认。详见 [docs/named-shared-credentials.md](../docs/named-shared-credentials.md) 与 [docs/plugins.md](../docs/plugins.md) §9.4。GET `/mcp` 打开事件流，能力目录变化时推 `notifications/tools/list_changed`。
 - **DSH 接入插件**：dsh-ee 按系统设置生成 `<主作用域>/dsh-connect`（远程技能来源、插件内 MCP 桥、可选模型提供方与插件索引、自动安装必装插件），内容变化时自动发布新版本。插件每次请求现取 DSH 凭据库中的 `DSHEE_TOKEN`，支持 `/ee-login`、`/ee-status`、`/ee-logout`，失效时清理旧凭据并同步 npm 配置。
 - **一键接入**：macOS / Linux 执行 `curl -fsSL <dsh-ee>/setup.sh | sh`，Windows 执行 `irm <dsh-ee>/setup.ps1 | iex`。脚本走设备码登录，把 npm 源与令牌写进 DSH profile 目录的 `.npmrc`（`$DSH_HOME/profiles/<profile>/.npmrc`，DSH 跑 pnpm 时的工作目录；不改 `~/.npmrc`，`DSH_EE_GLOBAL_NPMRC=1` 时才额外写全局），以及权限为 0600 的 `$DSH_HOME/dsh-ee/token.pending`，插件首次启动将令牌导入凭据库后删除待导入文件。`setup.sh --token <令牌>` 或 `DSH_EE_TOKEN` 保留手动 / CI 流程，并继续写 `$DSH_HOME/.env`。服务地址由 `DSH_EE_PUBLIC_URL` 或请求地址决定。不想用终端的员工可以在 DSH 插件页「添加插件」里粘贴免登录地址 `<dsh-ee>/dl/connect/dsh-connect-<版本>.tgz`（接入指南页显示），接入插件登录后自己维护 profile 的 `.npmrc`。
 - **升级与回滚**：升级数据库会自动新增令牌表和列，原主密钥必须保留。回滚到旧服务端后 `ee_at_` 不可用，需要改回旧 `ee_npm_` / `sk-ee-`；旧版会忽略新增表和列。
@@ -70,6 +74,7 @@ Go 写的 dsh-ee 服务端。目前实现：
 - 「检查连接」请求上游 `/models`；上游不提供该接口时，用一个已配置的模型发一次 `max_tokens=1` 的对话验证。结果会存下来显示在管理端。
 - **DeepSeek 工具代理**：`/v1/files`、`/v1/tools/asr|tts|search|fetch|ocr` 与 Anthropic 兼容 `/anthropic/v1/files` 复用同一套 Bearer 鉴权（`models` scope + `llm.use`），按 `DSH_EE_DEEPSEEK_PROVIDER` 选一个上游（默认第一个启用且 `vendor=deepseek` 的线路），把 multipart / 查询串 / JSON 原样转发，不解析、不落盘、不缓存。Files/OCR/ASR/TTS/Search/Fetch 与 Anthropic 兼容 Files 都按上游工具计费，**不写 token 用量统计**、不占月度 token 额度；`file_id` 与所选上游绑定，Anthropic 兼容 Files 需带 `anthropic-beta: files-api-2025-04-14`。这些接口默认只允许管理员与机器人/服务账号（普通员工 403），普通员工在聊天里引用 `file_id` 也会被拦下；上传/删除/列文件写 `files.*` 审计（只记 `file_id`，不记文件名/内容）。详见 [../docs/dev/deepseek-tools.md](../docs/dev/deepseek-tools.md)。
 - 用量细项：网关从上游响应的 `usage` 里解析 `prompt_tokens` / `completion_tokens` / `total_tokens`，并在上游提供时另存两项细项——OpenAI 兼容格式的 `completion_tokens_details.reasoning_tokens` 与 `prompt_tokens_details.cached_tokens`，以及 DeepSeek 顶层的 `prompt_cache_hit_tokens` / `prompt_cache_miss_tokens`（命中数优先取嵌套 `cached_tokens`，其次 `prompt_cache_hit_tokens`，只给未命中数时按 `prompt_tokens - miss` 推回）。流式请求看最后一块的 `usage`；上游没给细项、旧响应或客户端中途停止时两项细项按 0 记，估算兜底仍只估 prompt / completion。细项不改变 `total_tokens` 与额度口径，月报、运营统计、个人用量接口在原有字段之外多返回 `reasoning_tokens` / `cached_tokens`。
+- **模型费用**：每个模型可配置输入 / 输出 / 缓存输入价格（单位：元 / 百万 token，0 表示未定价）；网关每次记账时按当时价格计算并写入 `usage_logs.cost`，修改价格不回算历史。缓存输入价未设置时按输入价计；推理 token 含在 completion 里，按输出价计。月度报告返回窗口内总费用、各部门费用和上月费用；报告参数可设置每月模型费用预算，用于页面上的预算对照，**不做强制拦截**。
 
 ## 员工 DSH 依赖镜像（Python / Java）
 
@@ -124,7 +129,7 @@ Raw 代理按相对路径访问指定的公网 HTTP(S) 基础地址，不接受�
 
 DSH 的 `dsh plugin add` 在 profile 目录里转发给 pnpm，所以「能力市场」的核心就是一个 npm registry。dsh-ee 自己实现了 npm 协议需要的那部分：
 
-- **packument / tarball**：`GET /npm/<包名>`（支持 `Accept: application/vnd.npm.install-v1+json` 精简文档）、`GET /npm/<包名>/-/<文件>.tgz`。tarball 按 sha512 内容寻址存在 `DSH_EE_DATA_DIR/blobs`。
+- **packument / tarball**：`GET /npm/<包名>`（支持 `Accept: application/vnd.npm.install-v1+json` 精简文档）、`GET /npm/<包名>/-/<文件>.tgz`。tarball 按 sha512 内容寻址存在 `DSH_EE_DATA_DIR/blobs`，或配置 `DSH_EE_S3_*` 后存进 S3/MinIO。
 - **发布**：`npm publish` / `pnpm publish`，或网页上传 `npm pack` 的 `.tgz`。只能发布到企业作用域（系统设置里的主作用域 + 其它内部作用域）；包的第一个发布者是负责人，之后只有他和有「管理能力与审核」权限的人能发新版本；同一版本号永远不能重发（被驳回、下架的也不行）。对外的清单以 **tarball 里的 package.json 为准**，与发布元数据不一致（name / version / 摘要）直接拒收，防 manifest confusion。
 - **审核状态**（逐版本）：`pending` 待审核 → `published` 已上架 / `rejected` 已驳回；已上架可 `unpublished` 下架，下架与驳回可恢复。只有 `published` 的版本出现在 packument、能下载、进 DSH 索引；`latest` 指向未上架版本时自动回落到最高的已上架正式版。收录模式为「开放」时发布即上架（自动检查有失败项的仍进待审核）。npm CLI 或网页上传产生待审版本时，可按飞书设置发出审批卡，卡内通过/驳回复用同一个审核器，发布者收到结果通知；批量预载与导入的卡片另列后续批次。详见 [docs/feishu.md](../docs/feishu.md)。
 - **自动检查**（发布、预载、导入时做，审核页展示）：`dsh.bundle` 与 `patch` 文件是否存在且路径安全、安装脚本、疑似密钥与敏感文件（`.env`、`.npmrc`、私钥、各家 token 格式）、License、`engines.dsh`、社区依赖、体积。
@@ -172,7 +177,7 @@ go run ./cmd/seed
 
 ### 命令行（CLI）
 
-`dsh-ee` 二进制里也带写扩展、发布预检、只读诊断等子命令（`dsh-ee help`；完整清单见 [docs/cli.md](../docs/cli.md)）。
+`dsh-ee` 二进制里也带写扩展、发布预检、只读诊断、离线备份/恢复等子命令（`dsh-ee help`；完整清单见 [docs/cli.md](../docs/cli.md)）。
 输出语言可用 `--lang en` 或 `DSH_EE_LANG`/`LANG` 切换，默认中文。
 
 ### 接 OceanBase
@@ -203,6 +208,7 @@ OceanBase 单机最低也要几 GB 内存，本地机器紧张时先用 TiDB 调
 | `DSH_EE_REFRESH_GRACE` | 轮换宽限，默认 `0`（严格：旧 refresh 再次出现即按复用吊销整族）；允许 `0`–`5m`，>0 时宽限期内重试原样返回上次响应 |
 | `DSH_EE_SESSION_TTL` | 会话有效期，默认 `168h` |
 | `DSH_EE_DATA_DIR` | 数据目录（npm tarball、上游缓存），默认 `./data`；容器里是 `/data` |
+| `DSH_EE_S3_ENDPOINT` / `DSH_EE_S3_BUCKET` / `DSH_EE_S3_REGION` / `DSH_EE_S3_PREFIX` / `DSH_EE_S3_ACCESS_KEY` / `DSH_EE_S3_SECRET_KEY` | S3/MinIO 对象存储后端。四个连接参数（endpoint、bucket、access key、secret key）要一起设置；设置后内容寻址 blob（npm tarball、知识库原件、包源文件等）写对象存储，`DSH_EE_DATA_DIR/blobs` 不再使用。bucket 必须已存在，默认 region `us-east-1`、前缀 `blobs/`。静态凭据，不是 IAM 角色；凭据至少需要 ListBucket、PutObject、GetObject（含 HeadObject），启动时会检查 bucket 并统计用量 |
 | `DSH_EE_PUBLIC_URL` | 对外地址，如 `https://dsh.acme.internal`；npm 的 tarball 地址按它生成，不填时按请求的 Host / `X-Forwarded-*` 推断 |
 | `DSH_EE_DB_WAIT` | 启动时等数据库就绪的最长时间，默认 `2m`（compose 里是 `15m`） |
 | `DSH_EE_BACKGROUND_LEASE` | 多实例后台任务租约开关，默认 `true`：周期任务每轮先抢数据库 `background_leases` 表中的租约，只有 leader 实例执行；单实例也安全。设为 `false` 时每个实例都会执行周期任务，只应在确认单实例部署时关闭 |
@@ -210,9 +216,13 @@ OceanBase 单机最低也要几 GB 内存，本地机器紧张时先用 TiDB 调
 | `DSH_EE_LOGIN_IP_LIMIT` | 同一客户端 IP 在窗口内允许的登录失败次数，默认 `50`；设为 `0` / `off` 关闭 |
 | `DSH_EE_LOGIN_IP_WINDOW` | 按 IP 统计登录失败的固定窗口，默认 `15m`，取值 `1m`～`24h` |
 | `DSH_EE_METRICS` | 设为 `true` 时开放 `GET /metrics`（Prometheus 文本格式，只允许本机 / 内网抓取）；默认关闭 |
+| `DSH_EE_SLOW_REQUEST_MS` | 访问日志里耗时达到该毫秒数的请求记 `WARN`；默认 `0` 关闭 |
+| `DSH_EE_OTEL_ENDPOINT` | OpenTelemetry OTLP/HTTP traces 端点（完整 URL 或 base URL；只给 base 时补 `/v1/traces`）；默认空，关闭链路追踪 |
+| `DSH_EE_OTEL_SERVICE_NAME` | 链路追踪的 `service.name`，默认 `dsh-ee` |
+| `DSH_EE_OTEL_SAMPLE_RATIO` | 根 span 采样比例，`0`～`1`，默认 `1` |
 | `DSH_EE_RATE_LIMIT` | `/v1/*`、`/beta/*` 与 `/mcp` 的每令牌限流，单位「次/分钟」，默认 `60`；`0` 或 `off` 关闭。计数在数据库 `shared_rate_limits` 里，多实例部署时是合计额度（窗口按分钟对齐，依赖各实例时钟同步）；数据库不可用时退回单实例内存限流 |
 | `DSH_EE_NPM_RATE_LIMIT` | `/npm/*`（packument、tarball、publish 等）的每令牌限流，单位「次/分钟」，默认 `0` = 关闭，由运维按需开启（一次大项目安装可能上千请求，开启时建议 ≥3000）。与 `DSH_EE_RATE_LIMIT` 使用各自的 key、互不占用额度；同样落数据库共享计数，超限返回 429 + `Retry-After`/`X-RateLimit-*`，npm CLI 会自动退避重试 |
-| `DSH_EE_NPM_CACHE_MAX_BYTES` | npm 缓存（`blobs` 目录里全部 tarball）的总字节上限，默认 `0` = 不限，按需开启；支持单位 `KiB/MiB/GiB/TiB`（也接受纯字节数），`0` 或 `off` 表示不限。超限后拒绝**新的写盘**（上游按需回源、同步预载、发布、离线导入）并返回 507、错误文案带调整方式；已缓存 / 已上架内容与审核动作不受影响，不删除已有内容、不做自动淘汰。**开启前先确认当前用量**（启动日志「npm 缓存用量」或 `du -sh blobs`），上限要留足余量，否则开启后新写盘立即 507。用量每 5 分钟由下一次写盘触发重扫（多实例共享盘时低估最多一个扫描周期） |
+| `DSH_EE_NPM_CACHE_MAX_BYTES` | npm 缓存（全部 tarball blob；本地 `blobs` 目录或对象存储 bucket 前缀）的总字节上限，默认 `0` = 不限，按需开启；支持单位 `KiB/MiB/GiB/TiB`（也接受纯字节数），`0` 或 `off` 表示不限。超限后拒绝**新的写盘**（上游按需回源、同步预载、发布、离线导入）并返回 507、错误文案带调整方式；已缓存 / 已上架内容与审核动作不受影响，不删除已有内容、不做自动淘汰。**开启前先确认当前用量**（启动日志「npm 缓存用量」；本地也可 `du -sh blobs`），上限要留足余量，否则开启后新写盘立即 507。用量每 5 分钟由下一次写盘触发重扫（多实例共享时低估最多一个扫描周期） |
 | `DSH_EE_NPM_FETCH_CONCURRENCY` | `GET /npm/…` 触发的上游按需回源 tarball 并发上限（每实例），默认 `16` |
 | `DSH_EE_NPM_FETCH_QUEUE_TIMEOUT` | 回源名额满时排队等待的最长时间，默认 `60s`（`0`～`10m`）；超时或排队人数超过「并发 × 32」返回 503 + `Retry-After`。`0`/`off` 不排队、满员立即 503 |
 | `DSH_EE_CLIENT_TOKEN_PER_MINUTE` | `POST /api/auth/client-token`（API 客户端 client_credentials）每 IP 每分钟最多换几次 token，默认 `120`；`0` 或 `off` 关闭。只防用错误 secret 撞库 / 刷库 |
@@ -262,9 +272,15 @@ curl -fsS http://127.0.0.1:8080/readyz    # 依赖就绪；-f 让 503 以非 0 �
 | GET | `/healthz` | 存活探针：只证明进程能响应，不查数据库 / 磁盘 |
 | GET | `/readyz` | 就绪探针：数据库、迁移、数据目录、主密钥；未就绪返回 `503` |
 | POST | `/api/auth/login` | `{username, password}` |
+| POST | `/api/auth/login/mfa` | `{mfa_token, code}`：密码登录后的第二步；`mfa_token` 为 5 分钟内有效的短期挑战 |
 | POST | `/api/auth/logout` | |
 | POST | `/api/auth/refresh` | 刷新令牌轮换：`{refresh_token, client_kind?}` → 新 `{access_token, refresh_token, expires_in, refresh_expires_in, scopes, client_kind}`；需要开启 `DSH_EE_REFRESH_TOKENS`（关闭时 404）；旧 refresh 复用会吊销整族并返回 401 `invalid_grant` |
 | POST | `/api/auth/introspect` | 令牌自省：Bearer 查自己，管理员用会话 + `{token}` 查任意令牌；只返回元数据（不返回明文 / 哈希） |
+| GET | `/scim/v2/ServiceProviderConfig` | SCIM 2.0 发现接口；`Authorization: Bearer scim_…` |
+| GET / POST | `/scim/v2/Users` | SCIM 用户列表（`filter=userName eq "…"` / `externalId eq "…"`，`startIndex` / `count`） / 预建 OIDC 用户；请求体用 `application/scim+json` |
+| GET / PUT / PATCH / DELETE | `/scim/v2/Users/{id}` | 读取 / 整体替换 / 局部更新（含 `active`）/ 停用；`DELETE` 后从 SCIM 列表消失，账号保留并可被重新开通 |
+| GET / POST | `/api/admin/scim/tokens` | 管理员列出 / 生成 SCIM Bearer 令牌；明文只在创建响应返回一次；需要 `settings.manage` |
+| DELETE | `/api/admin/scim/tokens/{id}` | 撤销 SCIM 令牌；立即生效；需要 `settings.manage` |
 | POST | `/api/embed/sessions` | 宿主后端换一次性嵌入 code：`Authorization: Bearer ee_at_`（需 `agent` scope），`{app, host_origin, next?}`；需要开启 `DSH_EE_EMBED_CROSS_SITE`；60 秒一次性（sha256 落库，跨实例可用），绑定用户+应用+宿主 origin；每 IP 限流 |
 | POST | `/api/auth/embed/exchange` | iframe 同源调用：`{code}` → `{token:"ee_emb_…", limited:true, expires_in}`；不 Set-Cookie；code 跨实例一次性，限流跨实例合计 |
 | POST | `/api/auth/embed/logout` | `Authorization: Bearer ee_emb_…` 撤销本次嵌入会话（`revoked_at` 软删除，所有实例立即生效）；不影响网页会话 |
@@ -274,6 +290,10 @@ curl -fsS http://127.0.0.1:8080/readyz    # 依赖就绪；-f 让 503 以非 0 �
 | GET | `/api/auth/me` | 当前用户、角色、有效权限点、是否超级管理员 |
 | GET | `/api/me/menus` | 当前用户能访问的菜单（已按权限过滤，含隐藏页面） |
 | POST | `/api/auth/password` | `{old_password, new_password}`，成功后所有会话失效 |
+| POST | `/api/me/mfa/setup` | `{password}`：生成待确认的 TOTP 密钥、`otpauth_url` 与 PNG 二维码；重复调用会覆盖未确认的密钥 |
+| POST | `/api/me/mfa/enable` | `{code}`：确认验证码后启用 TOTP |
+| POST | `/api/me/mfa/disable` | `{password, code}`：关闭自己的 TOTP |
+| DELETE | `/api/admin/users/{id}/mfa` | 管理员重置指定用户的 TOTP，并让该用户的会话失效；需要 `users.manage` |
 | GET | `/api/me/keys` | 旧版 key、本月用量与额度 |
 | POST | `/api/me/keys` | 自助创建旧版 key `{name, expires_at?}`，明文只返回这一次 |
 | DELETE | `/api/me/keys/{id}` | 吊销自己的旧版 key |
@@ -286,6 +306,10 @@ curl -fsS http://127.0.0.1:8080/readyz    # 依赖就绪；-f 让 503 以非 0 �
 | DELETE | `/api/admin/permissions/{code}` | 删除自定义权限点（仍被菜单引用时拒绝） |
 | GET / POST | `/api/admin/roles` | 角色列表（含权限与人数） / 新建 `{code, name, description, permissions[]}` |
 | PATCH / DELETE | `/api/admin/roles/{id}` | 修改 `{name, description, permissions}` / 删除（内置角色不能删） |
+| GET / POST | `/api/admin/access-reviews` | 访问评审列表 / 新建 `{title, scope?}`；`scope` 为 `privileged`（默认，管理类角色）或 `all`，创建时快照当前角色分配 |
+| GET | `/api/admin/access-reviews/{id}` | 评审详情与角色分配条目 |
+| POST | `/api/admin/access-reviews/{id}/items/{itemID}` | `{decision: "keep" \| "revoke"}`；撤销立即移除用户角色，复用角色分配的越权 / 不能改自己 / 互斥 / 最后超级管理员约束 |
+| POST | `/api/admin/access-reviews/{id}/close` | 关闭评审；还有未决定条目时拒绝。关闭后决定不可再改 |
 | GET / POST | `/api/admin/menus` | 全部菜单 / 新建 `{kind, title, path, page_key, icon, permission, parent_id, sort, visible}` |
 | PATCH / DELETE | `/api/admin/menus/{id}` | 修改 / 删除（分组下有子项时拒绝） |
 | PUT | `/api/admin/menus/order` | `{items: [{id, parent_id, sort}]}` 调整排序与分组 |
@@ -345,7 +369,7 @@ curl -fsS http://127.0.0.1:8080/readyz    # 依赖就绪；-f 让 503 以非 0 �
 | POST / GET | `/anthropic/v1/files` | Anthropic 兼容 Files 代理：上传（≤100 MiB）/ 列表，需 `anthropic-beta: files-api-2025-04-14` |
 | GET / DELETE | `/anthropic/v1/files/{id}` | Anthropic 兼容 Files 代理：查 / 删单个文件；鉴权可用 Bearer 或 `x-api-key` |
 | POST | `/v1/responses`、`/responses` | OpenAI Responses API 兼容（v0）：`vendor=deepseek` 上游原生透传，其余 vendor 转 chat completions（降级）；`/responses` 是 DeepSeek 习惯的等价别名；见 [../docs/dev/responses-api.md](../docs/dev/responses-api.md) |
-| GET | `/metrics` | 最小监控指标（Prometheus 文本格式）。需 `DSH_EE_METRICS=true`，且只允许本机 / 内网来源抓取；含登录失败 / 限流计数、记账成功的推理 / 缓存命中 token 累计数（进程内累计，重启清零），以及嵌入指标 `dsh_ee_embed_sessions_active` / `dsh_ee_embed_denied_total` |
+| GET | `/metrics` | 监控指标（Prometheus 文本格式）。需 `DSH_EE_METRICS=true`，且只允许本机 / 内网来源抓取；含按路由模板的 HTTP 请求数与耗时直方图、按上游/模型的模型调用数与耗时直方图、登录失败 / 限流计数、记账成功的推理 / 缓存命中 token 累计数（进程内累计，重启清零），以及嵌入指标 `dsh_ee_embed_sessions_active` / `dsh_ee_embed_denied_total` |
 
 协议面（`/v1/*`、`/beta/*` 与 `/mcp`）的限流与 `X-Request-Id` 见上面「能力中心与 DSH 接入」；成功和 429 响应都带 `X-RateLimit-*`，429 另带 `Retry-After`。
 
@@ -378,10 +402,13 @@ curl localhost:8080/v1/chat/completions -H 'Authorization: Bearer sk-ee-…' -H 
 ## 已知限制
 
 - 额度按 UTC 自然月重置，检查在请求前做，单次请求可能略微超出额度。
-- 登录限流在进程内存里，多实例部署时按实例各自计数（需要更严的登录防爆破时，建议在反向代理 / WAF 层再加一层）。登录失败先按用户名锁（15 分钟 5 次），再按客户端 IP 固定窗口限流（默认 15 分钟 50 次，只统计用户名或密码错误），两者都在单实例内存里。
+- 登录失败先按（用户名, IP）锁（15 分钟 5 次），再按客户端 IP 固定窗口限流（默认 15 分钟 50 次，只统计用户名或密码错误）；失败状态放在数据库表 `login_limits` 里，多实例共享同一份计数，只存 key 的 sha256。数据库不可用时退回实例内存计数，仍有限流，但多实例下额度会按实例数量放大。
 - 按 IP 限流默认值取得比较宽，避免公司多人共用一个出口 IP 时把整个出口封死；如果出口 IP 背后人数很多，可以调大 `DSH_EE_LOGIN_IP_LIMIT`，或设成 `0` / `off` 关闭。`/metrics` 的登录计数也是进程内累计，重启清零、多实例各自独立。嵌入的 `dsh_ee_embed_denied_total` 同样是进程内计数；`dsh_ee_embed_sessions_active` 是数据库里的全库活跃会话数，多实例抓取到的是同一个值（Prometheus 用 `max()` 而不是 `sum()`），数据库不可用时这一行省略。
+- 设备码发起 / 轮询与 API 客户端换令牌按 IP 的固定窗口计数在数据库表 `ip_rate_limits`（kind + IP 摘要），多实例共享同一份额度；窗口起点由第一次请求决定，依赖各实例时钟同步。数据库不可用时退回实例内存计数，仍然限流。
 - `/v1/*`、`/beta/*` 与 `/mcp` 的每令牌限流计数在数据库（`shared_rate_limits`），多实例部署时是所有实例合计的额度；窗口按 wall clock 对齐，依赖各实例时钟同步（部署时开 NTP），边界有几秒偏差时额度最多多放出一小截，不会成倍放大。
 - 共享限流在数据库不可用时退回单实例内存计数：仍然会 429，不会 fail open，也不会把 `/v1`、`/mcp` 整体打成 5xx；代价是多实例下额度暂时放大 N 倍，并会限频写告警日志。为避免无效令牌把限流表刷大，每个实例每个窗口最多为 1 万个 key 建行；其后的陌生 key 共用一个溢出 key（所有实例、所有陌生令牌合计不超过一次正常令牌额度），正常令牌数量远低于这个量级。
-- 多实例部署：周期后台任务（LDAP/飞书/知识源同步、上游检查、接入插件发布、Desktop 版本同步、到期与清理）已用数据库租约选主（`background_leases`，默认开启，见 [docs/operations.md](../docs/operations.md) §9.2），同一任务不会重复执行；但登录限流、上游 packument 的内存缓存、MCP 事件流等仍在单个进程里，多个实例同时启动时数据库迁移由 `migration_lock` 行锁串行化（同一时刻只有一个实例迁移，其余等待），tarball 存在本地磁盘，多实例需要共享存储（NFS 等）或以后改成对象存储。启动时的 `FailRunningJobs` 已按实例（主机名+监听地址）做作业级归属（`sync_jobs.owner`）：管理员手动触发的镜像任务与离线包导入都记在创建它的实例名下，启动时只中断本实例与升级前无归属的 running 任务，不再误伤其它在线实例正在跑的任务；滚动升级期间旧版本实例创建的任务没有归属，仍可能被新实例启动时标中断。
+- 多实例部署：周期后台任务（LDAP/飞书/知识源同步、上游检查、接入插件发布、Desktop 版本同步、到期与清理）已用数据库租约选主（`background_leases`，默认开启，见 [docs/operations.md](../docs/operations.md) §9.2），同一任务不会重复执行；登录失败限流已用 `login_limits` 共享，设备码与 API 客户端 IP 限流已用 `ip_rate_limits` 共享。但上游 packument 的内存缓存、MCP 事件流等仍在单个进程里，多个实例同时启动时数据库迁移由 `migration_lock` 行锁串行化（同一时刻只有一个实例迁移，其余等待），tarball 默认存在本地磁盘，可配置 S3/MinIO 对象存储（见下），否则多实例需要共享存储（NFS 等）。启动时的 `FailRunningJobs` 已按实例（主机名+监听地址）做作业级归属（`sync_jobs.owner`）：管理员手动触发的镜像任务与离线包导入都记在创建它的实例名下，启动时只中断本实例与升级前无归属的 running 任务，不再误伤其它在线实例正在跑的任务；滚动升级期间旧版本实例创建的任务没有归属，仍可能被新实例启动时标中断。
 - 离线包没有签名（导入时只校验每个 tarball 的 sha512）；dshfind 签名种子包对接后再加 ed25519 校验。
+- 链路追踪只覆盖入口 HTTP、模型/扩展/连接复用 `upstream` 的请求、OIDC 和目录下载；npm 上游、DSH 发行包下载等使用独立 HTTP 客户端的请求暂未加 client span。OTLP 导出是异步批量，collector 不可用不影响业务请求。
+- 对象存储模式只覆盖内容寻址 blob（npm tarball、知识库原件、包源文件等）；品牌图、Desktop 安装包、运行时产物仍在本地数据目录。`blob-gc` 不支持对象存储模式；bucket 清理需用生命周期或外部工具。只支持静态 S3 凭据，不支持 IAM 角色。
 - 上游支持匿名、Bearer 令牌及 Basic 用户名密码认证的 npm 兼容端点；不提供 Maven、PyPI、OCI 等协议适配。配置方式见「企业制品仓库上游」。
