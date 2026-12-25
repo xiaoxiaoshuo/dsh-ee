@@ -68,7 +68,7 @@ async function fakeFeishu() {
     }
     if (url.pathname.startsWith("/open-apis/contact/")) {
       if (req.headers.authorization !== "Bearer tenant-feishu") return json(401, { error: "unauthorized" });
-      if (url.pathname.includes("parentchildren")) return json(200, { code: 0, data: { items: [state.department], has_more: false } });
+      if ((url.pathname.includes("/departments/") && url.pathname.endsWith("/children"))) return json(200, { code: 0, data: { items: [state.department], has_more: false } });
       if (url.pathname.includes("find_by_department")) return json(200, { code: 0, data: { items: state.users, has_more: false } });
     }
     return json(404, { error: "not found", path: url.pathname });

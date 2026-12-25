@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"github.com/go-sql-driver/mysql"
 	"github.com/hikariming/dsh-ee/server/internal/directory"
+	"math"
 	"net/netip"
 	"net/url"
 	"os"
@@ -40,6 +41,20 @@ type Config struct {
 	LoginIPWindow time.Duration
 	// 是否开放 GET /metrics（Prometheus 文本格式，只允许本机 / 内网抓取）。默认关闭。
 	Metrics bool
+	// 审计日志增量外发：空表示关闭；投递目标必须是 http(s) 的完整 URL。
+	AuditWebhookURL string
+	// 可选的 HMAC-SHA256 共享密钥；请求体签名放在 X-DshEE-Signature。
+	AuditWebhookSecret string
+	// 首次启用时是否从审计表最早一条开始补发；默认 false，只从当前最大 id 之后开始。
+	AuditWebhookBackfill bool
+	// 访问日志里耗时达到这个值的请求记 WARN；0 表示不按耗时分级。DSH_EE_SLOW_REQUEST_MS。
+	SlowRequestThreshold time.Duration
+	// OpenTelemetry OTLP/HTTP traces 端点；为空关闭链路追踪。DSH_EE_OTEL_ENDPOINT。
+	OTLPEndpoint string
+	// 追踪的 service.name；默认 dsh-ee。DSH_EE_OTEL_SERVICE_NAME。
+	OTELServiceName string
+	// 根 span 采样比例；默认 1。DSH_EE_OTEL_SAMPLE_RATIO。
+	OTELSampleRatio float64
 	// 公开协议面（/v1/*、/beta/* 与 /mcp）的每令牌限流，单位「次/分钟」；默认 60，0 或 off 关闭。
 	RateLimitPerMinute int
 	// npm 源（/npm/*）的每令牌限流，单位「次/分钟」；默认 0 = 关闭（运维按需开启，
@@ -95,7 +110,14 @@ type Config struct {
 	BootstrapAdminPassword string
 	// 本地数据目录：npm 包 tarball、上游元数据缓存。
 	DataDir string
-	Runtime runtime.Settings
+	// 内容寻址 blob 的 S3/MinIO 后端；S3Bucket 为空时用 DataDir/blobs 本地存储。
+	S3Endpoint  string
+	S3Bucket    string
+	S3Region    string
+	S3Prefix    string
+	S3AccessKey string
+	S3SecretKey string
+	Runtime     runtime.Settings
 	// 对外访问地址（如 https://dsh.acme.internal），用于生成 tarball 下载地址；
 	// 为空时按请求的 Host / X-Forwarded-* 推断。
 	PublicURL string
@@ -179,6 +201,8 @@ func Load() (*Config, error) {
 		LoginIPLimit:           50,
 		LoginIPWindow:          15 * time.Minute,
 		RateLimitPerMinute:     60,
+		OTELServiceName:        "dsh-ee",
+		OTELSampleRatio:        1,
 		// npm 限流与缓存上限默认关闭（0），由运维按需开启：见 DSH_EE_NPM_RATE_LIMIT /
 		// DSH_EE_NPM_CACHE_MAX_BYTES。按需回源并发闸门默认开启：16 个名额，满员排队最多 60s。
 		NpmFetchConcurrency:   16,
@@ -186,6 +210,8 @@ func Load() (*Config, error) {
 		LLMMaxInflightPerUser: 8,
 		ClientTokenPerMinute:  120,
 		DataDir:               getenv("DSH_EE_DATA_DIR", "./data"),
+		S3Region:              "us-east-1",
+		S3Prefix:              "blobs/",
 		PublicURL:             strings.TrimRight(os.Getenv("DSH_EE_PUBLIC_URL"), "/"),
 		DBWait:                2 * time.Minute,
 		BackgroundLease:       true,
@@ -198,6 +224,22 @@ func Load() (*Config, error) {
 	}
 	if c.DSN == "" {
 		return nil, errors.New("缺少 DSH_EE_DSN，例如 root:@tcp(127.0.0.1:4000)/dsh_ee")
+	}
+	c.S3Endpoint = strings.TrimSpace(os.Getenv("DSH_EE_S3_ENDPOINT"))
+	c.S3Bucket = strings.TrimSpace(os.Getenv("DSH_EE_S3_BUCKET"))
+	if v := strings.TrimSpace(os.Getenv("DSH_EE_S3_REGION")); v != "" {
+		c.S3Region = v
+	}
+	if v := strings.TrimSpace(os.Getenv("DSH_EE_S3_PREFIX")); v != "" {
+		c.S3Prefix = strings.TrimPrefix(v, "/")
+	}
+	c.S3AccessKey = os.Getenv("DSH_EE_S3_ACCESS_KEY")
+	c.S3SecretKey = os.Getenv("DSH_EE_S3_SECRET_KEY")
+	if c.S3Endpoint != "" || c.S3Bucket != "" || c.S3AccessKey != "" || c.S3SecretKey != "" ||
+		os.Getenv("DSH_EE_S3_REGION") != "" || os.Getenv("DSH_EE_S3_PREFIX") != "" {
+		if c.S3Endpoint == "" || c.S3Bucket == "" || c.S3AccessKey == "" || c.S3SecretKey == "" {
+			return nil, errors.New("对象存储需要同时设置 DSH_EE_S3_ENDPOINT、DSH_EE_S3_BUCKET、DSH_EE_S3_ACCESS_KEY、DSH_EE_S3_SECRET_KEY")
+		}
 	}
 	trusted, err := ParseTrustedProxies(os.Getenv("DSH_EE_TRUSTED_PROXIES"))
 	if err != nil {
@@ -476,6 +518,49 @@ func Load() (*Config, error) {
 			return nil, fmt.Errorf("DSH_EE_METRICS: %w", err)
 		}
 		c.Metrics = b
+	}
+	if v := strings.TrimSpace(os.Getenv("DSH_EE_AUDIT_WEBHOOK_URL")); v != "" {
+		u, err := url.Parse(v)
+		if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+			return nil, errors.New("DSH_EE_AUDIT_WEBHOOK_URL 必须是完整的 http:// 或 https:// 地址")
+		}
+		if u.User != nil {
+			return nil, errors.New("DSH_EE_AUDIT_WEBHOOK_URL 不应包含用户名密码；认证用 DSH_EE_AUDIT_WEBHOOK_SECRET")
+		}
+		c.AuditWebhookURL = v
+	}
+	c.AuditWebhookSecret = os.Getenv("DSH_EE_AUDIT_WEBHOOK_SECRET")
+	if v := strings.TrimSpace(os.Getenv("DSH_EE_AUDIT_WEBHOOK_BACKFILL")); v != "" {
+		b, err := strconv.ParseBool(v)
+		if err != nil {
+			return nil, fmt.Errorf("DSH_EE_AUDIT_WEBHOOK_BACKFILL: %w", err)
+		}
+		c.AuditWebhookBackfill = b
+	}
+
+	if v := strings.TrimSpace(os.Getenv("DSH_EE_SLOW_REQUEST_MS")); v != "" {
+		n, err := strconv.Atoi(v)
+		if err != nil || n < 0 {
+			return nil, errors.New("DSH_EE_SLOW_REQUEST_MS 必须是 >= 0 的整数毫秒")
+		}
+		c.SlowRequestThreshold = time.Duration(n) * time.Millisecond
+	}
+	if v := strings.TrimSpace(os.Getenv("DSH_EE_OTEL_ENDPOINT")); v != "" {
+		u, err := url.Parse(v)
+		if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+			return nil, errors.New("DSH_EE_OTEL_ENDPOINT 必须是 http(s)://host[:port][/path] 形式")
+		}
+		c.OTLPEndpoint = v
+	}
+	if v := strings.TrimSpace(os.Getenv("DSH_EE_OTEL_SERVICE_NAME")); v != "" {
+		c.OTELServiceName = v
+	}
+	if v := strings.TrimSpace(os.Getenv("DSH_EE_OTEL_SAMPLE_RATIO")); v != "" {
+		f, err := strconv.ParseFloat(v, 64)
+		if err != nil || math.IsNaN(f) || math.IsInf(f, 0) || f < 0 || f > 1 {
+			return nil, errors.New("DSH_EE_OTEL_SAMPLE_RATIO 必须是 0 到 1 之间的数")
+		}
+		c.OTELSampleRatio = f
 	}
 	// DeepSeek Chatbot 选项：只接受文档里的取值，写错让启动失败，避免以为开了其实没开。
 	switch v := strings.ToLower(strings.TrimSpace(os.Getenv("DSH_EE_SAFETY_CHECK"))); v {

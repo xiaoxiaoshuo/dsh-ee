@@ -42,7 +42,7 @@ func (f *fakeFeishuContacts) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		switch {
-		case strings.Contains(r.URL.Path, "/departments/parentchildren"):
+		case strings.Contains(r.URL.Path, "/departments/") && strings.HasSuffix(r.URL.Path, "/children"):
 			_ = json.NewEncoder(w).Encode(map[string]any{"code": 0, "data": map[string]any{"items": []feishu.Department{f.department}, "has_more": false}})
 		case strings.Contains(r.URL.Path, "/users/find_by_department"):
 			_ = json.NewEncoder(w).Encode(map[string]any{"code": 0, "data": map[string]any{"items": f.users, "has_more": false}})

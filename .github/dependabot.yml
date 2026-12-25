@@ -1,7 +1,13 @@
 # 依赖自动更新：只提 PR，不自动合并；由维护者按 CI 结果处理。
 # 只覆盖安全影响大的运行时依赖（server / web / 插件 / SDK / 发布用 Actions）；
-# 示例扩展、e2e（仅 playwright）等暂不启用，避免首次启用时一次性刷出大量 PR。
+# 示例扩展、e2e（仅 playwright）等暂不启用，避免一次性刷出大量 PR。
 # 刻意不包含没有 lockfile 的模板目录（extensions/official/legacy-local 的依赖在 CI 里临时改写、模板不提交 lockfile）。
+#
+# 为了少开 PR、少跑 CI：
+# - 服务端和网页是线上运行时，保持每周；其余（插件、SDK、Actions）每月一次。
+# - 每个目录的小版本 / 补丁合成一个 PR；大版本仍单独提，方便逐个判断兼容性。
+# - GitHub Actions 连大版本一起合成一个 PR（升级通常只是 runner 的 Node 版本）。
+# 安全更新（Dependabot security updates）不受这里的周期限制，有漏洞会单独立即提。
 version: 2
 
 updates:
@@ -13,7 +19,7 @@ updates:
       day: monday
       time: "06:00"
       timezone: Asia/Shanghai
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
     groups:
       go-minor-patch:
         patterns: ["*"]
@@ -22,11 +28,14 @@ updates:
   - package-ecosystem: gomod
     directory: /extensions/sdk-go
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Asia/Shanghai
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 2
+    groups:
+      sdk-go-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   # ---- Node / npm（含 pnpm 锁文件）----
   - package-ecosystem: npm
@@ -36,7 +45,7 @@ updates:
       day: monday
       time: "06:00"
       timezone: Asia/Shanghai
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
     groups:
       web-minor-patch:
         patterns: ["*"]
@@ -45,50 +54,60 @@ updates:
   - package-ecosystem: npm
     directory: /dsh-plugin
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Asia/Shanghai
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 2
+    groups:
+      dsh-plugin-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: npm
     directory: /sdk/typescript
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Asia/Shanghai
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 2
+    groups:
+      sdk-ts-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   - package-ecosystem: npm
     directory: /extensions/sdk-local
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Asia/Shanghai
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 2
+    groups:
+      sdk-local-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   # ---- Python ----
   - package-ecosystem: pip
     directory: /sdk/python
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Asia/Shanghai
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 2
+    groups:
+      sdk-python-minor-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
 
   # ---- GitHub Actions ----
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
-      day: monday
+      interval: monthly
       time: "06:00"
       timezone: Asia/Shanghai
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
     groups:
-      actions-minor-patch:
+      actions:
         patterns: ["*"]
-        update-types: ["minor", "patch"]

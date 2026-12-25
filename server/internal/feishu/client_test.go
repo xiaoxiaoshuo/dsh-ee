@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 )
 
@@ -33,12 +34,19 @@ func TestDirectoryPaginationAndFailures(t *testing.T) {
 		}
 		_ = json.NewEncoder(w).Encode(map[string]any{"code": 0, "tenant_access_token": "tenant-x"})
 	})
-	mux.HandleFunc("/open-apis/contact/v3/departments/parentchildren", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("/open-apis/contact/v3/departments/", func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Authorization") != "Bearer tenant-x" {
 			w.WriteHeader(401)
 			return
 		}
-		parent := r.URL.Query().Get("department_id")
+		// 真实接口是 /departments/:department_id/children（#383）；部门 ID 在路径里，不在查询参数里。
+		rest := strings.TrimPrefix(r.URL.Path, "/open-apis/contact/v3/departments/")
+		parent, ok := strings.CutSuffix(rest, "/children")
+		if !ok || parent == "" || strings.Contains(parent, "/") || r.URL.Query().Has("department_id") || r.URL.Query().Get("department_id_type") != "open_department_id" {
+			t.Errorf("子部门接口路径或参数不对：%s", r.URL.String())
+			w.WriteHeader(404)
+			return
+		}
 		items := []map[string]any{}
 		if parent == "0" {
 			items = []map[string]any{

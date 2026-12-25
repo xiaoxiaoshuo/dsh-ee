@@ -132,6 +132,10 @@ export default {
     "rotate": {
       "title": "¿Rotar la clave?",
       "action": "Rotar"
+    },
+    "removeRole": {
+      "title": "¿Quitar rol?",
+      "action": "Quitar"
     }
   },
   "api": {
@@ -157,6 +161,7 @@ export default {
     "admin-roles": "Roles y permisos",
     "admin-menus": "Menús y páginas",
     "admin-fields": "Campos y reglas de acceso",
+    "admin-access-reviews": "Revisiones de acceso",
     "admin-providers": "Acceso a modelos",
     "admin-quotas": "Cuotas",
     "admin-keys": "Gestión de tokens",
@@ -195,6 +200,7 @@ export default {
     "admin-roles": "Roles, permisos y concesiones",
     "admin-menus": "Nombres de páginas, rutas, iconos, grupos y acceso",
     "admin-fields": "Campos personalizados, reglas de acceso por campo, restricciones de administración y solicitudes de cambio",
+    "admin-access-reviews": "Revisa periódicamente las asignaciones de roles privilegiados: conserva o revoca, y cierra cuando todo esté decidido",
     "admin-providers": "Servicios de modelos upstream, claves de la empresa y modelos públicos",
     "admin-quotas": "Cuotas mensuales de tokens y modelos permitidos por usuario",
     "admin-keys": "Tokens de todos los empleados: consultar, emitir y revocar",
@@ -209,7 +215,7 @@ export default {
     "admin-distribution": "Distribución de DSH",
     "admin-settings": "Configuración global",
     "admin-brand": "Nombre de la empresa, logo, título de inicio y colores en DSH",
-    "admin-auth": "LDAP / AD e inicio de sesión único (OIDC)",
+    "admin-auth": "LDAP / AD, inicio de sesión único (OIDC / SAML) y SCIM",
     "admin-signing-keys": "Claves públicas de confianza para la firma de extensiones: añadir, retirar y revocar",
     "admin-expert-center": "Categories, featured items, block policies and per-person access lookup for experts, skills and connectors",
     "admin-directory": "Directorio empresarial registrado: validar/registrar el JSON, instalar y actualizar entradas",

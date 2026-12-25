@@ -51,7 +51,7 @@ OIDC client secret 只在登录换取 token 与组织同步获取 tenant token �
 ### 拉取
 
 - 每次使用 App ID / App Secret 请求一个 tenant token，调用 `/open-apis/auth/v3/tenant_access_token/internal`。
-- 从部门 `0` 开始遍历 `/open-apis/contact/v3/departments/parentchildren`，分页 `page_size=50`，按 `has_more` / `page_token` 进入下一页。
+- 从部门 `0` 开始逐层遍历「获取子部门列表」`/open-apis/contact/v3/departments/:department_id/children`（`department_id_type=open_department_id`，只取直接子部门），分页 `page_size=50`，按 `has_more` / `page_token` 进入下一页。
 - 同部门调用 `/open-apis/contact/v3/users/find_by_department`，同样全量分页。部门 ID 去重、`open_id` 去重后在本地按 id 排序，保证测试和同步顺序稳定。
 - 任一 HTTP 非 200、JSON 解析失败、飞书 envelope 的 `code != 0`、token 错误或分页失败，整个目录拉取失败。
 - **`users == 0` 也中止本轮**，视为配置/权限异常而不是“公司已没人”，不允许误禁用全公司账号。

@@ -132,6 +132,10 @@ export default {
     "rotate": {
       "title": "कुंजी रोटेट करें?",
       "action": "रोटेट करें"
+    },
+    "removeRole": {
+      "title": "भूमिका हटाएँ?",
+      "action": "हटाएँ"
     }
   },
   "api": {
@@ -157,6 +161,7 @@ export default {
     "admin-roles": "भूमिकाएँ और अनुमतियाँ",
     "admin-menus": "मेन्यू और पेज",
     "admin-fields": "फ़ील्ड और पहुँच नियम",
+    "admin-access-reviews": "एक्सेस समीक्षाएँ",
     "admin-providers": "मॉडल कनेक्शन",
     "admin-quotas": "कोटा आवंटन",
     "admin-keys": "टोकन प्रबंधन",
@@ -195,6 +200,7 @@ export default {
     "admin-roles": "भूमिकाएँ, अनुमति बिंदु और प्राधिकरण",
     "admin-menus": "पेज नाम, रूट, आइकन, समूह और पहुँच अनुमति",
     "admin-fields": "एक्सटेंशन फ़ील्ड, फ़ील्ड-आधारित पहुँच नियम, प्रबंधन प्रतिबंध और कॉन्फ़िगरेशन परिवर्तन अनुरोध",
+    "admin-access-reviews": "विशेषाधिकार भूमिका असाइनमेंट की समय-समय पर समीक्षा करें, रखें या हटाएँ, और सभी निर्णय होने पर बंद करें",
     "admin-providers": "अपस्ट्रीम मॉडल सेवाएँ, एंटरप्राइज़ कुंजियाँ और बाहरी मॉडल",
     "admin-quotas": "उपयोगकर्ताओं का मासिक टोकन कोटा और उपलब्ध मॉडल",
     "admin-keys": "सभी कर्मचारियों के टोकन: देखें, किसी और के लिए जारी करें, निरस्त करें",
@@ -209,7 +215,7 @@ export default {
     "admin-distribution": "DSH स्वयं का वितरण",
     "admin-settings": "वैश्विक सेटिंग्स",
     "admin-brand": "DSH में कंपनी नाम, लोगो, होम स्क्रीन शीर्षक और रंग",
-    "admin-auth": "LDAP / AD और एंटरप्राइज़ एकल साइन-ऑन (OIDC)",
+    "admin-auth": "LDAP / AD, एंटरप्राइज़ एकल साइन-ऑन (OIDC / SAML) और SCIM",
     "admin-signing-keys": "एक्सटेंशन हस्ताक्षर की विश्वसनीय सार्वजनिक कुंजियाँ: जोड़ें, रिटायर करें, निरस्त करें",
     "admin-expert-center": "Categories, featured items, block policies and per-person access lookup for experts, skills and connectors",
     "admin-directory": "पंजीकृत एंटरप्राइज़ निर्देशिका: निर्देशिका JSON जाँचें / पंजीकृत करें, प्रविष्टि-दर-प्रविष्टि एक्सटेंशन और प्लगइन इंस्टॉल व अपग्रेड करें",

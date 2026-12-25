@@ -32,7 +32,7 @@ jobs:
       # 当前仓库未开启时它会直接报错；先按 advisory 处理，开启后删掉 continue-on-error 即变为阻断。
       - name: 审查依赖变更
         continue-on-error: true
-        uses: actions/dependency-review-action@v4
+        uses: actions/dependency-review-action@v5
         with:
           fail-on-severity: high
           comment-summary-in-pr: on-failure

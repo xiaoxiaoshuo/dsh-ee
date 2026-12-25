@@ -31,6 +31,7 @@ import (
 	"github.com/hikariming/dsh-ee/server/internal/runtime"
 	"github.com/hikariming/dsh-ee/server/internal/secret"
 	"github.com/hikariming/dsh-ee/server/internal/store"
+	"github.com/hikariming/dsh-ee/server/internal/tracing"
 )
 
 type Options struct {
@@ -44,8 +45,10 @@ type Options struct {
 	InitCode string
 	// 嵌入的前端；为空时只提供接口（测试、或前端单独部署）。
 	Web http.Handler
-	// npm 源的数据目录（tarball、上游缓存）；为空时用临时目录（测试）。
+	// npm 源的数据目录（上游缓存；未配置 Blobs 时 tarball 也在里面）；为空时用临时目录（测试）。
 	DataDir string
+	// 内容寻址 blob 的对象存储后端；为空时用 DataDir/blobs 本地存储。
+	Blobs   *registry.Blobs
 	Runtime runtime.Settings
 	// 对外地址，用于生成 tarball 下载地址；为空时按请求推断。
 	PublicURL string
@@ -87,6 +90,12 @@ type Options struct {
 	LoginIPWindow time.Duration
 	// 是否开放 GET /metrics（给监控抓取）。默认关闭。见 metrics.go。
 	Metrics bool
+	// 审计日志增量外发目标；为空表示关闭。见 audit_webhook.go。
+	AuditWebhookURL      string
+	AuditWebhookSecret   string
+	AuditWebhookBackfill bool
+	// 访问日志里耗时达到这个值的请求记 WARN；0 表示关闭。见 logRequests。
+	SlowRequestThreshold time.Duration
 	// 协议面（/v1/* 与 /mcp）每令牌每分钟的请求数；0 表示关闭。
 	// 线上默认由 config 的 DSH_EE_RATE_LIMIT 给 60，测试里按需设置。
 	RateLimitPerMinute int
@@ -200,6 +209,7 @@ type Server struct {
 	opts                  Options
 	log                   *slog.Logger
 	limiter               *loginLimiter
+	mfaLimiter            *loginLimiter
 	loginIPLimiter        *loginIPLimiter
 	deviceCodeRate        *ipRate
 	deviceTokenRate       *ipRate
@@ -251,6 +261,8 @@ type Server struct {
 	rateKeys rateKeyAdmission
 	// 「退回内存限流」告警的限频时间（UnixNano），避免数据库持续故障时每个请求刷一条日志。
 	rateDBWarnedAt atomic.Int64
+	// 登录限流退回内存计数时的告警限频时间（UnixNano）。
+	loginLimitWarnedAt atomic.Int64
 	// 示例内容里演示差旅系统的内存数据
 	demo demoTravel
 	crm  demoCRM
@@ -280,6 +292,9 @@ type Server struct {
 	// LLM 网关的额度预留与每用户在途请求闸（按账号 / 令牌分片加锁，零值可用，见 llm_inflight.go）。
 	// 放在 Server 上而不是包级变量，测试/多实例各自独立。
 	llmInflight llmInflight
+	// /metrics 的进程内低基数观测数据；只在 Options.Metrics 开启时记录，零值可用。
+	httpMetrics httpMetrics
+	llmMetrics  llmMetrics
 }
 
 func New(st *store.Store, box *secret.Box, opts Options, log *slog.Logger) *Server {
@@ -326,7 +341,9 @@ func New(st *store.Store, box *secret.Box, opts Options, log *slog.Logger) *Serv
 			CheckRedirect: sameHostRedirect,
 		}
 	}
-	s := &Server{store: st, box: box, opts: opts, log: log, leases: opts.BackgroundLeases, limiter: newLoginLimiter(), deviceCodeRate: newIPRate(deviceCodePerMinute), deviceTokenRate: newIPRate(deviceTokenPerMinute), trustedProxies: opts.TrustedProxies, upstream: up, connectKick: make(chan struct{}, 1), elevationKick: make(chan struct{}, 1), streamsDone: make(chan struct{})}
+	up = tracing.WrapClient(up)
+	opts.OIDCClient = tracing.WrapClient(opts.OIDCClient)
+	s := &Server{store: st, box: box, opts: opts, log: log, leases: opts.BackgroundLeases, limiter: newLoginLimiter(), mfaLimiter: newLoginLimiter(), deviceCodeRate: newIPRate(deviceCodePerMinute), deviceTokenRate: newIPRate(deviceTokenPerMinute), trustedProxies: opts.TrustedProxies, upstream: up, connectKick: make(chan struct{}, 1), elevationKick: make(chan struct{}, 1), streamsDone: make(chan struct{})}
 	s.teamComputer = s.runtimeTeamComputer
 	if opts.RateLimitPerMinute > 0 {
 		s.tokenRate = newTokenRate(opts.RateLimitPerMinute, opts.RateLimitWindow)
@@ -334,9 +351,23 @@ func New(st *store.Store, box *secret.Box, opts Options, log *slog.Logger) *Serv
 	if opts.NpmRateLimitPerMinute > 0 {
 		s.npmTokenRate = newTokenRate(opts.NpmRateLimitPerMinute, opts.RateLimitWindow)
 	}
-	s.loginIPLimiter = newLoginIPLimiter(opts.LoginIPLimit, opts.LoginIPWindow)
+	if st != nil {
+		s.limiter = newLoginLimiterWithStore(st, s.warnLoginLimitFallback)
+		s.loginIPLimiter = newLoginIPLimiterWithStore(opts.LoginIPLimit, opts.LoginIPWindow, st, s.warnLoginLimitFallback)
+	} else {
+		s.loginIPLimiter = newLoginIPLimiter(opts.LoginIPLimit, opts.LoginIPWindow)
+	}
 	if opts.ClientTokenPerMinute > 0 {
 		s.clientTokenRate = newIPRate(opts.ClientTokenPerMinute)
+	}
+	if st != nil {
+		// 设备码、设备轮询与 API 客户端换令牌按 IP 限流同样落数据库，多实例共用额度；
+		// 数据库不可用时退回进程内计数并复用共享限流的限频告警。
+		s.deviceCodeRate = newSharedIPRate(deviceCodePerMinute, "device_code", st, s.warnRateLimitFallback)
+		s.deviceTokenRate = newSharedIPRate(deviceTokenPerMinute, "device_token", st, s.warnRateLimitFallback)
+		if s.clientTokenRate != nil {
+			s.clientTokenRate = newSharedIPRate(opts.ClientTokenPerMinute, "client_token", st, s.warnRateLimitFallback)
+		}
 	}
 	s.startedAt = time.Now()
 	s.kb.ix = kb.NewIndex()
@@ -380,10 +411,14 @@ func (s *Server) newRegistry() *registry.Service {
 	if ttl == 0 {
 		ttl = 5 * time.Minute
 	}
-	blobs, err := registry.NewBlobs(dir)
-	if err != nil {
-		s.log.Error("npm 源不可用", "err", err)
-		return nil
+	blobs := s.opts.Blobs
+	if blobs == nil {
+		var err error
+		blobs, err = registry.NewBlobs(dir)
+		if err != nil {
+			s.log.Error("npm 源不可用", "err", err)
+			return nil
+		}
 	}
 	if used := blobs.Usage(); used > 0 {
 		// 启动时把已有缓存计入总量上限（统计口径见 registry.NewBlobs），日志给运维一个基线。
@@ -416,7 +451,11 @@ func (s *Server) newRegistry() *registry.Service {
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	for _, rt := range s.routeTable {
-		mux.Handle(rt.pattern, rt.handler(s))
+		h := rt.handler(s)
+		if s.opts.Metrics {
+			h = s.observeRoute(rt.pattern, h)
+		}
+		mux.Handle(rt.pattern, h)
 	}
 
 	// 没匹配上的接口返回 JSON 404，不要落到前端的 index.html
@@ -449,7 +488,7 @@ func (s *Server) Handler() http.Handler {
 	// securityHeaders 在最外层，harnessAPI 直接写出的响应同样带文档安全头。
 	// 每令牌限流（DSH_EE_RATE_LIMIT）放在 cors 里面，429 也带 CORS 头，浏览器能读到 Retry-After；
 	// requestID 在最外层，日志与响应用同一个请求号。
-	return s.requestID(s.logRequests(s.securityHeaders(s.cors(s.rateLimit(harnessAPI(runtimeTokenRoute(packageSourcePaths(mux))))))))
+	return s.requestID(s.traceRequests(s.logRequests(s.securityHeaders(s.cors(s.rateLimit(harnessAPI(runtimeTokenRoute(packageSourcePaths(mux)))))))))
 }
 
 func (s *Server) logRequests(next http.Handler) http.Handler {
@@ -457,7 +496,22 @@ func (s *Server) logRequests(next http.Handler) http.Handler {
 		start := time.Now()
 		rec := &statusRecorder{ResponseWriter: w, status: 200}
 		next.ServeHTTP(rec, r)
-		s.log.Info("http", "method", r.Method, "path", redactLogPath(r.URL.Path), "status", rec.status, "ms", time.Since(start).Milliseconds(), "request_id", requestIDFrom(r))
+		elapsed := time.Since(start)
+		fields := []any{
+			"method", r.Method,
+			"path", redactLogPath(r.URL.Path),
+			"status", rec.status,
+			"ms", elapsed.Milliseconds(),
+			"request_id", requestIDFrom(r),
+		}
+		if id := requestTraceID(r); id != "" {
+			fields = append(fields, "trace_id", id)
+		}
+		if s.opts.SlowRequestThreshold > 0 && elapsed >= s.opts.SlowRequestThreshold {
+			s.log.Warn("http", fields...)
+		} else {
+			s.log.Info("http", fields...)
+		}
 	})
 }
 
@@ -684,8 +738,11 @@ func (s *Server) RunBackground(ctx context.Context) {
 	go s.runElevationExpiry(ctx)
 	go s.runRecoveryExpiry(ctx)
 	go s.runAppRowPurge(ctx)
+	go s.runAuditRetention(ctx)
+	go s.runLoginLimitPurge(ctx)
 	go s.runRuntimeChatUploadGC(ctx)
 	go s.runDshReleases(ctx)
+	go s.runAuditWebhook(ctx)
 	if s.registry == nil {
 		return
 	}

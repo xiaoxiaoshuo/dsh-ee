@@ -102,6 +102,8 @@ export default async function (t) {
     const card = page.locator("div.rounded-lg", { hasText: `E2E 样板 ${tag}` }).last();
     await card.getByRole("button", { name: "复制为我的应用" }).click();
     await page.waitForURL(/\/build\/new\?from=\d+/);
+    // 样板内容是进页面后异步加载再填进表单的；先等标识有值再断言，避免和加载抢跑。
+    await page.waitForFunction((el) => el.value !== "", await page.getByLabel("标识").elementHandle(), { timeout: 15000 });
     assertEq(await page.getByLabel("标识").inputValue(), `${tpl}-copy`, "复制后的标识");
     assertEq(await page.getByLabel("标题").inputValue(), `E2E 样板 ${tag}（副本）`, "复制后的标题");
     assert((await page.getByLabel("人设与工作方式").inputValue()).includes("销售助理"), "人设应复制过来");
