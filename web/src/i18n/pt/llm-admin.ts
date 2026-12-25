@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee.
+
 // Acesso a modelos, distribuição de cotas e chaves de API (administração).
 import type zhNs from "../zh/llm-admin";
 import type { Messages } from "../types";
@@ -6,6 +8,7 @@ export default {
   providers: {
     vendors: {
       deepseek: "DeepSeek",
+      newapi: "New API",
       qwen: "Qwen (Alibaba Cloud Model Studio)",
       zhipu: "Zhipu GLM",
       doubao: "Doubao (Volcano Ark)",
@@ -16,7 +19,33 @@ export default {
       vllm: "vLLM / serviço de inferência próprio",
       custom: "Outro serviço compatível com OpenAI",
     },
+    newApi: {
+      routeHint: "Os provedores do New API começam desativados. Vincule os funcionários antes de ativar o provedor. Ele assume o uso exclusivo dos modelos com o mesmo nome e os funcionários sem vínculo não podem usá-los. Faça um teste com um nome de modelo público exclusivo.",
+      urlHint: "Use uma URL do New API acessível pelo servidor e terminada em /v1. Não é possível alterar a URL ou o fornecedor após a criação.",
+      probeKey: "Chave de API só para descobrir modelos (opcional)",
+      probeHint: "Deixe em branco para adicionar modelos manualmente. Essa chave só é usada para testar a conexão e importar modelos.",
+      probeConfigured: "Chave de descoberta {{hint}}",
+      bindings: "Vínculos de funcionários",
+      bindingHint: "Selecione um funcionário para vincular ou renovar sua chave de inferência. Desvincular remove apenas o vínculo local. Revogue as chaves antigas separadamente no New API.",
+      search: "Buscar por nome, usuário ou ID",
+      userId: "ID do usuário no New API",
+      tokenId: "ID do token de inferência",
+      tokenIdHint: "Informe o ID numérico do token de inferência do funcionário no New API. Não é preciso colar a chave.",
+      updated: "Vínculo atualizado",
+      notBound: "Sem vínculo",
+      bind: "Vincular",
+      rotate: "Renovar chave",
+      identity: "Para {{name}}, o nome de usuário no New API deve ser o ID numérico do DSH “{{id}}”. Abaixo, informe o ID de usuário atribuído pelo New API.",
+      accessToken: "Token de acesso do funcionário ao painel do New API",
+      accessHint: "Requer as permissões {{scopes}}. O sistema usa o token uma vez para verificar a titularidade e obter a chave de inferência pessoal. O token do painel não é salvo.",
+      invalid: "Informe números inteiros positivos para os dois IDs e um token de acesso ao painel.",
+      bound: "Chave de inferência pessoal de {{name}} vinculada",
+      rotated: "Chave de {{name}} renovada. Revogue a chave antiga no New API.",
+      unbindConfirm: "Desvincular {{name}} de “{{provider}}”? Apenas o vínculo local será removido. Revogue a chave remota separadamente no New API.",
+      unbound: "{{name}} foi desvinculado. Revogue a chave remota no New API.",
+    },
     vendorNotes: {
+      newapi: "Cada funcionário usa sua própria chave do New API para inferência. Após criar o provedor, abra Vínculos de funcionários para configurar as chaves.",
       doubao: "No nome do modelo, use o modelo ou o ID do endpoint de inferência do console do Ark",
       ollama: "O Ollama não valida a chave; qualquer valor serve",
     },
@@ -30,7 +59,7 @@ export default {
     apiKeyKeep: "Atual: {{hint}}; deixe em branco para não alterar",
     apiKeyNew: "Armazenada criptografada e nunca mais exibida",
     priority: "Prioridade",
-    priorityHint: "Para o mesmo modelo, menor valor primeiro; falhas trocam de provedor.",
+    priorityHint: "Valores menores têm prioridade. Se houver rotas do New API ativas para o mesmo nome de modelo, somente a de maior prioridade será usada. Caso contrário, as rotas comuns serão testadas em sequência.",
     addModels: "Adicionar modelos também",
     addProvider: "Adicionar upstream",
     unchecked: "Não verificado",

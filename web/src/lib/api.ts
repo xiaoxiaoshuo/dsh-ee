@@ -200,6 +200,17 @@ export interface MyQuota {
   max_keys: number;
 }
 
+export interface NewApiBinding {
+  user_id: number;
+  provider_id: number;
+  new_api_user_id: number;
+  username: string;
+  token_id: number;
+  updated_at: string;
+}
+
+export type NewApiEmployee = Pick<User, "id" | "username" | "display_name" | "disabled">;
+
 export interface Provider {
   id: number;
   name: string;
@@ -2111,6 +2122,12 @@ export const api = {
   ) => request<Provider>("PATCH", `/api/admin/providers/${id}`, patch),
   deleteProvider: (id: number) => request<void>("DELETE", `/api/admin/providers/${id}`),
   checkProvider: (id: number) => request<CheckResult>("POST", `/api/admin/providers/${id}/check`),
+  newApiBindings: (providerId: number) =>
+    request<{ bindings: NewApiBinding[]; users: NewApiEmployee[] }>("GET", `/api/admin/providers/${providerId}/newapi-bindings`),
+  bindNewApiUser: (providerId: number, userId: number, body: { new_api_user_id: number; token_id: number; access_token: string }) =>
+    request<{ ok: true }>("PUT", `/api/admin/providers/${providerId}/newapi-bindings/${userId}`, body),
+  unbindNewApiUser: (providerId: number, userId: number) =>
+    request<{ ok: true }>("DELETE", `/api/admin/providers/${providerId}/newapi-bindings/${userId}`),
 
   models: () => request<{ models: Model[] }>("GET", "/api/admin/models").then((r) => r.models),
   createModels: (

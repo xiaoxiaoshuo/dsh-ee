@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee.
+
 import { useMemo, useState, type FormEvent } from "react";
 import { CircleCheck, CircleAlert, CircleDashed, Bot } from "lucide-react";
 import { api, formatTime, type CheckResult, type Model, type Provider } from "../../lib/api";
@@ -5,11 +7,13 @@ import { useStore } from "../../lib/store";
 import { useAction, useApi } from "../../lib/use-api";
 import { ErrorNote, LoadState } from "../../components/api-ui";
 import { formatNumber } from "../../lib/format";
+import { effectiveModelRoutes } from "../../lib/model-routes";
 import zhLlm from "../../i18n/zh/llm-admin";
 import { Badge, Button, Card, CardHeader, cx, Field, inputBase, inputCls, PageHeader, PasswordInput, Toggle, Empty } from "../../components/ui";
 import { useTranslation } from "react-i18next";
 import { useConfirm } from "@/lib/confirm";
 import { Tip } from "@/components/tip";
+import { NewApiBindings } from "./newapi-bindings";
 
 /**
  * 常见厂商的 OpenAI 兼容地址。只是预填，管理员可以改；厂商列表与模型名变化快，
@@ -17,6 +21,7 @@ import { Tip } from "@/components/tip";
  */
 const VENDORS: { id: string; baseUrl: string; note?: boolean; models?: string[] }[] = [
   { id: "deepseek", baseUrl: "https://api.deepseek.com", models: ["deepseek-flash", "deepseek-v4-pro"] },
+  { id: "newapi", baseUrl: "http://127.0.0.1:3000/v1", note: true },
   { id: "qwen", baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1" },
   { id: "zhipu", baseUrl: "https://open.bigmodel.cn/api/paas/v4" },
   { id: "doubao", baseUrl: "https://ark.cn-beijing.volces.com/api/v3", note: true },
@@ -50,6 +55,12 @@ function toggleModality(current: string[], modality: string): string[] {
 function ProviderForm({ initial, onDone, onCancel }: { initial?: Provider; onDone: () => void; onCancel: () => void }) {
   const { t } = useTranslation();
   const [vendor, setVendor] = useState(initial?.vendor ?? "deepseek");
+  const isNewApi = vendor === "newapi";
+  const locked = initial?.vendor === "newapi";
+  const keyLabel = isNewApi ? t("providers.newApi.probeKey") : t("providers.apiKey");
+  const keyHint = initial?.api_key_hint
+    ? t("providers.apiKeyKeep", { hint: initial.api_key_hint })
+    : isNewApi ? t("providers.newApi.probeHint") : t("providers.apiKeyNew");
   const preset = VENDORS.find((v) => v.id === vendor);
   const [name, setName] = useState(initial?.name ?? "DeepSeek");
   const [baseUrl, setBaseUrl] = useState(initial?.base_url ?? VENDORS[0].baseUrl);
@@ -60,7 +71,10 @@ function ProviderForm({ initial, onDone, onCancel }: { initial?: Provider; onDon
   const { busy, run } = useAction();
 
   const pickVendor = (id: string) => {
+    if (initial && (locked || id === "newapi")) return;
     const v = VENDORS.find((x) => x.id === id)!;
+    if (isNewApi || id === "newapi") setApiKey("");
+    setError(null);
     setVendor(id);
     if (!initial) {
       setBaseUrl(v.baseUrl);
@@ -76,7 +90,7 @@ function ProviderForm({ initial, onDone, onCancel }: { initial?: Provider; onDon
     if (!Number.isInteger(pr)) return setError(t("providers.priorityInt"));
     const r = await run(() =>
       initial
-        ? api.updateProvider(initial.id, { vendor, base_url: baseUrl, priority: pr, ...(apiKey ? { api_key: apiKey } : {}) })
+        ? api.updateProvider(initial.id, { ...(locked ? {} : { vendor, base_url: baseUrl }), priority: pr, ...(apiKey ? { api_key: apiKey } : {}) })
         : api.createProvider({ name: name.trim(), vendor, base_url: baseUrl, api_key: apiKey, priority: pr, models }),
     );
     if (!r.ok) return setError(r.error);
@@ -85,26 +99,27 @@ function ProviderForm({ initial, onDone, onCancel }: { initial?: Provider; onDon
 
   return (
     <form onSubmit={submit} className="space-y-4 px-5 pb-5">
-      <Field label={t("providers.vendor")} hint={preset?.note ? t(`providers.vendorNotes.${preset.id as "doubao" | "ollama"}`) : t("providers.vendorHint")}>
-        <select className={inputCls} value={vendor} onChange={(e) => pickVendor(e.target.value)}>
-          {VENDORS.map((v) => (
+      <Field label={t("providers.vendor")} hint={preset?.note ? t(`providers.vendorNotes.${preset.id as keyof typeof zhLlm.providers.vendorNotes}`) : t("providers.vendorHint")}>
+        <select className={inputCls} value={vendor} disabled={locked} onChange={(e) => pickVendor(e.target.value)}>
+          {VENDORS.filter((v) => !initial || (v.id === "newapi") === locked).map((v) => (
             <option key={v.id} value={v.id}>
               {t(`providers.vendors.${v.id as VendorId}`)}
             </option>
           ))}
         </select>
       </Field>
+      {isNewApi && !initial && <NewApiRouteHint />}
       <div className="grid gap-4 sm:grid-cols-2">
         {!initial && (
           <Field label={t("providers.name")} hint={t("providers.nameHint")}>
             <input className={inputCls} required maxLength={64} value={name} onChange={(e) => setName(e.target.value)} />
           </Field>
         )}
-        <Field label="Base URL" hint={t("providers.baseUrlHint")}>
-          <input className={cx(inputCls, "font-mono")} required value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} />
+        <Field label="Base URL" hint={isNewApi ? t("providers.newApi.urlHint") : t("providers.baseUrlHint")}>
+          <input className={cx(inputCls, "font-mono")} required disabled={locked} value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} />
         </Field>
-        <Field label={t("providers.apiKey")} hint={initial ? t("providers.apiKeyKeep", { hint: initial.api_key_hint }) : t("providers.apiKeyNew")}>
-          <PasswordInput label={t("providers.apiKey")} className={inputCls} autoComplete="off" required={!initial} value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder="sk-…" />
+        <Field label={keyLabel} hint={keyHint}>
+          <PasswordInput key={vendor} label={keyLabel} className={inputCls} autoComplete="off" required={!initial && !isNewApi} value={apiKey} onChange={(e) => setApiKey(e.target.value)} placeholder="sk-…" />
         </Field>
         <Field label={t("providers.priority")} hint={t("providers.priorityHint")}>
           <input className={inputCls} inputMode="numeric" value={priority} onChange={(e) => setPriority(e.target.value)} />
@@ -139,6 +154,11 @@ function ProviderForm({ initial, onDone, onCancel }: { initial?: Provider; onDon
       </div>
     </form>
   );
+}
+
+function NewApiRouteHint() {
+  const { t } = useTranslation();
+  return <p className="mt-2 max-w-2xl text-sm leading-5 text-amber-800 dark:text-amber-300">{t("providers.newApi.routeHint")}</p>;
 }
 
 function HealthBadge({ p }: { p: Provider }) {
@@ -386,6 +406,9 @@ function ProviderCard({ p, models, onChanged }: { p: Provider; models: Model[]; 
   const { notify } = useStore();
   const { busy, run } = useAction();
   const [editing, setEditing] = useState(false);
+  const [showBindings, setShowBindings] = useState(false);
+  const isNewApi = p.vendor === "newapi";
+  const canProbe = !isNewApi || !!p.api_key_hint;
   const [check, setCheck] = useState<CheckResult | null>(null);
   const [importing, setImporting] = useState(false);
   const [newModel, setNewModel] = useState("");
@@ -464,9 +487,14 @@ function ProviderCard({ p, models, onChanged }: { p: Provider; models: Model[]; 
           </div>
           <div className="mt-1 font-mono text-sm break-all text-neutral-700">{p.base_url}</div>
           <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-600">
-            <span>{t("providers.companyKey", { hint: p.api_key_hint })}</span>
-            <HealthBadge p={p} />
+            {isNewApi ? (
+              <span>{canProbe ? t("providers.newApi.probeConfigured", { hint: p.api_key_hint }) : t("providers.newApi.probeHint")}</span>
+            ) : (
+              <span>{t("providers.companyKey", { hint: p.api_key_hint })}</span>
+            )}
+            {canProbe && <HealthBadge p={p} />}
           </div>
+          {isNewApi && <NewApiRouteHint />}
           {check && <p className={cx("mt-1 text-sm", check.ok ? "text-neutral-700" : "text-red-700")}>{check.message}{check.ok && ` · ${check.latency_ms} ms`}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-3">
@@ -474,7 +502,12 @@ function ProviderCard({ p, models, onChanged }: { p: Provider; models: Model[]; 
             {t("providers.enable")}
             <Toggle checked={p.enabled} disabled={busy} onChange={toggle} />
           </label>
-          <Button variant="secondary" size="sm" disabled={busy} onClick={() => doCheck(false)}>
+          {isNewApi && (
+            <Button variant="secondary" size="sm" aria-expanded={showBindings} onClick={() => setShowBindings((v) => !v)}>
+              {t("providers.newApi.bindings")}
+            </Button>
+          )}
+          <Button variant="secondary" size="sm" disabled={busy || !canProbe} onClick={() => doCheck(false)}>
             {t("providers.check")}
           </Button>
           <Button variant="secondary" size="sm" onClick={() => setEditing((v) => !v)}>
@@ -498,10 +531,11 @@ function ProviderCard({ p, models, onChanged }: { p: Provider; models: Model[]; 
           />
         </div>
       )}
+      {isNewApi && showBindings && <NewApiBindings provider={p} />}
       <div className="border-t border-neutral-100">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-3 pb-2">
           <h3 className="text-sm font-semibold text-neutral-900">{t("providers.modelsCount", { count: models.length })}</h3>
-          <Button variant="secondary" size="sm" disabled={busy} onClick={() => doCheck(true)}>
+          <Button variant="secondary" size="sm" disabled={busy || !canProbe} onClick={() => doCheck(true)}>
             {t("providers.importFromUpstream")}
           </Button>
         </div>
@@ -559,20 +593,10 @@ function ProviderCard({ p, models, onChanged }: { p: Provider; models: Model[]; 
   );
 }
 
-/** 对外模型一览：每个名称按优先级列出线路，员工调用时依次尝试。 */
+/** 仅列出网关会实际尝试的线路。 */
 function Routing({ providers, models }: { providers: Provider[]; models: Model[] }) {
   const { t } = useTranslation();
-  const rows = useMemo(() => {
-    const byName = new Map<string, { m: Model; p: Provider }[]>();
-    for (const m of models) {
-      const p = providers.find((x) => x.id === m.provider_id);
-      if (!p || !m.enabled || !p.enabled) continue;
-      byName.set(m.name, [...(byName.get(m.name) ?? []), { m, p }]);
-    }
-    return [...byName.entries()]
-      .map(([name, lines]) => ({ name, lines: lines.sort((a, b) => a.p.priority - b.p.priority || a.p.id - b.p.id) }))
-      .sort((a, b) => a.name.localeCompare(b.name));
-  }, [providers, models]);
+  const rows = useMemo(() => effectiveModelRoutes(providers, models), [providers, models]);
   if (rows.length === 0) return null;
   return (
     <Card className="mb-4">

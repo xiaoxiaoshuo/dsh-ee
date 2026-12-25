@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork for New API employee routing.
+
 package api
 
 import (
@@ -58,9 +60,11 @@ var demoSiteBlocked = map[string]bool{
 	"PUT /api/admin/brand/logo":                          true,
 	"POST /api/admin/ee-jwt/rotate":                      true,
 	// 模型接入：访客填进来的 key 会被别人拿来用
-	"POST /api/admin/providers":            true,
-	"PATCH /api/admin/providers/{id}":      true,
-	"POST /api/admin/providers/{id}/check": true,
+	"POST /api/admin/providers":                                 true,
+	"PATCH /api/admin/providers/{id}":                           true,
+	"POST /api/admin/providers/{id}/check":                      true,
+	"PUT /api/admin/providers/{id}/newapi-bindings/{userID}":    true,
+	"DELETE /api/admin/providers/{id}/newapi-bindings/{userID}": true,
 	// 跨站嵌入：演示站不对外签发嵌入会话，避免访客拿到演示管理员的长期凭据
 	"POST /api/embed/sessions":      true,
 	"POST /api/auth/embed/exchange": true,

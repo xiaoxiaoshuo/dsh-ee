@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee.
+
 import type zh from "../zh/llm-admin";
 import type { Messages } from "../types";
 
@@ -5,6 +7,7 @@ export default {
   providers: {
     vendors: {
       deepseek: "DeepSeek",
+      newapi: "New API",
       qwen: "Qwen (Alibaba Cloud Model Studio)",
       zhipu: "Zhipu GLM",
       doubao: "Doubao (Volcano Ark)",
@@ -15,7 +18,33 @@ export default {
       vllm: "vLLM / self-hosted inference",
       custom: "Other OpenAI-compatible service",
     },
+    newApi: {
+      routeHint: "New API providers start disabled. Bind employees before enabling the provider. It takes over matching model names, so employees without a binding cannot use those models. Test with a unique public model name first.",
+      urlHint: "Use a New API URL reachable from the server, ending in /v1. The URL and vendor are fixed after creation.",
+      probeKey: "API key for model discovery only (optional)",
+      probeHint: "Leave blank to add models manually. This key is used only for connection checks and model imports.",
+      probeConfigured: "Discovery key {{hint}}",
+      bindings: "Employee bindings",
+      bindingHint: "Select an employee to bind or rotate their inference key. Unbinding removes the local link only. Revoke old keys separately in New API.",
+      search: "Search by name, username, or ID",
+      userId: "New API user ID",
+      tokenId: "Inference token ID",
+      tokenIdHint: "Enter the numeric ID of this employee’s inference token in New API. The inference key itself is not required.",
+      updated: "Binding updated",
+      notBound: "Unbound",
+      bind: "Bind",
+      rotate: "Rotate key",
+      identity: "For {{name}}, the New API username must be the numeric DSH employee ID “{{id}}”. Enter the user ID assigned by New API below.",
+      accessToken: "Employee’s New API dashboard access token",
+      accessHint: "Requires {{scopes}}. The system uses this token once to verify ownership and retrieve the individual inference key. It does not store the dashboard token.",
+      invalid: "Enter positive whole numbers for the user and inference token IDs, and provide a dashboard access token.",
+      bound: "Bound an individual inference key for {{name}}",
+      rotated: "Rotated the key for {{name}}. Revoke the old key in New API.",
+      unbindConfirm: "Unbind {{name}} from “{{provider}}”? This only removes the local binding. Revoke the remote key separately in New API.",
+      unbound: "Unbound {{name}}. Revoke the remote key in New API.",
+    },
     vendorNotes: {
+      newapi: "Employees use individual New API keys for inference. After creating the provider, open Employee bindings to set them up.",
       doubao: "For model names, use the model or inference endpoint ID from the Ark console",
       ollama: "Ollama doesn't check the key, so any value works",
     },
@@ -29,7 +58,7 @@ export default {
     apiKeyKeep: "Currently {{hint}}; leave empty to keep it",
     apiKeyNew: "Stored encrypted and never shown again",
     priority: "Priority",
-    priorityHint: "For the same model, lower values run first; failures switch upstream.",
+    priorityHint: "Lower values take priority. If any New API routes are enabled for this model name, only the highest-priority one is used. Otherwise, regular routes are tried in order.",
     addModels: "Also add models",
     addProvider: "Add upstream",
     unchecked: "Not checked",

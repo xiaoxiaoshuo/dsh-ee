@@ -232,14 +232,11 @@ func (s *Store) UpdateUser(ctx context.Context, id int64, p UserPatch) error {
 		add("language", *p.Language)
 	}
 	args = append(args, id)
-	res, err := s.db.ExecContext(ctx, "UPDATE users SET "+strings.Join(sets, ", ")+" WHERE id = ?", args...)
-	if err != nil {
-		return err
+	q := "UPDATE users SET " + strings.Join(sets, ", ") + " WHERE id = ?"
+	if p.Disabled != nil && *p.Disabled {
+		return s.updateBindingOwner(ctx, q, args, "DELETE FROM newapi_bindings WHERE user_id = ?", id)
 	}
-	if n, _ := res.RowsAffected(); n == 0 {
-		return ErrNotFound
-	}
-	return nil
+	return s.updateBindingOwner(ctx, q, args, "")
 }
 
 // TouchLogin 记录最近一次登录时间。

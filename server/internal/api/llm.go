@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork for New API employee routing.
+
 package api
 
 import (
@@ -15,6 +17,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/hikariming/dsh-ee/server/internal/newapi"
 	"github.com/hikariming/dsh-ee/server/internal/secret"
 	"github.com/hikariming/dsh-ee/server/internal/store"
 )
@@ -157,7 +160,17 @@ func (s *Server) handleCreateProvider(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	req.Name = strings.TrimSpace(req.Name)
-	if req.Name == "" || len([]rune(req.Name)) > 64 || req.APIKey == "" {
+	if req.Vendor == store.VendorNewAPI {
+		if err := newapi.ValidateBaseURL(base); err != nil {
+			writeErr(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		if !validProbeKey(req.APIKey) {
+			writeErr(w, http.StatusBadRequest, newAPIProbeKeyMessage)
+			return
+		}
+	}
+	if req.Name == "" || len([]rune(req.Name)) > 64 || (req.Vendor != store.VendorNewAPI && req.APIKey == "") {
 		writeErrCode(w, http.StatusBadRequest, codeLLMNameKeyRequired, nil, "name（不超过 64 个字符）和 api_key 不能为空")
 		return
 	}
@@ -183,7 +196,11 @@ func (s *Server) handleCreateProvider(w http.ResponseWriter, r *http.Request) {
 	// key 与它当前服务的地址一起记：之后 base_url 再被改到别的 origin 时，读取侧能
 	// 识别这把 key 不属于新地址（改址守卫上线前的历史记录）。
 	keyOrigin, _ := baseURLOrigin(base) // base 已通过 validBaseURL
-	p := &store.Provider{Name: req.Name, Vendor: req.Vendor, BaseURL: base, APIKeyEnc: enc, APIKeyHint: secret.Hint(req.APIKey), APIKeyOrigin: keyOrigin, Priority: 100, Enabled: true}
+	// New API 独占同名模型，先让管理员完成绑定，再明确启用。
+	p := &store.Provider{Name: req.Name, Vendor: req.Vendor, BaseURL: base, APIKeyEnc: enc, APIKeyHint: secret.Hint(req.APIKey), APIKeyOrigin: keyOrigin, Priority: 100, Enabled: req.Vendor != store.VendorNewAPI}
+	if req.APIKey == "" {
+		p.APIKeyHint = ""
+	}
 	if req.Priority != nil {
 		p.Priority = *req.Priority
 	}
@@ -244,6 +261,11 @@ func (s *Server) handleUpdateProvider(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	p := store.ProviderPatch{Priority: req.Priority, Enabled: req.Enabled}
+	// 禁止把探测密钥变成共享推理密钥。
+	if req.Vendor != nil && (*req.Vendor == store.VendorNewAPI) != (cur.Vendor == store.VendorNewAPI) {
+		writeErr(w, http.StatusBadRequest, "New API 和普通供应商不能互相转换，请新建供应商")
+		return
+	}
 	baseURLChanged := false
 	if req.Vendor != nil {
 		if !vendorRe.MatchString(*req.Vendor) {
@@ -258,6 +280,10 @@ func (s *Server) handleUpdateProvider(w http.ResponseWriter, r *http.Request) {
 			writeErr(w, http.StatusBadRequest, "base_url 必须是 http(s) 地址")
 			return
 		}
+		if cur.Vendor == store.VendorNewAPI && base != cur.BaseURL {
+			writeErr(w, http.StatusBadRequest, "New API 地址不能更改，请为新地址单独创建供应商并重新绑定员工")
+			return
+		}
 		oldOrigin, oldOK := baseURLOrigin(cur.BaseURL)
 		newOrigin, _ := baseURLOrigin(base) // validBaseURL 已保证能解析出 origin
 		// 旧数据地址无法解析时同样按换址处理：无法确认旧 key 绑在哪台服务上，宁可要求重填。
@@ -269,7 +295,12 @@ func (s *Server) handleUpdateProvider(w http.ResponseWriter, r *http.Request) {
 		p.BaseURL = &base
 	}
 	if req.APIKey != nil {
-		if *req.APIKey == "" {
+		isNewAPI := cur.Vendor == store.VendorNewAPI
+		if isNewAPI && !validProbeKey(*req.APIKey) {
+			writeErr(w, http.StatusBadRequest, newAPIProbeKeyMessage)
+			return
+		}
+		if *req.APIKey == "" && !isNewAPI {
 			writeErr(w, http.StatusBadRequest, "api_key 不能为空")
 			return
 		}
@@ -279,6 +310,9 @@ func (s *Server) handleUpdateProvider(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		hint := secret.Hint(*req.APIKey)
+		if *req.APIKey == "" {
+			hint = ""
+		}
 		p.APIKeyEnc, p.APIKeyHint = enc, &hint
 		// 新 key 与它当前服务的地址一起记：沿用旧 key 时保留原记录（origin 未变），
 		// 这样之后 base_url 再被改到别的 origin 时，读取侧能识别出 key 不属于新地址。
@@ -364,7 +398,14 @@ func (s *Server) checkProvider(ctx context.Context, p *store.Provider, fallbackM
 	if _, ok := baseURLOrigin(p.BaseURL); !ok {
 		return checkResult{Message: "上游地址无法确认，请重新填写 base_url 和 API Key"}
 	}
-	key, err := s.openProviderKey(p)
+	if p.Vendor == store.VendorNewAPI {
+		if p.APIKeyHint == "" {
+			return checkResult{Message: "未配置 New API 探测密钥，可手动添加模型"}
+		}
+		// 探测密钥仅用于读取模型目录，禁止回退到一次真实对话。
+		fallbackModel = ""
+	}
+	key, err := s.openProviderSecret(p)
 	if err != nil {
 		if errors.Is(err, errProviderKeyOriginMoved) {
 			return checkResult{Message: "上游地址已变更，请重新填写 API Key"}
@@ -374,7 +415,7 @@ func (s *Server) checkProvider(ctx context.Context, p *store.Provider, fallbackM
 	start := time.Now()
 	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, p.BaseURL+"/models", nil)
 	req.Header.Set("Authorization", "Bearer "+string(key))
-	resp, err := s.upstream.Do(req)
+	resp, err := s.doModelRequest(p, req)
 	res := checkResult{Models: []string{}}
 	if err != nil {
 		res.Message = "连不上上游：" + shortErr(err)
@@ -407,6 +448,10 @@ func (s *Server) checkProvider(ctx context.Context, p *store.Provider, fallbackM
 	case (resp.StatusCode == http.StatusNotFound || resp.StatusCode == http.StatusMethodNotAllowed) && fallbackModel != "":
 		return s.checkByChat(ctx, p, key, fallbackModel)
 	default:
+		if p.Vendor == store.VendorNewAPI {
+			res.Message = fmt.Sprintf("New API 模型探测失败，HTTP %d", resp.StatusCode)
+			break
+		}
 		res.Message = fmt.Sprintf("上游返回 HTTP %d：%s", resp.StatusCode, snippet(body))
 	}
 	return res

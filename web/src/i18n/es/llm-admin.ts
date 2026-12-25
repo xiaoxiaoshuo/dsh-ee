@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee.
+
 /** Acceso a modelos, asignación de cuotas y claves de API (administración). */
 import type zhNs from "../zh/llm-admin";
 import type { Messages } from "../types";
@@ -6,6 +8,7 @@ export default {
   "providers": {
     "vendors": {
       "deepseek": "DeepSeek",
+      "newapi": "New API",
       "qwen": "Qwen (Alibaba Cloud Model Studio)",
       "zhipu": "Zhipu GLM",
       "doubao": "Doubao (Volcano Ark)",
@@ -16,7 +19,33 @@ export default {
       "vllm": "vLLM / inferencia autoalojada",
       "custom": "Otro servicio compatible con OpenAI"
     },
+    "newApi": {
+      "routeHint": "Los proveedores de New API se crean desactivados. Vincula a los empleados antes de activar el proveedor. Al activarlo, se reserva los modelos del mismo nombre y los empleados sin vínculo no pueden usarlos. Haz una prueba con un nombre de modelo público único.",
+      "urlHint": "Usa una URL de New API accesible desde el servidor y terminada en /v1. La URL y el proveedor no se pueden cambiar después.",
+      "probeKey": "Clave de API solo para detectar modelos (opcional)",
+      "probeHint": "Deja este campo vacío para añadir modelos manualmente. La clave solo se usa para probar la conexión e importar modelos.",
+      "probeConfigured": "Clave de detección {{hint}}",
+      "bindings": "Vínculos de empleados",
+      "bindingHint": "Selecciona un empleado para vincular o rotar su clave de inferencia. Al desvincular, solo se elimina el vínculo local. Revoca las claves anteriores en New API.",
+      "search": "Buscar por nombre, usuario o ID",
+      "userId": "ID de usuario de New API",
+      "tokenId": "ID del token de inferencia",
+      "tokenIdHint": "Introduce el ID numérico del token de inferencia del empleado en New API. No hace falta pegar la clave.",
+      "updated": "Última actualización",
+      "notBound": "Sin vínculo",
+      "bind": "Vincular",
+      "rotate": "Rotar clave",
+      "identity": "Para {{name}}, el nombre de usuario en New API debe ser el ID numérico de DSH «{{id}}». Abajo, introduce el ID de usuario asignado por New API.",
+      "accessToken": "Token de acceso del empleado al panel de New API",
+      "accessHint": "Requiere los permisos {{scopes}}. El sistema usa este token una sola vez para verificar la titularidad y obtener la clave de inferencia personal. No guarda el token del panel.",
+      "invalid": "Introduce números enteros positivos para los dos ID y un token de acceso al panel.",
+      "bound": "Se vinculó la clave de inferencia personal de {{name}}",
+      "rotated": "Se rotó la clave de {{name}}. Revoca la anterior en New API.",
+      "unbindConfirm": "¿Desvincular a {{name}} de «{{provider}}»? Solo se elimina el vínculo local. Revoca la clave remota por separado en New API.",
+      "unbound": "Se desvinculó a {{name}}. Revoca la clave remota en New API.",
+    },
     "vendorNotes": {
+      "newapi": "Cada empleado usa su propia clave de New API para la inferencia. Tras crear el proveedor, abre Vínculos de empleados para configurar las claves.",
       "doubao": "Para los nombres de modelo, usa el ID de modelo o de endpoint de inferencia de la consola de Ark",
       "ollama": "Ollama no comprueba la clave, así que cualquier valor sirve"
     },
@@ -30,7 +59,7 @@ export default {
     "apiKeyKeep": "Actualmente {{hint}}; déjalo vacío para mantenerla",
     "apiKeyNew": "Se almacena cifrada y nunca se vuelve a mostrar",
     "priority": "Prioridad",
-    "priorityHint": "Para el mismo modelo, menor valor primero; si falla, cambia de proveedor.",
+    "priorityHint": "Los valores menores tienen prioridad. Si hay rutas de New API activas para el mismo nombre de modelo, solo se usa la de mayor prioridad. En los demás casos se prueban las rutas normales en orden.",
     "addModels": "Añadir también modelos",
     "addProvider": "Añadir upstream",
     "unchecked": "Sin comprobar",

@@ -1,8 +1,11 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork, based on hikariming/dsh-ee.
+
 /** 模型接入、额度分配、API key（管理端）。 */
 export default {
   providers: {
     vendors: {
       deepseek: "DeepSeek",
+      newapi: "New API",
       qwen: "通义千问（阿里云百炼）",
       zhipu: "智谱 GLM",
       doubao: "豆包（火山方舟）",
@@ -13,7 +16,33 @@ export default {
       vllm: "vLLM / 自建推理服务",
       custom: "其他 OpenAI 兼容服务",
     },
+    newApi: {
+      routeHint: "新建的 New API 上游默认停用。请先绑定员工，再启用。启用后独占同名模型，未绑定的员工无法使用。建议先用独立的对外模型名试点。",
+      urlHint: "请填写服务器可访问的 New API 地址，末尾包含 /v1。创建后无法更改地址或切换厂商。",
+      probeKey: "模型探测专用 API Key（可选）",
+      probeHint: "留空可手动添加模型。仅检查连接和导入模型时使用此密钥。",
+      probeConfigured: "模型探测专用密钥 {{hint}}",
+      bindings: "员工绑定",
+      bindingHint: "选择员工，绑定或轮换其个人推理密钥。解除绑定只删除本系统中的关联，旧密钥需要在 New API 另行撤销。",
+      search: "搜索员工姓名、账号或 ID",
+      userId: "New API 用户 ID",
+      tokenId: "推理令牌 ID",
+      tokenIdHint: "填写该员工在 New API 中的推理令牌数字 ID，无需粘贴推理密钥。",
+      updated: "绑定更新时间",
+      notBound: "未绑定",
+      bind: "绑定",
+      rotate: "轮换密钥",
+      identity: "绑定员工 {{name}} 时，New API 用户名必须是该员工的 DSH 数字 ID「{{id}}」。下方用户 ID 取自 New API。",
+      accessToken: "员工的 New API 面板访问令牌",
+      accessHint: "需要 {{scopes}} 权限。系统用此令牌验证归属并获取个人推理密钥，面板令牌仅用于本次操作，不会保存。",
+      invalid: "请填写有效的正整数用户 ID、推理令牌 ID 和面板访问令牌。",
+      bound: "已为 {{name}} 绑定个人推理密钥",
+      rotated: "已为 {{name}} 轮换密钥。请在 New API 撤销旧密钥。",
+      unbindConfirm: "确认解除 {{name}} 在「{{provider}}」的绑定？本系统将移除该关联。需要在 New API 另行撤销远端密钥。",
+      unbound: "已解除 {{name}} 的绑定。请在 New API 撤销远端密钥。",
+    },
     vendorNotes: {
+      newapi: "员工使用各自的 New API 密钥调用模型。创建上游后，在「员工绑定」中配置个人密钥。",
       doubao: "模型名填方舟控制台里的模型或推理接入点 ID",
       ollama: "Ollama 不校验 key，随便填一个即可",
     },
@@ -27,7 +56,7 @@ export default {
     apiKeyKeep: "当前 {{hint}}，留空表示不修改",
     apiKeyNew: "加密保存，之后不会再显示",
     priority: "优先级",
-    priorityHint: "同名模型优先用小值，失败切换下一上游",
+    priorityHint: "数值小的优先。同名模型有已启用的 New API 线路时，只使用其中优先级最高的一条。否则按顺序尝试普通线路。",
     addModels: "同时添加模型",
     addProvider: "添加上游",
     unchecked: "未检查",

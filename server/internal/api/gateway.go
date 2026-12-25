@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork for New API employee routing.
+
 package api
 
 import (
@@ -297,8 +299,12 @@ func (s *Server) openChatUpstreamCandidates(w http.ResponseWriter, r *http.Reque
 		if !last && cooldown.cooling() {
 			continue
 		}
-		upstreamKey, err := s.openProviderKey(p)
+		upstreamKey, err := s.modelRequestKey(r.Context(), p, k.User.ID)
 		if err != nil {
+			if errors.Is(err, errNewAPIBindingRequired) {
+				writeErr(http.StatusForbidden, "permission_error", "newapi_binding_required", "该模型尚未绑定个人 New API 密钥，请联系管理员")
+				return nil, nil, false
+			}
 			s.log.Error("provider key unavailable", "provider", p.Name, "err", err)
 			if last {
 				writeErr(http.StatusInternalServerError, "server_error", "provider_misconfigured", "上游配置有误，请联系管理员")
@@ -322,7 +328,7 @@ func (s *Server) openChatUpstreamCandidates(w http.ResponseWriter, r *http.Reque
 		if stream {
 			req.Header.Set("Accept", "text/event-stream")
 		}
-		resp, err = s.upstream.Do(req)
+		resp, err = s.doModelRequest(p, req)
 		if err != nil {
 			if r.Context().Err() == nil {
 				s.providerCD.mark(providerCooldownKey{providerID: p.ID}, providerCooldownDefault, time.Now())

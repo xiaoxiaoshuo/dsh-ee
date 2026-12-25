@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork for New API employee routing.
+
 package api
 
 import (
@@ -48,6 +50,14 @@ func providerListItems(ps []*store.Provider) []providerListItem {
 // openProviderKey 解密上游 key，并在发送前挡住绑定 origin 不一致的记录。
 // 调用方沿用各自现有的「provider 不可用/配置错误」错误壳与故障转移逻辑。
 func (s *Server) openProviderKey(p *store.Provider) ([]byte, error) {
+	if p.Vendor == store.VendorNewAPI {
+		return nil, errNewAPIBindingRequired
+	}
+	return s.openProviderSecret(p)
+}
+
+// openProviderSecret 只供探测和传统供应商调用。New API 共享凭据不能用于推理。
+func (s *Server) openProviderSecret(p *store.Provider) ([]byte, error) {
 	if providerKeyOriginMoved(p) {
 		return nil, errProviderKeyOriginMoved
 	}

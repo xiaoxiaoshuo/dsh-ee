@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork of hikariming/dsh-ee to remove New API bindings with demo users.
+
 package store
 
 import (
@@ -57,7 +59,11 @@ func (s *Store) PurgeUser(ctx context.Context, userID int64) error {
 		return err
 	}
 	defer tx.Rollback()
-	for _, table := range []string{"sessions", "access_tokens", "api_keys", "npm_tokens", "user_roles", "asset_subscriptions", "asset_usage",
+	// 与绑定写入保持相同的锁顺序：先锁员工，再清理其名下的凭据。
+	if _, err := tx.ExecContext(ctx, "DELETE FROM users WHERE id = ?", userID); err != nil {
+		return err
+	}
+	for _, table := range []string{"newapi_bindings", "sessions", "access_tokens", "api_keys", "npm_tokens", "user_roles", "asset_subscriptions", "asset_usage",
 		"connection_calls", "connection_requests", "kb_queries", "usage_logs", "agent_confirms", "npm_downloads", "device_codes"} {
 		if _, err := tx.ExecContext(ctx, "DELETE FROM "+table+" WHERE user_id = ?", userID); err != nil {
 			return err
@@ -65,9 +71,6 @@ func (s *Store) PurgeUser(ctx context.Context, userID int64) error {
 	}
 	// 他在各个应用里填的数据
 	if _, err := tx.ExecContext(ctx, "DELETE FROM app_rows WHERE owner_id = ?", userID); err != nil {
-		return err
-	}
-	if _, err := tx.ExecContext(ctx, "DELETE FROM users WHERE id = ?", userID); err != nil {
 		return err
 	}
 	return tx.Commit()

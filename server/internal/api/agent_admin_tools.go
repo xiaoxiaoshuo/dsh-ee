@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork for New API employee routing.
+
 package api
 
 import (
@@ -50,6 +52,9 @@ func init() {
 		Show:   func(p *Principal) bool { return p.AdminLive },
 	}
 	agentExcluded["POST /api/me/tokens/{id}/elevate"] = "管理模式只能由本人在网页上输入密码开启，Agent 不能替人输入密码"
+	agentExcluded["GET /api/admin/providers/{id}/newapi-bindings"] = "员工与上游用户的绑定关系仅在模型管理页查看"
+	agentExcluded["PUT /api/admin/providers/{id}/newapi-bindings/{userID}"] = "个人面板访问令牌不得经过模型上下文"
+	agentExcluded["DELETE /api/admin/providers/{id}/newapi-bindings/{userID}"] = "解除员工绑定需要在模型管理页确认"
 	for _, p := range []string{
 		"POST /api/admin/permissions", "DELETE /api/admin/permissions/{code}",
 	} {

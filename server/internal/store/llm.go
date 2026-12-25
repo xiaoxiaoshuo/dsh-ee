@@ -1,3 +1,5 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork of hikariming/dsh-ee for New API provider routing and binding cleanup.
+
 package store
 
 import (
@@ -199,14 +201,14 @@ func (s *Store) UpdateProvider(ctx context.Context, id int64, p ProviderPatch) e
 		add("enabled", *p.Enabled)
 	}
 	args = append(args, id)
-	res, err := s.db.ExecContext(ctx, "UPDATE providers SET "+strings.Join(sets, ", ")+" WHERE id = ?", args...)
-	if err != nil {
-		return err
+	q := "UPDATE providers SET " + strings.Join(sets, ", ") + " WHERE id = ?"
+	if p.Vendor != nil && *p.Vendor != VendorNewAPI {
+		return s.updateBindingOwner(ctx, q, args, "DELETE FROM newapi_bindings WHERE provider_id = ?", id)
 	}
-	if n, _ := res.RowsAffected(); n == 0 {
-		return ErrNotFound
+	if p.BaseURL != nil {
+		return s.updateBindingOwner(ctx, q, args, "DELETE FROM newapi_bindings WHERE provider_id = ? AND base_url <> ?", id, *p.BaseURL)
 	}
-	return nil
+	return s.updateBindingOwner(ctx, q, args, "")
 }
 
 func (s *Store) SetProviderCheck(ctx context.Context, id int64, ok bool, msg string) error {
@@ -217,7 +219,7 @@ func (s *Store) SetProviderCheck(ctx context.Context, id int64, ok bool, msg str
 	return err
 }
 
-// DeleteProvider 连同它的模型一起删除。
+// DeleteProvider 连同它的模型与员工上游凭据一起删除。
 func (s *Store) DeleteProvider(ctx context.Context, id int64) error {
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
@@ -232,6 +234,9 @@ func (s *Store) DeleteProvider(ctx context.Context, id int64) error {
 		return ErrNotFound
 	}
 	if _, err := tx.ExecContext(ctx, "DELETE FROM models WHERE provider_id = ?", id); err != nil {
+		return err
+	}
+	if _, err := tx.ExecContext(ctx, "DELETE FROM newapi_bindings WHERE provider_id = ?", id); err != nil {
 		return err
 	}
 	return tx.Commit()
@@ -466,11 +471,15 @@ type Candidate struct {
 	UpstreamModel string
 }
 
-// ModelCandidates 按上游优先级返回对外模型名对应的全部可用线路（模型与上游都已启用）。
+// New API 使用员工专属令牌，同名模型只走优先级最高的 New API 线路。
+// 列表中展示的能力与实际转发必须取自同一条线路。
+const modelRouteOrder = "CASE WHEN p.vendor = ? THEN 0 ELSE 1 END, p.priority, p.id, m.id"
+
+// ModelCandidates 对其它模型仍按上游优先级返回全部可用线路（模型与上游都已启用）。
 func (s *Store) ModelCandidates(ctx context.Context, name string) ([]Candidate, error) {
 	rows, err := s.db.QueryContext(ctx,
 		"SELECT "+providerCols+", m.upstream_model FROM models m JOIN providers p ON p.id = m.provider_id "+
-			"WHERE m.name = ? AND m.enabled = 1 AND p.enabled = 1 ORDER BY p.priority, p.id, m.id", name)
+			"WHERE m.name = ? AND m.enabled = 1 AND p.enabled = 1 ORDER BY "+modelRouteOrder, name, VendorNewAPI)
 	if err != nil {
 		return nil, err
 	}
@@ -485,7 +494,11 @@ func (s *Store) ModelCandidates(ctx context.Context, name string) ([]Candidate, 
 			&checkAt, &checkOK, &p.LastCheckMsg, &p.CreatedAt, &p.UpdatedAt, &p.APIKeyEnc, &p.APIKeyOrigin, &upstream); err != nil {
 			return nil, err
 		}
-		out = append(out, Candidate{Provider: &p, UpstreamModel: upstream})
+		c := Candidate{Provider: &p, UpstreamModel: upstream}
+		if p.Vendor == VendorNewAPI {
+			return []Candidate{c}, nil
+		}
+		out = append(out, c)
 	}
 	return out, rows.Err()
 }
@@ -506,7 +519,7 @@ type PublicModel struct {
 func (s *Store) PublicModels(ctx context.Context) ([]PublicModel, error) {
 	rows, err := s.db.QueryContext(ctx,
 		`SELECT m.name, m.display_name, p.name, m.supports_reasoning, m.reasoning_efforts, m.input_modalities FROM models m JOIN providers p ON p.id = m.provider_id
-		 WHERE m.enabled = 1 AND p.enabled = 1 ORDER BY m.name, p.priority, p.id`)
+		 WHERE m.enabled = 1 AND p.enabled = 1 ORDER BY m.name, `+modelRouteOrder, VendorNewAPI)
 	if err != nil {
 		return nil, err
 	}
