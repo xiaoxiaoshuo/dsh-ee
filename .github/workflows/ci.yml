@@ -35,7 +35,7 @@ jobs:
             extensions/official/claude-code/package-lock.json
       - run: corepack enable
       - name: 缓存 pnpm store
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           # pnpm 12 的 store 默认在 XDG data 目录下；命中即跳过重复下载
           path: ~/.local/share/pnpm/store
