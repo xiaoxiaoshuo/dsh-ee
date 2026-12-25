@@ -156,6 +156,9 @@ type loginLimiter struct {
 	fails map[string]*failState
 	// now 可替换，测试里用假时钟验证锁定到期与续期语义。
 	now func() time.Time
+	// store 非空时把失败状态放进数据库，多实例共享；为空用进程内 map（单测与无数据库场景）。
+	store *store.Store
+	onErr func(error)
 }
 
 type failState struct {
@@ -176,6 +179,15 @@ func newLoginLimiter() *loginLimiter {
 
 // lockRemaining 返回该用户名锁定的剩余时间；不在锁定窗口内返回 0。
 func (l *loginLimiter) lockRemaining(user string) time.Duration {
+	if l.store != nil {
+		if remaining, ok := l.sharedLockRemaining(user); ok {
+			return remaining
+		}
+	}
+	return l.memoryLockRemaining(user)
+}
+
+func (l *loginLimiter) memoryLockRemaining(user string) time.Duration {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	f := l.fails[user]
@@ -194,6 +206,15 @@ func (l *loginLimiter) locked(user string) bool {
 }
 
 func (l *loginLimiter) fail(user string) {
+	if l.store != nil {
+		if ok := l.sharedLockFailure(user); ok {
+			return
+		}
+	}
+	l.memoryFail(user)
+}
+
+func (l *loginLimiter) memoryFail(user string) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	t := l.now()
@@ -223,6 +244,15 @@ func (l *loginLimiter) fail(user string) {
 }
 
 func (l *loginLimiter) reset(user string) {
+	if l.store != nil {
+		if ok := l.sharedLockReset(user); ok {
+			return
+		}
+	}
+	l.memoryReset(user)
+}
+
+func (l *loginLimiter) memoryReset(user string) {
 	l.mu.Lock()
 	defer l.mu.Unlock()
 	delete(l.fails, user)
@@ -263,10 +293,20 @@ func (s *Server) handleLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	username := strings.ToLower(strings.TrimSpace(req.Username))
-	u, ok := s.login(w, r, username, req.Password, "web")
+	u, ok := s.verifyPasswordLogin(w, r, username, req.Password, "web")
 	if !ok {
 		return
 	}
+	mfa, err := s.userMFAEnabled(r.Context(), u.ID)
+	if err != nil {
+		s.internalErr(w, r, err)
+		return
+	}
+	if mfa {
+		s.writeMFAChallenge(w, r, u)
+		return
+	}
+	s.finishLogin(r, u, "web", nil)
 	s.startWebSession(w, r, u)
 }
 
@@ -300,8 +340,9 @@ func (s *Server) startWebSession(w http.ResponseWriter, r *http.Request, u *stor
 	writeJSON(w, http.StatusOK, payload)
 }
 
-// login 验证密码并处理限流、审计与错误响应；失败时已写好响应，返回 false。via 是 web / npm。
-func (s *Server) login(w http.ResponseWriter, r *http.Request, username, password, via string) (*store.User, bool) {
+// verifyPasswordLogin 验证密码并处理限流与错误响应；成功时只清掉密码失败计数，
+// 不写登录审计，由 finishLogin 完成或先走 MFA 第二步。via 是 web / npm。
+func (s *Server) verifyPasswordLogin(w http.ResponseWriter, r *http.Request, username, password, via string) (*store.User, bool) {
 	ip := s.clientIP(r)
 	lockKey := loginLockKey(username, ip)
 	// （用户名, IP）处于锁定期：在密码校验之前拒绝，正确密码也不放行，省掉 bcrypt / LDAP。
@@ -342,11 +383,19 @@ func (s *Server) login(w http.ResponseWriter, r *http.Request, username, passwor
 		return nil, false
 	}
 	s.limiter.reset(lockKey)
+	return u, true
+}
+
+// finishLogin 在密码（以及启用时的 MFA）全部通过后记录登录时间与审计。
+func (s *Server) finishLogin(r *http.Request, u *store.User, via string, extra map[string]any) {
 	if err := s.store.TouchLogin(r.Context(), u.ID); err != nil {
 		s.log.Warn("记录登录时间失败", "err", err)
 	}
-	s.auditAs(r, u, auditLogin, u.Username, map[string]any{"via": via, "source": u.AuthSource})
-	return u, true
+	detail := map[string]any{"via": via, "source": u.AuthSource}
+	for k, v := range extra {
+		detail[k] = v
+	}
+	s.auditAs(r, u, auditLogin, u.Username, detail)
 }
 
 func (s *Server) handleLogout(w http.ResponseWriter, r *http.Request) {
@@ -366,8 +415,9 @@ type meResponse struct {
 	IsSuper     bool     `json:"is_super"`
 	Permissions []string `json:"permissions"`
 	// Limited：从 DSH 直接打开的网页会话，只带员工权限；Reauth：账号本身有管理权限，输入密码登录后可用
-	Limited bool `json:"limited,omitempty"`
-	Reauth  bool `json:"reauth,omitempty"`
+	Limited    bool `json:"limited,omitempty"`
+	Reauth     bool `json:"reauth,omitempty"`
+	MFAEnabled bool `json:"mfa_enabled"`
 	// Embed 非空表示这次请求用的是跨站嵌入的 ee_emb_ 会话（只能访问 mint 时绑定的那个应用：
 	// 路径里的 {slug} 必须与之一致，见 requireEmbedUser）
 	Embed *meEmbed `json:"embed,omitempty"`
@@ -400,7 +450,11 @@ func (s *Server) mePayload(ctx context.Context, u *store.User, a *rbac.Access) (
 		}
 		slices.Sort(perms)
 	}
-	return &meResponse{User: u, IsSuper: a.Super, Permissions: perms}, nil
+	mfa, err := s.userMFAEnabled(ctx, u.ID)
+	if err != nil {
+		return nil, err
+	}
+	return &meResponse{User: u, IsSuper: a.Super, Permissions: perms, MFAEnabled: mfa}, nil
 }
 
 func (s *Server) handleMe(w http.ResponseWriter, r *http.Request) {
@@ -435,7 +489,7 @@ func (s *Server) handleChangePassword(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	u := currentUser(r)
-	if u.AuthSource == store.AuthLDAP || u.AuthSource == store.AuthOIDC {
+	if u.AuthSource == store.AuthLDAP || u.AuthSource == store.AuthOIDC || u.AuthSource == store.AuthSAML {
 		writeErrCode(w, http.StatusBadRequest, codeAuthPasswordManagedExternally, nil,
 			"这个账号的密码由企业目录或统一登录管理，请在公司的账号系统里修改")
 		return

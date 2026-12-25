@@ -79,12 +79,12 @@ dsh-ee is not an AI runtime. **Inference and tool calls run in each employee's l
 - **Experts, skills and connectors**: an expert is a role with a working method, example tasks and the skills, systems and knowledge it may use; experts can be grouped into a team. Admins manage categories, featured items and block policies, and can look up what any employee ends up with and why.
 - **Enterprise connections (MCP gateway)**: bring in ERP, CRM, ticketing and other internal systems as MCP servers or OpenAPI specs. Credentials are encrypted and kept server-side, never sent to employee machines. Every tool is authorized on its own, and every call is logged.
 - **Data hub**: shared datasets in a separate database, queried through a read-only account, with per-user parameters such as `:me_department`. Customers, people, products and other shared reference data live in one place.
-- **Knowledge base**: Q&A where every answer cites its sources, with no vector database involved. An agent runs several rounds of keyword search and reads the original documents. Supports PDF, Word and Markdown, with versions and rollback.
+- **Knowledge base**: Q&A where every answer cites its sources, with no vector database involved. An agent runs several rounds of keyword search and reads the original documents. Supports PDF, Word and Markdown, with versions and rollback. Document-attribute and folder-level access rules are supported.
 - **Built-in npm registry with review**: hosting and publishing for the company scope, per-version review, and automated checks for install scripts, dependencies, licenses and leaked secrets. The company scope never falls back to the public registry, which blocks dependency confusion. Supports preloading packages from upstream and offline bundle import/export.
 - **OpenAI-compatible model gateway**: plug in DeepSeek or any other OpenAI-compatible upstream and expose one set of model names. A model can sit on several upstreams with automatic failover. Each account gets a monthly token quota and a list of allowed models. DeepSeek's beta FIM and chat-prefix completions are passed through as-is under `/beta/*`.
 - **One-command onboarding**: run `curl -fsSL <dsh-ee>/setup.sh | sh` (or `irm <dsh-ee>/setup.ps1 | iex` on Windows) and confirm a device code in the browser. A single unified token (`ee_at_…`) then configures the npm registry, models and capability hub.
 - **Third-party harness access**: register an API client (`client_id` / `client_secret`) per integration; CI or another harness exchanges it for a short-lived `ee_at_` token via `client_credentials` instead of holding an admin token. Scopes are capped by the owning account, the secret is stored as a hash and shown once, and every exchange is audited.
-- **Identity and governance**: local accounts plus LDAP / AD, RBAC, menus you can edit at runtime, an audit log, and analytics broken down by department, capability, model and endpoint.
+- **Identity and governance**: local accounts plus LDAP / AD, OIDC / SAML single sign-on, SCIM 2.0 user provisioning, TOTP multi-factor authentication, RBAC, menus you can edit at runtime, an audit log, privileged access reviews, and analytics broken down by department, capability, model and endpoint.
 - **Runs on domestic infrastructure**: a single static Go binary for linux/amd64 and arm64. Runs on OceanBase or TiDB and works fully offline.
 
 ## Architecture
@@ -217,6 +217,7 @@ Confirm the device code in the browser, and DSH is connected to the company's ca
 | `DSH_EE_DATA_DSN` / `DSH_EE_DATA_READ_DSN` | Data hub database (writable / read-only); `off` disables the data hub |
 | `DSH_EE_LOGIN_IP_LIMIT` / `DSH_EE_LOGIN_IP_WINDOW` | Failed logins allowed per client IP in a fixed window, default `50` per `15m`; `0` / `off` disables |
 | `DSH_EE_METRICS` | Set to `true` to expose `GET /metrics` (Prometheus text format, loopback / internal networks only); off by default |
+| `DSH_EE_AUDIT_WEBHOOK_URL` / `_SECRET` / `_BACKFILL` | Incremental audit-log delivery to a company webhook / SIEM: target URL, optional HMAC secret, and whether a first-time setup should backfill existing logs (default off). Off by default; see [docs/operations.md](./docs/operations.md) §7.3 |
 | `DSH_EE_CSP` | Content-Security-Policy mode: `enforce` (default when unset; built-in baseline policy for scripts/styles/images/connections plus the `frame-ancestors` embedding guard), `report` (`Content-Security-Policy-Report-Only`, report only) or `off` (explicit opt-out: only the existing `frame-ancestors` guard, i.e. the pre-upgrade behavior). Inline-script hashes are computed from the embedded `index.html` at startup; `frame-ancestors` is merged with `DSH_EE_EMBED_ORIGINS`. Invalid values fail startup. See [docs/operations.md](./docs/operations.md) §10.1 |
 | `DSH_EE_CSP_REPORT_URI` | Optional CSP violation report URL (`http(s)://…`); added as `report-uri` when `DSH_EE_CSP` is not `off`. dsh-ee does not ship a collector |
 | `DSH_EE_TRUSTED_PROXIES` | Reverse-proxy IPs/CIDRs (comma-separated) whose `X-Forwarded-*` headers are trusted; defaults to loopback only. Set it when the proxy runs in another container/host or behind a cloud LB |
@@ -276,9 +277,9 @@ CI (`.github/workflows/ci.yml`) builds the UI, runs the Go tests against TiDB, r
 
 dsh-ee is in early development (v0.x). APIs and schemas may change between releases. Known gaps:
 
-- OIDC login is implemented once an administrator configures an identity provider; local accounts and LDAP / AD also work.
+- OIDC / SAML login is implemented once an administrator configures an identity provider; local accounts and LDAP / AD also work.
 - DSH Desktop distribution reads the official release feeds, verifies sha512, and can mirror installers locally.
-- Single-instance oriented: login rate limits, caches and preload jobs live in process memory, and tarballs live on local disk.
+- Mostly single-instance oriented: caches and preload jobs live in process memory; login failure limits and device-code / API client IP rate limits are shared through the database. Tarballs can use S3/MinIO object storage; the rest of the data directory stays on local disk.
 
 See the "Known limitations" section of [server/README.md](./server/README.md) for details.
 

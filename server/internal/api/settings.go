@@ -261,6 +261,9 @@ func validateSettings(v *store.AppSettings) string {
 	if len(v.Registry.ExtraScopes) > 20 {
 		return "内部作用域最多 20 个"
 	}
+	if v.Audit.RetentionDays != 0 && (v.Audit.RetentionDays < 30 || v.Audit.RetentionDays > 3650) {
+		return "审计日志保留天数应为 0（不自动清理）或 30–3650"
+	}
 	checks := []struct {
 		val, what string
 		allowed   []string
@@ -270,7 +273,7 @@ func validateSettings(v *store.AppSettings) string {
 		{v.Upstream.Registry, "上游 registry", []string{"npmjs", "npmmirror", "custom"}},
 		{v.Upstream.AutoSync, "新版本同步", []string{"auto", "review", "off"}},
 		{v.Registry.ProxyMode, "回源模式", []string{"cache", "preloaded"}},
-		{v.Auth, "认证方式", []string{"local", "ldap", "oidc"}},
+		{v.Auth, "认证方式", []string{"local", "ldap", "oidc", "saml"}},
 	}
 	for _, c := range checks {
 		if !slices.Contains(c.allowed, c.val) {

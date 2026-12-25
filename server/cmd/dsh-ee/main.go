@@ -22,8 +22,10 @@ import (
 	"github.com/hikariming/dsh-ee/server/internal/extension"
 	"github.com/hikariming/dsh-ee/server/internal/kb"
 	"github.com/hikariming/dsh-ee/server/internal/lease"
+	"github.com/hikariming/dsh-ee/server/internal/registry"
 	"github.com/hikariming/dsh-ee/server/internal/secret"
 	"github.com/hikariming/dsh-ee/server/internal/store"
+	"github.com/hikariming/dsh-ee/server/internal/tracing"
 	"github.com/hikariming/dsh-ee/server/internal/webui"
 )
 
@@ -79,6 +81,44 @@ func run(log *slog.Logger) error {
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
+	shutdownTracing, err := tracing.Setup(ctx, tracing.Config{
+		Endpoint:    cfg.OTLPEndpoint,
+		ServiceName: cfg.OTELServiceName,
+		Version:     version,
+		SampleRatio: cfg.OTELSampleRatio,
+	})
+	if err != nil {
+		return fmt.Errorf("初始化链路追踪: %w", err)
+	}
+	defer func() {
+		closeCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		if err := shutdownTracing(closeCtx); err != nil {
+			log.Warn("关闭链路追踪失败", "err", err)
+		}
+	}()
+	if cfg.OTLPEndpoint != "" {
+		log.Info("链路追踪已启用", "service", cfg.OTELServiceName, "sample_ratio", cfg.OTELSampleRatio)
+	}
+	if cfg.SlowRequestThreshold > 0 {
+		log.Info("慢请求日志已启用", "threshold_ms", cfg.SlowRequestThreshold.Milliseconds())
+	}
+
+	var s3Blobs *registry.Blobs
+	if cfg.S3Bucket != "" {
+		s3Blobs, err = registry.NewS3Blobs(ctx, registry.S3Config{
+			Endpoint:  cfg.S3Endpoint,
+			Bucket:    cfg.S3Bucket,
+			Region:    cfg.S3Region,
+			Prefix:    cfg.S3Prefix,
+			AccessKey: cfg.S3AccessKey,
+			SecretKey: cfg.S3SecretKey,
+		})
+		if err != nil {
+			return fmt.Errorf("初始化对象存储: %w", err)
+		}
+		log.Info("npm blob 对象存储已启用", "bucket", cfg.S3Bucket, "region", cfg.S3Region, "prefix", cfg.S3Prefix)
+	}
 
 	st, err := openStore(ctx, cfg, log)
 	if err != nil {
@@ -187,6 +227,7 @@ func run(log *slog.Logger) error {
 		InitCode:       initCode,
 		Web:            webui.Handler(),
 		DataDir:        cfg.DataDir,
+		Blobs:          s3Blobs,
 		Runtime:        cfg.Runtime,
 		PublicURL:      cfg.PublicURL,
 		TrustedProxies: cfg.TrustedProxies,
@@ -239,6 +280,10 @@ func run(log *slog.Logger) error {
 		LoginIPLimit:           cfg.LoginIPLimit,
 		LoginIPWindow:          cfg.LoginIPWindow,
 		Metrics:                cfg.Metrics,
+		AuditWebhookURL:        cfg.AuditWebhookURL,
+		AuditWebhookSecret:     cfg.AuditWebhookSecret,
+		AuditWebhookBackfill:   cfg.AuditWebhookBackfill,
+		SlowRequestThreshold:   cfg.SlowRequestThreshold,
 		EmbedMintPerMinute:     cfg.EmbedMintPerMinute,
 		EmbedExchangePerMinute: cfg.EmbedExchangePerMinute,
 
@@ -434,6 +479,13 @@ func sweepEmbed(ctx context.Context, st *store.Store, log *slog.Logger, leases *
 			log.Warn("清理共享限流窗口失败", "err", err)
 		} else if n > 0 {
 			log.Info("已清理共享限流窗口", "count", n)
+		}
+		// 设备码 / 客户端换令牌的按 IP 窗口同样是每分钟一个活动窗口；多留 10 分钟再回收，
+		// 避免和正在使用的窗口边界抢清理。
+		if n, err := st.DeleteOldIPRateLimits(ctx, time.Now().UTC().Add(-10*time.Minute).Truncate(time.Millisecond)); err != nil {
+			log.Warn("清理按 IP 限流窗口失败", "err", err)
+		} else if n > 0 {
+			log.Info("已清理按 IP 限流窗口", "count", n)
 		}
 	}
 	leases.Run(ctx, leaseSweepEmbed, clean)

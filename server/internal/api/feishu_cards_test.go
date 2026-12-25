@@ -48,7 +48,7 @@ func (f *fakeFeishuMessages) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		_ = json.NewEncoder(w).Encode(map[string]any{"code": 0, "tenant_access_token": "tenant-feishu"})
 		return
 	}
-	if r.URL.Path == "/open-apis/contact/v3/departments/parentchildren" {
+	if strings.HasPrefix(r.URL.Path, "/open-apis/contact/v3/departments/") && strings.HasSuffix(r.URL.Path, "/children") {
 		_ = json.NewEncoder(w).Encode(map[string]any{"code": 0, "data": map[string]any{"items": []map[string]any{{"open_department_id": "dep-rd", "name": "研发部"}}, "has_more": false}})
 		return
 	}

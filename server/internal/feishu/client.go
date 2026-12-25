@@ -291,9 +291,11 @@ type userPage struct {
 }
 
 func (c *Client) departments(ctx context.Context, token, parent, pageToken string) (*departmentPage, error) {
-	q := url.Values{"department_id": {parent}, "fetch_child": {"true"}, "recursive": {"false"}, "page_size": {"50"}, "page_token": {pageToken}}
+	// 获取子部门列表：GET /contact/v3/departments/:department_id/children。
+	// 只取直接子部门（fetch_child=false），递归由 Directory 的广度优先遍历负责。
+	q := url.Values{"department_id_type": {"open_department_id"}, "fetch_child": {"false"}, "page_size": {"50"}, "page_token": {pageToken}}
 	var out departmentPage
-	if err := c.call(ctx, http.MethodGet, "/open-apis/contact/v3/departments/parentchildren?"+q.Encode(), nil, &out, token); err != nil {
+	if err := c.call(ctx, http.MethodGet, "/open-apis/contact/v3/departments/"+url.PathEscape(parent)+"/children?"+q.Encode(), nil, &out, token); err != nil {
 		return nil, err
 	}
 	return &out, nil

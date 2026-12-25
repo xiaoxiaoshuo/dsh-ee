@@ -46,7 +46,7 @@ async function startFakeFeishu() {
     }
     if (url.pathname === "/userinfo") return json(200, { sub: openID, department: "研发部" });
     if (url.pathname === "/open-apis/auth/v3/tenant_access_token/internal" && req.method === "POST") return json(200, { code: 0, tenant_access_token: "tenant-feishu" });
-    if (url.pathname.includes("/departments/parentchildren")) return json(200, { code: 0, data: { items: [{ open_department_id: "dep-rd", name: "研发部" }], has_more: false } });
+    if ((url.pathname.includes("/departments/") && url.pathname.endsWith("/children"))) return json(200, { code: 0, data: { items: [{ open_department_id: "dep-rd", name: "研发部" }], has_more: false } });
     if (url.pathname.includes("/users/find_by_department")) return json(200, { code: 0, data: { items: [{ open_id: openID, name: "飞书审批人", email: "reviewer@example.com", department_ids: ["dep-rd"] }], has_more: false } });
     if (url.pathname === "/open-apis/im/v1/messages" && req.method === "POST") {
       if (req.headers.authorization !== "Bearer tenant-feishu") return json(401, { error: "unauthorized" });

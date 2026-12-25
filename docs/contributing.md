@@ -172,14 +172,16 @@ node scripts/check-docs.mjs
 
 ## 7. CI 会跑什么
 
+push 到 `main` 时下面的 job 全部都跑。PR 上先由 `changes` job 按改动路径决定跑哪些：只改文档时只跑 `docs`；改了 `web/` 跑 `web`、`e2e`、`docker`；改了 `server/` 跑 `server`、`e2e`、`docker`；SDK 只跑 `sdk`。服务端测试也会读 `web/src/i18n`、`web/index.html` 和 `extensions/`，改这些也会跑 `server`。改了 `ci.yml` 本身，或者改动的文件归不到任何一类，都按全量跑。分类规则写在 `ci.yml` 的 `changes` job 里。
+
 | job | 触发 | 内容 |
 |---|---|---|
-| `web` | push / PR | Node 22 + corepack pnpm：`web` 的 install/build；`dsh-plugin` 的 install/test/build 并 `git diff --exit-code` 校验 `connectpkg/index.js`、`client.js`；端侧 SDK/模板/Claude Code 适配器；上传 `web-dist` |
-| `server` | push / PR | TiDB 8.5.8 服务容器；`go vet ./...` + `go test -count=1 ./...`（带 `DSH_EE_TEST_DSN`）；独立 module 的 vet/build |
-| `e2e` | push / PR，`needs: web` | 下载 `web-dist` → 构建单文件服务端 → `E2E_MANAGED=1` 跑 `e2e/run.mjs`；失败上传 `e2e-shots` |
-| `docker` | push / PR | 用占位 `.env` 校验三份 compose 与 `install.sh`；构建镜像；`docker run --rm dsh-ee:ci version` 必须等于 CI 版本号 |
-| `setup-windows` | push / PR | `windows-latest` 上跑不依赖数据库的两个 PowerShell 测试（`TestSetupEnvPowerShell`、`TestSetupTokenArgPowerShell`） |
-| `docs` | push / PR（#120 合入后） | `node scripts/check-docs.mjs` |
+| `web` | push / PR（按路径） | Node 22 + corepack pnpm：`web` 的 install/build；`dsh-plugin` 的 install/test/build 并 `git diff --exit-code` 校验 `connectpkg/index.js`、`client.js`；端侧 SDK/模板/Claude Code 适配器；上传 `web-dist` |
+| `server` | push / PR（按路径） | TiDB 8.5.8 服务容器；`go vet ./...` + `go test -count=1 ./...`（带 `DSH_EE_TEST_DSN`）；独立 module 的 vet/build |
+| `e2e` | push / PR（按路径），`needs: web` | 下载 `web-dist` → 构建单文件服务端 → `E2E_MANAGED=1` 跑 `e2e/run.mjs`；失败上传 `e2e-shots` |
+| `docker` | push / PR（按路径） | 用占位 `.env` 校验三份 compose 与 `install.sh`；构建镜像；`docker run --rm dsh-ee:ci version` 必须等于 CI 版本号 |
+| `setup-windows` | push / PR（只在 `server/` 有改动时） | `windows-latest` 上跑不依赖数据库的两个 PowerShell 测试（`TestSetupEnvPowerShell`、`TestSetupTokenArgPowerShell`） |
+| `docs` | push / PR（每次都跑） | `node scripts/check-docs.mjs`；站内文档生成物 `web/src/generated/dev-docs.ts` 与 `docs/` 一致 |
 | `release` | push `v*` tag；PR（路径过滤） | tag 校验 → Linux 静态二进制 → `SHA256SUMS` / release notes / docs 版本快照 → GitHub Release；PR 上只跑脚本测试、快照 `--check` 与文档检查。见 [RELEASING.md](./RELEASING.md) |
 | `image` | push `v*` tag；手动输入 tag | tag 校验 → QEMU / Buildx → GHCR 多架构镜像；稳定版另更新 minor / latest |
 | `oceanbase` | 手动 / 每周日 | OceanBase 上跑 Go 集成测试 + e2e（脚本 `scripts/test-oceanbase.sh`） |
@@ -219,7 +221,7 @@ push `v*` tag 会触发 [`.github/workflows/release.yml`](../.github/workflows/r
 
 | 路径 | 内容 |
 |---|---|
-| [`server/`](../server) | Go 服务端：认证、RBAC、LDAP/OIDC/飞书、模型网关、npm 源、能力中心、MCP 网关、知识库、数据中台、扩展运行时 |
+| [`server/`](../server) | Go 服务端：认证、RBAC、LDAP/OIDC/SAML/飞书、模型网关、npm 源、能力中心、MCP 网关、知识库、数据中台、扩展运行时 |
 | [`web/`](../web) | Vite + React + Tailwind 管理端/工作台前端，中英双语 |
 | [`dsh-plugin/`](../dsh-plugin) | `dsh-connect`：DSH 接入插件（MCP 桥、模型提供方、技能来源、`/ee-*` 命令、工作台渲染） |
 | [`extensions/`](../extensions) | 扩展 SDK（Go / TS）、示例、官方扩展、清单规格、给 Agent 的技能 |
