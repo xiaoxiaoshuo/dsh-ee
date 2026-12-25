@@ -32,10 +32,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: 初始化 CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
       - name: 自动构建
-        uses: github/codeql-action/autobuild@v3
+        uses: github/codeql-action/autobuild@v4
       - name: 上传分析结果
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
