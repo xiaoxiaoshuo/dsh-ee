@@ -448,7 +448,44 @@ type connectInfo struct {
 	Error      string `json:"error,omitempty"`
 }
 
-// GET /api/connect：接入指南用，告诉员工装哪个包、令牌写进哪个环境变量。
+// 已安装的 dsh-connect 也用 GET /api/connect 检查更新。它没有浏览器会话，
+// 且登录故障时仍需能升级。X-DshEE-Client 只选择公开响应格式，不授予任何权限。
+func (s *Server) connectUpdateOrGuide(guide http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Add("Vary", "X-DshEE-Client")
+		w.Header().Set("Cache-Control", "private, no-store")
+		if !dshConnect(r) {
+			guide.ServeHTTP(w, r)
+			return
+		}
+
+		// 仅返回免登录安装包的发布信息。插件用本机配置的企业地址拼出下载链接，
+		// 不下发服务器地址、配置、发布错误或任何登录信息。
+		var update struct {
+			Ready   bool   `json:"ready"`
+			Package string `json:"package,omitempty"`
+			Version string `json:"version,omitempty"`
+		}
+		set, err := s.appSettings(r.Context())
+		if err != nil {
+			s.internalErr(w, r, err)
+			return
+		}
+		if set.Connect.Enabled && s.registry != nil {
+			info, err := s.connectInfoFor(r.Context(), r, set)
+			if err != nil {
+				s.internalErr(w, r, err)
+				return
+			}
+			if info.Ready {
+				update.Ready, update.Package, update.Version = true, info.Package, info.Version
+			}
+		}
+		writeJSON(w, http.StatusOK, update)
+	})
+}
+
+// 完整接入指南，告诉已登录的员工装哪个包、令牌写进哪个环境变量。
 func (s *Server) handleConnectInfo(w http.ResponseWriter, r *http.Request) {
 	set, err := s.appSettings(r.Context())
 	if err != nil {

@@ -17,6 +17,7 @@ import (
 
 	"github.com/hikariming/dsh-ee/server/internal/api"
 	"github.com/hikariming/dsh-ee/server/internal/secret"
+	"github.com/hikariming/dsh-ee/server/internal/store"
 )
 
 func setupScriptServer(t *testing.T, publicURL ...string) (*httptest.Server, *client) {
@@ -319,6 +320,75 @@ func TestConnectTarball(t *testing.T) {
 			t.Fatalf("%s 应返回 404，实际 %d", path, resp.StatusCode)
 		}
 	}
+}
+
+func TestConnectUpdateWithoutWebSession(t *testing.T) {
+	f := newPrincipalFixture(t)
+	c := newClient(t, f.ts.URL)
+	const clientHeader = "dsh-connect/1.0.11"
+	plugin := map[string]string{"X-DshEE-Client": clientHeader}
+	stale := map[string]string{"X-DshEE-Client": clientHeader, "Authorization": "Bearer ee_at_expired"}
+	check := func(cl *client, headers map[string]string, version string) {
+		t.Helper()
+		status, body := cl.do("GET", "/api/connect", nil, headers)
+		expect(t, "检查更新", status, 200, body)
+		got := decodeAs[map[string]any](t, body)
+		if version == "" {
+			if len(got) != 1 || got["ready"] != false {
+				t.Fatalf("不可下载时只能返回未就绪：%s", body)
+			}
+			return
+		}
+		if len(got) != 3 || got["ready"] != true || got["package"] != "@company/dsh-connect" || got["version"] != version {
+			t.Fatalf("更新响应含多余字段或版本不对：%s", body)
+		}
+	}
+	check(c, plugin, "")
+	status, body := f.admin.do("POST", "/api/admin/connect/publish", nil, nil)
+	expect(t, "发布接入插件", status, 200, body)
+	version := decodeAs[struct{ Version string }](t, body).Version
+	if version == "" {
+		t.Fatal("测试需要已发布的接入插件")
+	}
+	check(c, plugin, version)
+	check(c, stale, version)
+	check(f.admin, plugin, version)
+	// 既有插件没有拿到 tarball_url 时使用配置的同源下载地址。
+	status, body = c.do("GET", "/dl/connect/dsh-connect-"+version+".tgz", nil, nil)
+	expect(t, "免登录下载当前包", status, 200, body)
+	if len(untar(t, body)["package/index.js"]) == 0 {
+		t.Fatal("安装包缺少入口")
+	}
+	status, body = c.do("GET", "/api/connect", nil, nil)
+	expect(t, "完整指南仍需网页登录", status, 401, body)
+	status, body = f.admin.do("GET", "/api/connect", nil, nil)
+	expect(t, "网页接入指南", status, 200, body)
+	if !strings.Contains(string(body), "tarball_url") || !strings.Contains(string(body), "token_env") {
+		t.Fatalf("网页接入指南字段缺失：%s", body)
+	}
+	for _, path := range []string{"/api/dsh/whoami", "/api/admin/connect", "/api/admin/quotas/default"} {
+		status, body = c.do("GET", path, nil, stale)
+		expect(t, "更新请求头不授予权限 "+path, status, 401, body)
+	}
+	status, body = c.do("POST", "/api/admin/connect/publish", nil, plugin)
+	expect(t, "不能匿名发布", status, 401, body)
+
+	status, body = f.admin.do("GET", "/api/settings", nil, nil)
+	expect(t, "读取设置", status, 200, body)
+	settings := decodeAs[map[string]any](t, body)
+	for _, enabled := range []bool{false, true} {
+		settings["connect"].(map[string]any)["enabled"] = enabled
+		status, body = f.admin.do("PUT", "/api/admin/settings", settings, nil)
+		expect(t, "切换接入开关", status, 200, body)
+		if !enabled {
+			check(c, plugin, "")
+		}
+	}
+	check(c, plugin, version)
+	if n, err := f.st.SetVersionStatus(t.Context(), "@company/dsh-connect", version, []string{store.StatusPublished}, store.StatusUnpublished, 1, "test", true); err != nil || n != 1 {
+		t.Fatalf("下架接入包：%d %v", n, err)
+	}
+	check(c, plugin, "")
 }
 
 // setup.ps1 的语言开关：默认中文逐字不变；显式 ?lang=en 生成全英文脚本；

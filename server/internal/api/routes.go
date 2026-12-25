@@ -23,6 +23,8 @@ const (
 	// authUserToken：网页会话，或带任意范围的令牌（命令行 dsh-ee package check … 用）。
 	// 令牌权限按账号权限与范围求交，再按路由权限点校验；没有 Authorization 时仍按网页会话处理。
 	authUserToken
+	// authConnect：接入插件只查公开版本；完整接入指南仍要求网页会话和门户权限。
+	authConnect
 )
 
 // route 是路由表的一行。网页接口与 Agent 工具同源：处理函数只有一份，
@@ -48,6 +50,8 @@ func (r route) handler(s *Server) http.Handler {
 		return s.requireConfig(r.inner(s))
 	case authUserToken:
 		return s.requireUserOrToken(r.inner(s))
+	case authConnect:
+		return s.connectUpdateOrGuide(s.requireUser(r.inner(s)))
 	}
 	return r.inner(s)
 }
@@ -442,7 +446,7 @@ func (s *Server) routes() []route {
 		prm("GET /api/kb-docs/{id}/original", s.handleKDocOriginal, rbac.PortalView),
 
 		// DSH 接入：接入插件的发布，以及员工本机 DSH 调用的目录与 MCP 网关（令牌认证）
-		prm("GET /api/connect", s.handleConnectInfo, rbac.PortalView),
+		{pattern: "GET /api/connect", h: s.handleConnectInfo, auth: authConnect, perms: []string{rbac.PortalView}},
 		prm("GET /api/admin/connect", s.handleAdminConnect, rbac.SettingsManage),
 		prm("POST /api/admin/connect/publish", s.handlePublishConnect, rbac.SettingsManage),
 		pub("GET /api/dsh/whoami", s.handleDshWhoami),

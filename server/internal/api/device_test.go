@@ -102,6 +102,19 @@ func TestDeviceFlow(t *testing.T) {
 		t.Fatalf("设备令牌的 client_kind 应为 dsh：%s", body)
 	}
 
+	// 1.0.11 的「测试连接」和「更新到最新版」使用同一设备令牌，没有网页 Cookie。
+	code, body = f.admin.do("POST", "/api/admin/connect/publish", nil, nil)
+	expect(t, "发布接入插件", code, 200, body)
+	version := decodeAs[struct{ Version string }](t, body).Version
+	headers := bearer(granted.AccessToken)
+	headers["X-DshEE-Client"] = "dsh-connect/1.0.11"
+	code, body = anonymous.do("GET", "/api/connect", nil, headers)
+	expect(t, "员工设备检查更新", code, 200, body)
+	update := decodeAs[map[string]any](t, body)
+	if len(update) != 3 || update["ready"] != true || update["version"] != version || update["package"] != "@company/dsh-connect" {
+		t.Fatalf("设备只应读到公开版本：%s", body)
+	}
+
 	code, body = anonymous.do("POST", "/api/device/code", map[string]any{"client_name": "MacBook"}, nil)
 	expect(t, "同设备再次登录", code, 200, body)
 	if err := json.Unmarshal(body, &device); err != nil {
