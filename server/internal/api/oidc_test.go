@@ -214,6 +214,7 @@ func TestOIDCLogin(t *testing.T) {
 		AuthSource  string `json:"auth_source"`
 		Roles       []struct{ ID int64 }
 	}](t, body)
+	assertEmployeeQuota(t, st, "lin.na", 1_000_000)
 	if me.Username != "lin.na" || me.DisplayName != "林娜" || me.Department != "销售部" || me.AuthSource != "oidc" {
 		t.Fatalf("资料不对：%s", body)
 	}

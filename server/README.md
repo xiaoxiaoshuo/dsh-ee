@@ -22,6 +22,7 @@ Go 写的 dsh-ee 服务端。目前实现：
 ## 权限（RBAC）
 
 - **权限点**写在代码里（`internal/rbac`），每次启动同步进数据库；新权限点第一次出现时自动授予它声明的默认角色。管理员也可以建自定义权限点，给还没有后端的页面控制访问。
+- **新员工默认月额度** 在「管理后台 → 额度分配」调整，初始为每人每月 100 万 token。后台建号、Casdoor 等统一登录首次开户，以及飞书、钉钉、LDAP 和 SCIM 新建的员工都使用当时的值。填 0 后新员工需单独分配额度。新建时指定的个人额度优先。调整默认值、再次登录和重新同步均不会重置已有账号的额度、用量或有效期。机器人和初始化管理员沿用各自规则。
 - **角色**存在数据库，可随时增删改；用户可以有多个角色，权限取并集。内置「超级管理员」自动拥有全部权限（包括以后新增的），内置「员工」是新用户的默认角色。
 - **菜单 / 页面**存在 `menus` 表：标题、路由、图标、分组、排序、是否显示、访问所需权限都能在线改。前端只认 `page_key` 对应的组件，路由按菜单动态生成。
 - 每个接口都在后端按权限点校验，菜单只决定显示。权限改动对已登录用户立即生效（每个请求现查）。
@@ -35,7 +36,7 @@ Go 写的 dsh-ee 服务端。目前实现：
 - **流程**：服务账号绑定 → 按用户过滤条件（`{username}` 按 RFC 4515 转义）找到唯一条目 → 读组（`memberOf` 属性，或在组的搜索起点下按过滤条件搜）→ 用用户 DN 与密码再绑定一次验证密码。空密码一律拒绝（目录会把空密码绑定当成「未认证绑定」并返回成功）；过滤条件匹配到多个条目也拒绝。
 - **本地账号优先**：库里有同名本地账号时只用本地密码验证，即使开了 LDAP。管理员在目录故障时仍能登录，目录里同名的人也冒用不了本地账号。
 - **组 → 角色**：映射里出现的角色由目录决定，每次登录和每次同步按所属组增删；其它角色保留管理员手动分配的。组可以写完整 DN 或只写组名（不区分大小写）。修改映射要有「管理角色与权限」权限，且只能映射自己能授予的角色。
-- **账号**：首次登录自动开通（可关闭，关闭后只有在「用户」页预建的 LDAP 账号能登录）；新账号额度为 0，默认「员工」角色。LDAP 账号没有本地密码，不能在 dsh-ee 里改或重置。
+- **账号**：首次登录自动开通（可关闭，关闭后只有在「用户」页预建的 LDAP 账号能登录）；新账号使用新员工默认月额度，默认「员工」角色。LDAP 账号没有本地密码，不能在 dsh-ee 里改或重置。
 - **目录同步**：每小时一次（也可以手动「立即同步」）。账号被删除或 AD 里 `userAccountControl` 带禁用位时，在本地禁用并踢下线，它的 API key 与 npm 令牌随之失效。连不上目录、搜索起点不存在、或超过一半的账号都找不到时整次放弃，不禁用任何人。
 - **试连**：用页面上还没保存的配置连目录，可选地查一个账号的资料、所属组、映射到的角色，并验证密码。
 
@@ -299,7 +300,8 @@ curl -fsS http://127.0.0.1:8080/readyz    # 依赖就绪；-f 让 503 以非 0 �
 | DELETE | `/api/me/keys/{id}` | 吊销自己的旧版 key |
 | GET / POST | `/api/me/tokens` | 统一新旧令牌列表 / 创建 `ee_at_` `{name, scopes, monthly_token_limit?, allowed_models?, expires_in_days?}`；开启 `DSH_EE_REFRESH_TOKENS` 时创建响应额外带 `refresh_token` |
 | DELETE | `/api/me/tokens/{id}` | 按 `at:` / `npm:` / `key:` 前缀吊销自己的令牌 |
-| GET / POST | `/api/admin/users` | 用户列表（含角色） / 新建 `{username, password, display_name, department, role_ids?, monthly_token_limit?}`；机器人用 `account_type: bot` + `owner_id` 且不设密码；不传 `role_ids` 给默认的「员工」角色，不传额度默认 `0`（未分配） |
+| GET / POST | `/api/admin/users` | 用户列表（含角色） / 新建 `{username, password, display_name, department, role_ids?, monthly_token_limit?}`；机器人用 `account_type: bot` + `owner_id` 且不设密码；不传 `role_ids` 给默认的「员工」角色，不传额度时使用新员工默认月额度，机器人仍为 `0` |
+| GET / PUT | `/api/admin/quotas/default` | 读取或修改新员工默认月额度，需 `quotas.manage`。请求和响应均为 `{"monthly_token_limit":1000000}`，单位为 token。只接受 0 至 9007199254740991 的整数，0 表示暂不分配 |
 | PATCH | `/api/admin/users/{id}` | `{display_name, department, disabled, password}` 任选 |
 | PUT | `/api/admin/users/{id}/roles` | `{role_ids}` 整体替换用户的角色 |
 | GET / POST | `/api/admin/permissions` | 权限点列表 / 新建自定义权限点 `{code, name, group, description}` |

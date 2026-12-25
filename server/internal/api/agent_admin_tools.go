@@ -455,7 +455,7 @@ func adminSpecs() map[string]*agentSpec {
 			},
 		},
 		"POST /api/admin/users": {
-			Tool: "ee_users", Action: "create", Summary: "新建用户。人类账号用 auth_source=ldap（首次登录由目录验证，不设密码）；机器人账号用 account_type=bot。新用户额度默认 0", En: "Create a user", Effect: wr,
+			Tool: "ee_users", Action: "create", Summary: "新建用户。人类账号用 auth_source=ldap（首次登录由目录验证，不设密码）；机器人账号用 account_type=bot。普通员工使用后台设置的默认月额度，机器人默认 0", En: "Create a user", Effect: wr,
 			Params: []agentParam{
 				{Name: "username", Type: "string", Required: true},
 				{Name: "display_name", Type: "string"}, {Name: "department", Type: "string"}, {Name: "email", Type: "string"},

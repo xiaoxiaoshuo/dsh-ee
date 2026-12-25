@@ -238,7 +238,7 @@ func (f *responsesFixture) user(t *testing.T, username string, monthlyLimit *int
 	}, nil)
 	expect(t, "创建员工 "+username, code, http.StatusCreated, body)
 	u := decode[store.User](t, body)
-	// 新用户默认额度 0（不能调模型）；显式 PATCH null 才是不限额，和 principal_test 一致。
+	// 新员工继承配置的月额度，显式 PATCH null 才是不限额，和 principal_test 一致。
 	var limit any
 	if monthlyLimit != nil {
 		limit = *monthlyLimit

@@ -79,6 +79,7 @@ export default {
         "update": "Actualizó un usuario",
         "roles": "Asignó roles",
         "quota": "Cambió la cuota",
+        "quota_default": "Cambió la cuota predeterminada para nuevos empleados",
         "create_bot": "Creó un bot",
         "roles_mapping_dropped": "Omitió roles excluyentes del mapeo",
       },

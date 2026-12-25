@@ -149,12 +149,12 @@ func (s *Server) handleSetupStatus(w http.ResponseWriter, r *http.Request) {
 	if canUse > 0 {
 		detail, key := fmt.Sprintf("%d 个账号有额度", canUse), "has_quota"
 		if zero > 0 {
-			detail += fmt.Sprintf("，%d 个还是 0（新账号默认不能调用模型）", zero)
+			detail += fmt.Sprintf("，%d 个账号未分配额度", zero)
 			key = "has_quota_zero"
 		}
 		add(setupStep{ID: "quota", Title: "员工额度", Done: true, Detail: detail, DetailKey: key, DetailParams: map[string]any{"ok": canUse, "zero": zero}})
 	} else {
-		add(setupStep{ID: "quota", Title: "员工额度", Detail: fmt.Sprintf("%d 个员工账号，都还没分配额度", humans), DetailKey: "none_assigned", DetailParams: map[string]any{"humans": humans}, How: "ee_users.set_quota 按人分配每月额度（新账号默认 0，不能调用模型）"})
+		add(setupStep{ID: "quota", Title: "员工额度", Detail: fmt.Sprintf("%d 个员工账号，都还没分配额度", humans), DetailKey: "none_assigned", DetailParams: map[string]any{"humans": humans}, How: "在额度分配页设置新员工默认月额度，用 ee_users.set_quota 单独调整已有员工额度"})
 	}
 
 	ldap, err := s.loadLDAP(ctx)

@@ -273,13 +273,13 @@ func setupBody(t func(string) string) string {
 	b.WriteString("- **访问地址**：问清员工电脑上能访问的完整地址（含 https），不要用 localhost。\n")
 	b.WriteString("- **模型供应商**：需要上游 API key，**必须让管理员在网页「模型接入」里接入**，你不要索要 key。接入后用 `ee_models` 的 `check_provider` 检测、`create_models` 上架模型。\n")
 	b.WriteString("- **默认模型**：从已上架的模型里选，问管理员；用 `ee_settings` 的 `put` 写 `connect.defaultModel`。\n")
-	b.WriteString("- **员工额度**：新账号默认 0 不能调用模型。问清按人还是按部门给多少，用 `ee_users` 的 `set_quota`；批量先数一下涉及多少人。\n")
+	b.WriteString("- **员工额度**：新员工开户时使用管理后台「额度分配」页的默认月额度，设为 0 时需单独分配。问清按人还是按部门给多少，用 `ee_users` 的 `set_quota`；批量先数一下涉及多少人。\n")
 	b.WriteString("- **LDAP（可选）**：服务地址、BaseDN、用户过滤等用 `ldap_put`；**绑定密码只能在网页填**；配完用 `ldap_test` 试连。\n")
 	b.WriteString("- **部门与角色（可选）**：问管理员有哪些部门 / 岗位需要不同权限，再 `ee_roles` 建角色、`ee_users` 分配。\n")
 	b.WriteString("- **企业连接（可选）**：新建连接要上游凭据，让管理员在网页接入；接入后帮他试连、开关工具、按角色授权。\n")
 	b.WriteString("- **DSH 接入插件**：以上改完（访问地址、默认模型改过都要）再 `connect_publish`；发布后 `setup_status` 里这一项变完成。这台 DSH 上已装的接入插件不会自动升级：发布了新版本后，用 `plugin_manager` 的 `install_bundle` 安装 `<访问地址>/dl/connect/dsh-connect-<新版本>.tgz`（会弹审批），按结果提示决定要不要重启。\n\n")
 	b.WriteString("## 员工接入通知\n\n")
-	b.WriteString("`setup_status` 在地址配好后会给出 `install_command` 和 `onboarding`（一段可以直接发给员工的文案）。把它原样给管理员，提醒：员工运行命令后在浏览器点一次「授权」即可；Windows 用户看 /setup 页的 PowerShell 命令；新账号别忘了先分配额度。也可以告诉员工：登录 dsh-ee 网页后会进入「开始使用」页，复制页面上的一段话贴给 DSH，按提示点一次「确认授权」就能接入。\n")
+	b.WriteString("`setup_status` 在地址配好后会给出 `install_command` 和 `onboarding`（一段可以直接发给员工的文案）。把它原样给管理员，提醒：员工运行命令后在浏览器点一次「授权」即可；Windows 用户看 /setup 页的 PowerShell 命令；若账号额度为 0，请先分配额度。也可以告诉员工：登录 dsh-ee 网页后会进入「开始使用」页，复制页面上的一段话贴给 DSH，按提示点一次「确认授权」就能接入。\n")
 	return b.String()
 }
 

@@ -79,6 +79,7 @@ export default {
         update: "Alterar usuário",
         roles: "Atribuir perfis",
         quota: "Ajustar cota",
+        quota_default: "Alterou a cota padrão de novos funcionários",
         create_bot: "Criar bot",
         roles_mapping_dropped: "Ignorar perfis exclusivos do mapeamento",
       },

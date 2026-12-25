@@ -20,6 +20,7 @@ const stepDesc = (step: SetupStep, demoDesc: string) => {
 };
 import type { Settings } from "../lib/types";
 import { useAction, useApi } from "../lib/use-api";
+import { parseQuotaWan } from "../lib/quota";
 import { useStore } from "../lib/store";
 import { PageLink } from "../lib/menus";
 import { Badge, Button, Card, CopyBox, Field, inputCls } from "../components/ui";
@@ -60,7 +61,7 @@ function ConfigDialog({ step, onClose, onSaved, settings, providers, models, use
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [department, setDepartment] = useState("");
-  const [limitWan, setLimitWan] = useState("10");
+  const [limitWan, setLimitWan] = useState(userId === "new" ? "" : "10");
   const [allowed, setAllowed] = useState<string[]>([]);
 
   const save = async (e: FormEvent) => {
@@ -87,18 +88,22 @@ function ConfigDialog({ step, onClose, onSaved, settings, providers, models, use
         })();
         break;
       case "quota": {
-        const limit = Math.round(Number(limitWan) * 10_000);
-        if (!Number.isFinite(limit) || limit <= 0) {
-          setError(t("onboarding.quotaInvalid"));
+        const inherit = userId === "new" && !limitWan.trim();
+        const limit = parseQuotaWan(limitWan);
+        if (!inherit && (!Number.isFinite(limit) || (userId !== "new" && limit === 0))) {
+          setError(t(userId === "new" ? "quotas.defaultInvalid" : "onboarding.quotaInvalid"));
           return;
         }
         action = (async () => {
-          let id = Number(userId);
           if (userId === "new") {
-            const created = await api.createUser({ username: username.trim(), password, display_name: username.trim(), department: department.trim() });
-            id = created.id;
+            const created = await api.createUser({
+              username: username.trim(), password, display_name: username.trim(), department: department.trim(),
+              ...(inherit ? {} : { monthly_token_limit: limit }),
+            });
+            if (allowed.length) await api.updateUserQuota(created.id, { allowed_models: allowed });
+            return;
           }
-          await api.updateUserQuota(id, { monthly_token_limit: limit, allowed_models: allowed.length ? allowed : null, quota_expires_at: null });
+          await api.updateUserQuota(Number(userId), { monthly_token_limit: limit, allowed_models: allowed.length ? allowed : null, quota_expires_at: null });
         })();
         break;
       }
@@ -154,7 +159,10 @@ function ConfigDialog({ step, onClose, onSaved, settings, providers, models, use
           {step.id === "quota" && (
             <>
               <Field label={t("onboarding.employee")} hint={t("onboarding.employeeHint")}>
-                <select className={inputCls} value={userId} onChange={(e) => setUserId(e.target.value)}>
+                <select className={inputCls} value={userId} onChange={(e) => {
+                  setUserId(e.target.value);
+                  setLimitWan(e.target.value === "new" ? "" : "10");
+                }}>
                   {users.filter((u) => !u.roles?.some((r) => r.is_super)).map((u) => <option key={u.id} value={u.id}>{u.display_name || u.username}（{u.username}）</option>)}
                   <option value="new">{t("onboarding.newEmployee")}</option>
                 </select>
@@ -166,7 +174,7 @@ function ConfigDialog({ step, onClose, onSaved, settings, providers, models, use
                   <Field label={t("onboarding.department")}><input className={inputCls} value={department} onChange={(e) => setDepartment(e.target.value)} /></Field>
                 </div>
               )}
-              <Field label={t("onboarding.monthlyQuota")} hint={t("onboarding.monthlyQuotaHint")}>
+              <Field label={t("onboarding.monthlyQuota")} hint={t(userId === "new" ? "onboarding.inheritQuotaHint" : "onboarding.monthlyQuotaHint")}>
                 <input className={inputCls} inputMode="decimal" value={limitWan} onChange={(e) => setLimitWan(e.target.value)} />
               </Field>
               {models.length > 0 && (

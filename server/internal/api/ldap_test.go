@@ -136,6 +136,9 @@ func TestLDAPLogin(t *testing.T) {
 		t.Fatal("开启后登录页应显示 LDAP")
 	}
 
+	if _, err := st.SetDefaultEmployeeMonthlyLimit(ctx, 357000, 0); err != nil {
+		t.Fatal(err)
+	}
 	// 目录用户首次登录：自动建号，资料与角色来自目录（用户名统一小写）
 	alice := newClient(t, ts.URL)
 	code, body = alice.do("POST", "/api/auth/login", map[string]string{"username": "alice", "password": "wrong"}, nil)
@@ -147,6 +150,7 @@ func TestLDAPLogin(t *testing.T) {
 	code, body = alice.do("GET", "/api/auth/me", nil, nil)
 	expect(t, "me", code, 200, body)
 	me := decodeAs[meUser](t, body)
+	assertEmployeeQuota(t, st, "alice", 357000)
 	if me.Username != "alice" || me.AuthSource != "ldap" || me.Department != "研发效能部" || me.DisplayName != "Alice Liu" || me.Email != "alice@acme.local" {
 		t.Fatalf("目录资料没同步：%s", body)
 	}

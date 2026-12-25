@@ -41,10 +41,10 @@ export default {
       },
       quota: {
         title: "Cota dos funcionários",
-        hint: "Dê aos funcionários uma cota mensal. Contas novas começam com 0 e não podem chamar modelos.",
+        hint: "Defina a cota mensal padrão para novos funcionários ou ajuste as cotas individuais.",
         detail: {
           has_quota: "{{ok}} conta(s) com cota",
-          has_quota_zero: "{{ok}} conta(s) com cota, {{zero}} ainda com 0 (contas novas não podem chamar modelos)",
+          has_quota_zero: "{{ok}} conta(s) com cota, {{zero}} sem cota",
           none_assigned: "{{humans}} conta(s) de funcionário, nenhuma com cota ainda",
         },
       },
@@ -108,6 +108,7 @@ export default {
     password: "Senha inicial",
     department: "Departamento",
     monthlyQuota: "Cota mensal de tokens (10 mil)",
+    inheritQuotaHint: "Deixe em branco para usar a cota padrão de novos funcionários. Use 0 para não atribuir cota.",
     monthlyQuotaHint: "Por exemplo, 10 significa 100 mil tokens por mês",
     quotaInvalid: "Insira uma cota maior que 0",
     allowedModels: "Modelos disponíveis (nenhum selecionado = todos)",

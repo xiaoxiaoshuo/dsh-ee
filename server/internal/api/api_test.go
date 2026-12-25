@@ -283,7 +283,7 @@ func TestLoginAndUserQuota(t *testing.T) {
 		t.Fatalf("上游明文 key 被返回了：%s", body)
 	}
 
-	// 员工 alice：新用户默认额度为 0，管理员分配后才能调用
+	// 员工 alice：先取得初始月额度，管理员可以再单独调整
 	code, body = admin.do("POST", "/api/admin/users", map[string]any{"username": "alice", "password": "short"}, nil)
 	expect(t, "弱密码", code, 400, body)
 	code, body = admin.do("POST", "/api/admin/users", map[string]any{
@@ -292,8 +292,8 @@ func TestLoginAndUserQuota(t *testing.T) {
 	expect(t, "创建员工", code, 201, body)
 	var alice store.User
 	_ = json.Unmarshal(body, &alice)
-	if alice.MonthlyTokenLimit == nil || *alice.MonthlyTokenLimit != 0 {
-		t.Fatalf("新用户应默认 0 额度：%s", body)
+	if alice.MonthlyTokenLimit == nil || *alice.MonthlyTokenLimit != 1_000_000 {
+		t.Fatalf("新员工应默认每月 100 万 token：%s", body)
 	}
 
 	// 给 alice 分配：每月 20 token，只能用 deepseek-chat
@@ -427,6 +427,8 @@ func TestLoginAndUserQuota(t *testing.T) {
 	expect(t, "代发 key 共享用户额度", code, 429, body)
 
 	// 未分配额度的用户：能建 key，但调用会被拒；管理员可改成不限额
+	code, body = admin.do("PUT", "/api/admin/quotas/default", map[string]any{"monthly_token_limit": 0}, nil)
+	expect(t, "暂停新员工自动分配", code, 200, body)
 	code, body = admin.do("POST", "/api/admin/users", map[string]any{"username": "bob", "password": "bob-password-1"}, nil)
 	expect(t, "创建 bob", code, 201, body)
 	var bob store.User

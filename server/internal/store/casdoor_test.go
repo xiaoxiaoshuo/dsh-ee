@@ -49,6 +49,32 @@ func TestCasdoorScopedKeys(t *testing.T) {
 	}
 }
 
+func TestCasdoorEmployeeConfiguredQuota(t *testing.T) {
+	a, b := ephemeralTestStores(t)
+	ctx := t.Context()
+	id := testCasdoorEmployee()
+	if old, err := a.SetDefaultEmployeeMonthlyLimit(ctx, 517203, 0); err != nil || old != 1_000_000 {
+		t.Fatalf("initial quota: %d %v", old, err)
+	}
+	u, created, err := b.ProvisionCasdoor(ctx, id, true)
+	if err != nil || !created || u.MonthlyTokenLimit == nil || *u.MonthlyTokenLimit != 517203 {
+		t.Fatalf("Casdoor did not use the configured quota: created=%v err=%v", created, err)
+	}
+	if old, err := a.SetDefaultEmployeeMonthlyLimit(ctx, 0, 0); err != nil || old != 517203 {
+		t.Fatalf("previous quota: %d %v", old, err)
+	}
+	again, created, err := b.ProvisionCasdoor(ctx, id, true)
+	if err != nil || created || again.ID != u.ID || again.MonthlyTokenLimit == nil || *again.MonthlyTokenLimit != 517203 {
+		t.Fatalf("Casdoor reset the existing employee quota: created=%v err=%v", created, err)
+	}
+	id.Subject, id.FeishuOpenID, id.Username = "another-employee", "ou_another", "staff18"
+	id.DisplayName = "另一位测试员工"
+	newcomer, created, err := a.ProvisionCasdoor(ctx, id, true)
+	if err != nil || !created || newcomer.MonthlyTokenLimit == nil || *newcomer.MonthlyTokenLimit != 0 {
+		t.Fatalf("Casdoor ignored a zero default: created=%v err=%v", created, err)
+	}
+}
+
 func TestCasdoorConcurrentProvision(t *testing.T) {
 	a, b := ephemeralTestStores(t)
 	ctx := context.Background()
@@ -95,7 +121,7 @@ func TestCasdoorConcurrentProvision(t *testing.T) {
 		t.Fatalf("users=%d created=%d err=%v", n, numCreated, err)
 	}
 	u, err := a.GetUser(ctx, uid)
-	if err != nil || u.MonthlyTokenLimit == nil || *u.MonthlyTokenLimit != 0 || u.AuthSource != AuthOIDC || u.PasswordHash != "" || u.AccountType != AccountHuman {
+	if err != nil || u.MonthlyTokenLimit == nil || *u.MonthlyTokenLimit != 1_000_000 || u.AuthSource != AuthOIDC || u.PasswordHash != "" || u.AccountType != AccountHuman {
 		t.Fatalf("unexpected initial account, err=%v", err)
 	}
 	if access, err := a.UserAccess(ctx, uid); err != nil || access.Super || len(access.RoleCodes) != 1 || access.RoleCodes[0] != rbac.RoleMember {

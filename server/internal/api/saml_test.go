@@ -246,6 +246,8 @@ func TestSAMLLoginFlow(t *testing.T) {
 		t.Fatalf("SAML 会话不可用：%d %+v", meRes.StatusCode, me)
 	}
 
+	assertEmployeeQuota(t, st, "alice", 1_000_000)
+
 	// 篡改断言后，签名校验必须拒绝。
 	form2, _ := start(hc)
 	raw, err := base64.StdEncoding.DecodeString(form2.SAMLResponse)

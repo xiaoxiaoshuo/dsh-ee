@@ -1,6 +1,7 @@
 import { Fragment, useMemo, useState, type FormEvent } from "react";
 import { api, formatTime, type User } from "../../lib/api";
 import { formatNumber } from "../../lib/format";
+import { formatQuotaWan, parseQuotaWan } from "../../lib/quota";
 import { useStore } from "../../lib/store";
 import { useAction, useApi } from "../../lib/use-api";
 import { ErrorNote, LoadState, ModelsCell, QuotaBar } from "../../components/api-ui";
@@ -103,9 +104,65 @@ function QuotaEditor({ user, models, onSaved, onCancel }: { user: User; models: 
   );
 }
 
+function DefaultEmployeeQuota({ limit, onSaved }: { limit: number; onSaved: () => void }) {
+  const { t } = useTranslation();
+  const { notify } = useStore();
+  const { busy, run } = useAction();
+  const [value, setValue] = useState(() => formatQuotaWan(limit));
+  const [error, setError] = useState<string | null>(null);
+  const tokens = parseQuotaWan(value);
+  const valid = Number.isFinite(tokens);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!valid || tokens === limit || busy) return;
+    setError(null);
+    const result = await run(() => api.setDefaultEmployeeQuota(tokens));
+    if (!result.ok) return setError(result.error);
+    notify(t("quotas.defaultSaved"));
+    onSaved();
+  };
+
+  return (
+    <form className="flex flex-col gap-4 px-5 py-4 lg:flex-row lg:items-center lg:justify-between" onSubmit={submit}>
+      <div className="max-w-xl">
+        <h2 className="text-sm font-semibold text-neutral-900">{t("quotas.defaultTitle")}</h2>
+        <p className="mt-1 text-[13px] leading-5 text-neutral-600">{t("quotas.defaultScope")}</p>
+        <p className="text-[13px] leading-5 text-neutral-600">{t("quotas.defaultZero")}</p>
+      </div>
+      <div className="shrink-0">
+        <div className="flex flex-wrap items-end gap-2">
+          <Field label={t("quotas.monthly")}>
+            <input
+              className={cx(inputBase, "w-44 tabular-nums")}
+              inputMode="decimal"
+              value={value}
+              disabled={busy}
+              aria-invalid={!valid}
+              aria-describedby="employee-default-preview"
+              onChange={(e) => {
+                setValue(e.target.value);
+                setError(null);
+              }}
+            />
+          </Field>
+          <Button type="submit" disabled={busy || !valid || tokens === limit}>
+            {busy ? t("common.saving") : t("quotas.saveDefault")}
+          </Button>
+        </div>
+        <div id="employee-default-preview" aria-live="polite" className={cx("mt-1.5 text-xs tabular-nums", valid ? "text-neutral-600" : "text-red-700")}>
+          {valid ? t("quotas.defaultPreview", { tokens: formatNumber(tokens) }) : t("quotas.defaultInvalid")}
+        </div>
+        <ErrorNote>{error}</ErrorNote>
+      </div>
+    </form>
+  );
+}
+
 export default function AdminQuotas() {
   const { t } = useTranslation();
   const { data: users, error, loading, reload } = useApi(api.users);
+  const defaults = useApi(api.defaultEmployeeQuota);
   const { data: providers } = useApi(api.providers);
   const [editing, setEditing] = useState<number | null>(null);
 
@@ -174,11 +231,17 @@ export default function AdminQuotas() {
         title={t("quotas.title")}
         desc={t("quotas.desc")}
         actions={
-          <Button size="sm" variant="secondary" onClick={reload} disabled={loading}>
+          <Button size="sm" variant="secondary" onClick={() => { reload(); defaults.reload(); }} disabled={loading || defaults.loading}>
             {t("quotas.refresh")}
           </Button>
         }
       />
+
+      <Card className="mb-4">
+        <LoadState loading={defaults.loading} error={defaults.error} onRetry={defaults.reload}>
+          {defaults.data && <DefaultEmployeeQuota limit={defaults.data.monthly_token_limit} onSaved={defaults.reload} />}
+        </LoadState>
+      </Card>
 
       <Card>
         <CardHeader

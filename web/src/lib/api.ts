@@ -2060,6 +2060,7 @@ export const api = {
     auth_source?: "local" | "ldap" | "oidc" | "saml";
     account_type?: "human" | "bot";
     owner_id?: number;
+    monthly_token_limit?: number;
   }) => request<User>("POST", "/api/admin/users", u),
   updateUser: (id: number, patch: Partial<{ display_name: string; department: string; disabled: boolean; password: string; unbind_identity: boolean }>) =>
     request<User>("PATCH", `/api/admin/users/${id}`, patch),
@@ -2092,6 +2093,9 @@ export const api = {
   reorderMenus: (items: { id: number; parent_id: number | null; sort: number }[]) =>
     request<void>("PUT", "/api/admin/menus/order", { items }),
   resetMenus: () => request<{ menus: Menu[] }>("POST", "/api/admin/menus/reset").then((r) => r.menus),
+  defaultEmployeeQuota: () => request<{ monthly_token_limit: number }>("GET", "/api/admin/quotas/default"),
+  setDefaultEmployeeQuota: (monthly_token_limit: number) =>
+    request<{ monthly_token_limit: number }>("PUT", "/api/admin/quotas/default", { monthly_token_limit }),
   /** 整份替换额度：显式 null 表示不限额 / 全部模型 / 永不过期。 */
   updateUserQuota: (
     id: number,

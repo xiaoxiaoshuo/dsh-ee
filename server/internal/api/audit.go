@@ -32,10 +32,11 @@ const (
 	auditEmbedRevoke = "embed.revoke"
 	auditEmbedDeny   = "embed.deny"
 
-	auditUserCreate = "user.create"
-	auditUserUpdate = "user.update"
-	auditUserRoles  = "user.roles"
-	auditUserQuota  = "user.quota"
+	auditUserCreate           = "user.create"
+	auditUserUpdate           = "user.update"
+	auditUserRoles            = "user.roles"
+	auditUserQuota            = "user.quota"
+	auditDefaultEmployeeQuota = "user.quota_default"
 	// 访问评审：创建快照、逐项保留 / 撤销、关闭。
 	auditAccessReviewCreate = "access_review.create"
 	auditAccessReviewDecide = "access_review.decide"

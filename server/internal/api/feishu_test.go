@@ -113,6 +113,9 @@ func TestFeishuLoginAndOrganizationSync(t *testing.T) {
 	if strings.Contains(string(body), "idp-secret") {
 		t.Fatalf("不能回显 app secret：%s", body)
 	}
+	if _, err := st.SetDefaultEmployeeMonthlyLimit(ctx, 234567, 0); err != nil {
+		t.Fatal(err)
+	}
 	code, body = admin.do("POST", "/api/admin/auth/feishu/sync", nil, nil)
 	expect(t, "首次同步", code, 200, body)
 	var sync struct {
@@ -130,6 +133,10 @@ func TestFeishuLoginAndOrganizationSync(t *testing.T) {
 		t.Fatalf("同步后的员工来源、open_id 或部门不对：%+v err=%v", alice, err)
 	}
 
+	assertEmployeeQuota(t, st, "alice", 234567)
+	if _, err := st.SetDefaultEmployeeMonthlyLimit(ctx, 0, 0); err != nil {
+		t.Fatal(err)
+	}
 	// 真的走一遍 OIDC 回调，同一个 open_id 登录复用同步时已建账号。
 	emp := newClient(t, ts.URL)
 	loc := idp.login(t, emp, map[string]any{"sub": "ou-1", "preferred_username": "alice@example.com", "name": "吴安", "email": "alice@example.com"}, nil)
@@ -149,6 +156,7 @@ func TestFeishuLoginAndOrganizationSync(t *testing.T) {
 	}
 	code, body = admin.do("POST", "/api/admin/auth/feishu/sync", nil, nil)
 	expect(t, "部门变化同步", code, 200, body)
+	assertEmployeeQuota(t, st, "alice", 234567)
 	alice, err = st.GetUserByUsername(ctx, "alice")
 	if err != nil || alice.Department != "销售部" {
 		t.Fatalf("部门没有随目录更新：%+v err=%v", alice, err)

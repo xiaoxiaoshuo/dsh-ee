@@ -635,10 +635,9 @@ func (s *Server) provisionSAML(ctx context.Context, id samlIdentity, autoCreate 
 		if !autoCreate {
 			return nil, errNotProvisioned
 		}
-		zero := int64(0)
 		u = &store.User{Username: name, DisplayName: id.DisplayName, Department: id.Department, Email: id.Email,
-			AuthSource: store.AuthSAML, ExternalDN: id.Subject, MonthlyTokenLimit: &zero}
-		if err := s.store.CreateUser(ctx, u); err != nil {
+			AuthSource: store.AuthSAML, ExternalDN: id.Subject}
+		if err := s.store.CreateUserWithDefaultQuota(ctx, u); err != nil {
 			if !errors.Is(err, store.ErrDuplicate) {
 				return nil, err
 			}

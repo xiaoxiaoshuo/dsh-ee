@@ -136,32 +136,27 @@ func (s *Server) handleCreateUser(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	// 新用户默认 0：管理员分配额度后才能调用模型；显式传 null 表示不限额（要「分配额度」权限）。
-	limit := int64(0)
-	if req.MonthlyTokenLimit.Set {
-		if req.MonthlyTokenLimit.Value != nil && *req.MonthlyTokenLimit.Value < 0 {
-			writeErrCode(w, http.StatusBadRequest, codeUserInvalidQuota, nil, "monthly_token_limit 不能为负数")
-			return
-		}
-		if req.MonthlyTokenLimit.Value != nil {
-			limit = *req.MonthlyTokenLimit.Value
-		}
+	if req.MonthlyTokenLimit.Value != nil && *req.MonthlyTokenLimit.Value < 0 {
+		writeErrCode(w, http.StatusBadRequest, codeUserInvalidQuota, nil, "monthly_token_limit 不能为负数")
+		return
 	}
 	u := &store.User{
-		Username:          req.Username,
-		DisplayName:       strings.TrimSpace(req.DisplayName),
-		Department:        strings.TrimSpace(req.Department),
-		Email:             strings.TrimSpace(req.Email),
-		PasswordHash:      hash,
-		MonthlyTokenLimit: &limit,
-		AuthSource:        req.AuthSource,
-		AccountType:       req.AccountType,
-		OwnerID:           req.OwnerID,
+		Username:     req.Username,
+		DisplayName:  strings.TrimSpace(req.DisplayName),
+		Department:   strings.TrimSpace(req.Department),
+		Email:        strings.TrimSpace(req.Email),
+		PasswordHash: hash,
+		AuthSource:   req.AuthSource,
+		AccountType:  req.AccountType,
+		OwnerID:      req.OwnerID,
 	}
-	if req.MonthlyTokenLimit.Set && req.MonthlyTokenLimit.Value == nil {
-		u.MonthlyTokenLimit = nil
+	create := s.store.CreateUserWithDefaultQuota
+	if req.MonthlyTokenLimit.Set {
+		// 已校验「分配额度」权限。显式传 0 为暂停，null 为不限额。
+		u.MonthlyTokenLimit = req.MonthlyTokenLimit.Value
+		create = s.store.CreateUser
 	}
-	if err := s.store.CreateUser(r.Context(), u); err != nil {
+	if err := create(r.Context(), u); err != nil {
 		if errors.Is(err, store.ErrDuplicate) {
 			writeErrCode(w, http.StatusConflict, codeUserExists, nil, "用户名已存在")
 			return

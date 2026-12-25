@@ -73,6 +73,38 @@ func (n *nullableTime) UnmarshalJSON(b []byte) error {
 	return nil
 }
 
+// 新员工默认值只在开户时使用。与个人额度不同，这里不允许传 null 自动授予不限额。
+func (s *Server) handleGetDefaultEmployeeQuota(w http.ResponseWriter, r *http.Request) {
+	limit, err := s.store.DefaultEmployeeMonthlyLimit(r.Context())
+	if err != nil {
+		s.internalErr(w, r, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]int64{"monthly_token_limit": limit})
+}
+
+func (s *Server) handleSetDefaultEmployeeQuota(w http.ResponseWriter, r *http.Request) {
+	var req struct {
+		Limit *int64 `json:"monthly_token_limit"`
+	}
+	if !readJSON(w, r, &req) {
+		return
+	}
+	if req.Limit == nil || *req.Limit < 0 || *req.Limit > store.MaxEmployeeMonthlyLimit {
+		writeErrCode(w, http.StatusBadRequest, codeQuotaInvalidDefault, nil, "新员工默认月额度必须是 0 到 9007199254740991 之间的整数")
+		return
+	}
+	before, err := s.store.SetDefaultEmployeeMonthlyLimit(r.Context(), *req.Limit, currentUser(r).ID)
+	if err != nil {
+		s.internalErr(w, r, err)
+		return
+	}
+	s.audit(r, auditDefaultEmployeeQuota, "employee_default_monthly_token_limit", map[string]any{
+		"previous_monthly_token_limit": before, "monthly_token_limit": *req.Limit,
+	})
+	writeJSON(w, http.StatusOK, req)
+}
+
 // ---- 管理员：给用户分配额度 ----
 
 type updateQuotaReq struct {

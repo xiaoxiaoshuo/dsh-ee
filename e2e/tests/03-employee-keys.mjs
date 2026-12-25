@@ -37,7 +37,9 @@ export default async function (t) {
 
     const users = await api(page, "GET", "/api/admin/users");
     const u = users.data.users.find((x) => x.username === emp);
-    assertEq(u.monthly_token_limit, 0, "新用户默认额度");
+    const defaults = await api(page, "GET", "/api/admin/quotas/default");
+    assertEq(defaults.status, 200, "读取新员工默认额度");
+    assertEq(u.monthly_token_limit, defaults.data.monthly_token_limit, "新员工继承开户时的月额度");
     const q = await api(page, "PATCH", `/api/admin/users/${u.id}/quota`, { monthly_token_limit: 10000, allowed_models: [model], quota_expires_at: null });
     assertEq(q.status, 200, "分配额度");
     step("分配每月 1 万 token，只允许 " + model);

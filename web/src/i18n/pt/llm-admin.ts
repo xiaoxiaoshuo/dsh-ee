@@ -100,6 +100,13 @@ export default {
     empty: "Adicione um provedor compatível com OpenAI para os funcionários.",
   },
   quotas: {
+    defaultTitle: "Cota mensal padrão para novos funcionários",
+    defaultScope: "Aplica-se aos funcionários cadastrados no primeiro acesso, pelo painel administrativo ou pela sincronização de diretório.",
+    defaultZero: "Use 0 para pausar a atribuição. Contas existentes e bots não são afetados.",
+    defaultPreview: "{{tokens}} tokens por funcionário por mês",
+    defaultInvalid: "Informe um número não negativo com até 4 casas decimais.",
+    saveDefault: "Salvar padrão",
+    defaultSaved: "Cota padrão de novos funcionários salva",
     invalid: "A cota deve ser 0 ou um número positivo; deixe em branco para sem limite",
     updated: "Cota de {{name}} atualizada",
     monthly: "Cota mensal (×10.000 tokens)",

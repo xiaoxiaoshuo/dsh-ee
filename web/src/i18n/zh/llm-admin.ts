@@ -97,6 +97,13 @@ export default {
     empty: "添加 OpenAI 兼容上游，供员工调用模型。",
   },
   quotas: {
+    defaultTitle: "新员工默认月额度",
+    defaultScope: "员工首次通过统一登录开户、后台新建或目录同步时，自动分配这笔月额度。",
+    defaultZero: "填 0 可暂停自动分配。已有账号和机器人不受影响。",
+    defaultPreview: "每人每月 {{tokens}} token",
+    defaultInvalid: "请输入非负数，最多保留 4 位小数。",
+    saveDefault: "保存默认值",
+    defaultSaved: "已保存新员工默认月额度",
     invalid: "额度必须是 0 或正数；留空表示不限额",
     updated: "已更新 {{name}} 的额度",
     monthly: "每月额度（万 token）",

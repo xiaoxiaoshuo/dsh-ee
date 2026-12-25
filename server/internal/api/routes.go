@@ -247,6 +247,8 @@ func (s *Server) routes() []route {
 		prm("DELETE /api/admin/users/{id}/mfa", s.handleAdminResetMFA, rbac.UsersManage),
 		prm("PUT /api/admin/users/{id}/roles", s.handleSetUserRoles, rbac.RolesManage),
 		prm("PATCH /api/admin/users/{id}/quota", s.handleUpdateUserQuota, rbac.QuotasManage),
+		prm("GET /api/admin/quotas/default", s.handleGetDefaultEmployeeQuota, rbac.QuotasManage),
+		prm("PUT /api/admin/quotas/default", s.handleSetDefaultEmployeeQuota, rbac.QuotasManage),
 
 		// 角色与权限点
 		prm("GET /api/admin/permissions", s.handleListPermissions, rbac.RolesManage, rbac.MenusManage),

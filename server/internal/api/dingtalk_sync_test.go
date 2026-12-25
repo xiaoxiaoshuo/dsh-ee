@@ -299,7 +299,14 @@ func TestDingTalkOrganizationSync(t *testing.T) {
 		return a.RoleIDs
 	}
 
+	if _, err := st.SetDefaultEmployeeMonthlyLimit(ctx, 345678, 0); err != nil {
+		t.Fatal(err)
+	}
 	res := sync("首次同步")
+	assertEmployeeQuota(t, st, "staff-2", 345678)
+	if _, err := st.SetDefaultEmployeeMonthlyLimit(ctx, 0, 0); err != nil {
+		t.Fatal(err)
+	}
 	if !res.OK || res.Remote != 4 || res.Created != 4 || res.Reconciled != 0 || len(res.Conflicts) != 0 {
 		t.Fatalf("首次组织同步结果不对：%+v", res)
 	}
@@ -336,6 +343,7 @@ func TestDingTalkOrganizationSync(t *testing.T) {
 	// 调部门：资料和映射角色跟着变，不新增账号。
 	ding.put(map[string]any{"userid": "staff-2", "name": "吴安", "org_email": "wuan@corp.example"}, 20)
 	res = sync("部门变化同步")
+	assertEmployeeQuota(t, st, "staff-2", 345678)
 	if !res.OK || res.Created != 0 || res.Reconciled != 4 {
 		t.Fatalf("部门变化不该新建账号：%+v", res)
 	}

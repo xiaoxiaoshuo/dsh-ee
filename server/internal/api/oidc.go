@@ -964,10 +964,9 @@ func (s *Server) provisionOIDC(ctx context.Context, cfg *oidc.Config, id oidc.Id
 		if !cfg.AutoCreate {
 			return nil, false, errNotProvisioned
 		}
-		zero := int64(0)
 		u = &store.User{Username: name, DisplayName: id.DisplayName, Department: id.Department, Email: id.Email,
-			AuthSource: store.AuthOIDC, ExternalDN: id.Subject, MonthlyTokenLimit: &zero}
-		if err := s.store.CreateUser(ctx, u); err != nil {
+			AuthSource: store.AuthOIDC, ExternalDN: id.Subject}
+		if err := s.store.CreateUserWithDefaultQuota(ctx, u); err != nil {
 			if !errors.Is(err, store.ErrDuplicate) {
 				return nil, false, err
 			}

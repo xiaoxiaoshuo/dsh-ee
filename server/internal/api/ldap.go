@@ -516,12 +516,11 @@ func (s *Server) authenticate(ctx context.Context, username, password string) (*
 }
 
 func (s *Server) createLDAPUser(ctx context.Context, cfg *ldapauth.Config, username string, e *ldapauth.Entry) (*store.User, error) {
-	zero := int64(0)
 	u := &store.User{
 		Username: username, DisplayName: e.DisplayName, Department: e.Department, Email: e.Email,
-		AuthSource: store.AuthLDAP, ExternalDN: e.DN, MonthlyTokenLimit: &zero,
+		AuthSource: store.AuthLDAP, ExternalDN: e.DN,
 	}
-	if err := s.store.CreateUser(ctx, u); err != nil {
+	if err := s.store.CreateUserWithDefaultQuota(ctx, u); err != nil {
 		if errors.Is(err, store.ErrDuplicate) {
 			// 同一个人在两个标签页同时首次登录
 			return s.store.GetUserByUsername(ctx, username)

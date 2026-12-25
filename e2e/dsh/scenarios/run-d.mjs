@@ -27,8 +27,10 @@ async function main() {
     const admin = new Session(server.base)
     await admin.login('admin', adminPassword)
     await admin.request('POST', '/api/admin/providers', { name: 'scenario-fake', base_url: fake.url, api_key: 'scenario-upstream', models: [model] }, 201)
+    // D1 覆盖管理员手动分配的流程，在这套独立部署中先暂停自动分配。
+    await admin.request('PUT', '/api/admin/quotas/default', { monthly_token_limit: 0 }, 200)
     const employeeInfo = (await admin.request('POST', '/api/admin/users', { username: employeeName, password: employeePassword, display_name: '场景员工', department }, 201)).data
-    assert.equal(employeeInfo.monthly_token_limit, 0, '新账号默认额度是 0')
+    assert.equal(employeeInfo.monthly_token_limit, 0, '暂停自动分配后新账号额度应为 0')
     // 接入插件先发布一次，管理员自己的 DSH 才连得上
     await admin.request('POST', '/api/admin/connect/publish', {}, 200)
 

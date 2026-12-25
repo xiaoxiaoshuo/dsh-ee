@@ -40,10 +40,10 @@ export default {
       },
       quota: {
         title: "Employee quota",
-        hint: "Give employees a monthly quota. New accounts start at 0 and can't call models.",
+        hint: "Set a default monthly quota for new employees or adjust individual quotas.",
         detail: {
           has_quota: "{{ok}} account(s) have a quota",
-          has_quota_zero: "{{ok}} account(s) have a quota, {{zero}} still at 0 (new accounts can't call models)",
+          has_quota_zero: "{{ok}} account(s) have a quota, {{zero}} have none",
           none_assigned: "{{humans}} employee account(s), none with a quota yet",
         },
       },
@@ -107,6 +107,7 @@ export default {
     password: "Initial password",
     department: "Department",
     monthlyQuota: "Monthly token quota (10k)",
+    inheritQuotaHint: "Leave blank to use the default for new employees. Enter 0 to assign no quota.",
     monthlyQuotaHint: "For example, 10 means 100,000 tokens per month",
     quotaInvalid: "Enter a quota greater than zero",
     allowedModels: "Allowed models (all when empty)",

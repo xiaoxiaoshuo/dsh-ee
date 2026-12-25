@@ -99,6 +99,13 @@ export default {
     empty: "Add an OpenAI-compatible upstream for employee model access.",
   },
   quotas: {
+    defaultTitle: "Default monthly quota for new employees",
+    defaultScope: "Applies to employees created through first sign-in, the admin console or directory sync.",
+    defaultZero: "Set to 0 to pause allocation. Existing accounts and bots are unaffected.",
+    defaultPreview: "{{tokens}} tokens per employee per month",
+    defaultInvalid: "Enter a nonnegative number with up to 4 decimal places.",
+    saveDefault: "Save default",
+    defaultSaved: "Default quota saved for new employees",
     invalid: "The quota must be 0 or a positive number; leave empty for no limit",
     updated: "Updated the quota for {{name}}",
     monthly: "Monthly quota (×10,000 tokens)",

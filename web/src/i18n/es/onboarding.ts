@@ -41,10 +41,10 @@ export default {
       },
       "quota": {
         "title": "Cuota de empleados",
-        "hint": "Asigna a los empleados una cuota mensual. Las cuentas nuevas empiezan en 0 y no pueden llamar a modelos.",
+        "hint": "Configura la cuota mensual predeterminada para nuevos empleados o ajusta cuotas individuales.",
         "detail": {
           "has_quota": "{{ok}} cuenta(s) con cuota",
-          "has_quota_zero": "{{ok}} cuenta(s) con cuota, {{zero}} todavía en 0 (las cuentas nuevas no pueden llamar a modelos)",
+          "has_quota_zero": "{{ok}} cuenta(s) con cuota, {{zero}} sin cuota",
           "none_assigned": "{{humans}} cuenta(s) de empleado, ninguna con cuota todavía",
         },
       },
@@ -108,6 +108,7 @@ export default {
     "password": "Contraseña inicial",
     "department": "Departamento",
     "monthlyQuota": "Cuota mensual de tokens (10 000)",
+    "inheritQuotaHint": "Deja el campo vacío para usar la cuota predeterminada. Escribe 0 para no asignar cuota.",
     "monthlyQuotaHint": "Por ejemplo, 10 significa 100 000 tokens al mes",
     "quotaInvalid": "Introduce una cuota mayor que cero",
     "allowedModels": "Modelos permitidos (todos si se deja vacío)",

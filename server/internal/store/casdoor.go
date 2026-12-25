@@ -125,13 +125,12 @@ func createCasdoorUser(ctx context.Context, tx *sql.Tx, id CasdoorIdentity, cd, 
 	if conflict {
 		return nil, ErrConflict
 	}
-	zero := int64(0)
 	u := &User{
 		Username:    "cd-" + strings.TrimPrefix(cd, "casdoor:")[:32],
 		DisplayName: id.DisplayName, Department: id.Department,
-		AuthSource: AuthOIDC, ExternalDN: cd, MonthlyTokenLimit: &zero,
+		AuthSource: AuthOIDC, ExternalDN: cd,
 	}
-	if err = createUser(ctx, tx, u); err != nil {
+	if err = createUserWithDefaultQuota(ctx, tx, u); err != nil {
 		return nil, err
 	}
 	t := now()

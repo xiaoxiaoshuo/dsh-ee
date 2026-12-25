@@ -4,14 +4,25 @@ import (
 	"encoding/json"
 	"strings"
 	"testing"
+
+	"github.com/hikariming/dsh-ee/server/internal/store"
 )
 
 func TestDeviceFlow(t *testing.T) {
 	f := newPrincipalFixture(t)
-	u := f.user(t, "device-user", nil)
+	code, body := f.admin.do("POST", "/api/admin/users", map[string]any{
+		"username": "device-user", "password": "employee-password-1",
+	}, nil)
+	expect(t, "按默认月额度创建员工", code, 201, body)
+	u := decode[store.User](t, body)
 	c := newClient(t, f.ts.URL)
-	code, body := c.do("POST", "/api/auth/login", map[string]string{"username": u.Username, "password": "employee-password-1"}, nil)
+	code, body = c.do("POST", "/api/auth/login", map[string]string{"username": u.Username, "password": "employee-password-1"}, nil)
 	expect(t, "员工登录", code, 200, body)
+	code, body = c.do("GET", "/api/auth/me", nil, nil)
+	expect(t, "授权页面读取员工额度", code, 200, body)
+	if me := decode[store.User](t, body); me.MonthlyTokenLimit == nil || *me.MonthlyTokenLimit != 1_000_000 {
+		t.Fatal("设备授权页应能读到默认的 100 万月额度")
+	}
 
 	anonymous := newClient(t, f.ts.URL)
 	code, body = anonymous.do("POST", "/api/device/code", map[string]any{
@@ -70,6 +81,16 @@ func TestDeviceFlow(t *testing.T) {
 	}
 	code, body = anonymous.do("GET", "/v1/models", nil, bearer(granted.AccessToken))
 	expect(t, "设备令牌调模型", code, 200, body)
+	code, body = anonymous.do("POST", "/v1/chat/completions", map[string]any{
+		"model": "chat", "messages": []map[string]string{{"role": "user", "content": "hi"}},
+	}, bearer(granted.AccessToken))
+	expect(t, "新员工直接用设备令牌对话", code, 200, body)
+	code, body = f.admin.do("PUT", "/api/admin/quotas/default", map[string]int64{"monthly_token_limit": 0}, nil)
+	expect(t, "管理员随后暂停新员工自动分配", code, 200, body)
+	assertEmployeeQuota(t, f.st, u.Username, 1_000_000)
+	if used, err := f.st.MonthTokensByUser(t.Context(), u.ID); err != nil || used != 15 {
+		t.Fatalf("更改默认额度不影响已有账号的已用量：%d %v", used, err)
+	}
 	code, body = anonymous.do("GET", "/api/dsh/catalog", nil, bearer(granted.AccessToken))
 	expect(t, "设备令牌读目录", code, 200, body)
 	// 设备码是 DSH 的登录方式：签出的令牌默认 client_kind=dsh，写确认沿用 DSH 快捷语义

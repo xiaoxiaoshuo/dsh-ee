@@ -159,6 +159,7 @@ export default {
     preset_overreach: "Creating \"{{role}}\" requires you to have all of its permissions yourself.",
   },
   quota: {
+    invalid_default: "Informe um número inteiro de 0 a 9007199254740991.",
     nothing_to_update: "No quota fields to update.",
     invalid_limit: "monthly_token_limit can't be negative; 0 means no quota, null means unlimited.",
     invalid_expiry: "quota_expires_at must be in the future.",

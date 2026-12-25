@@ -37,10 +37,10 @@ export default {
       },
       quota: {
         title: "员工额度",
-        hint: "给员工分配每月额度（新账号默认 0，不能调用模型）",
+        hint: "设置新员工默认月额度，或单独调整员工额度",
         detail: {
           has_quota: "{{ok}} 个账号有额度",
-          has_quota_zero: "{{ok}} 个账号有额度，{{zero}} 个还是 0（新账号默认不能调用模型）",
+          has_quota_zero: "{{ok}} 个账号有额度，{{zero}} 个账号未分配额度",
           none_assigned: "{{humans}} 个员工账号，都还没分配额度",
         },
       },
@@ -104,6 +104,7 @@ export default {
     password: "初始密码",
     department: "部门",
     monthlyQuota: "每月 token 额度（万）",
+    inheritQuotaHint: "留空使用「额度分配」中的新员工默认月额度，填 0 表示暂不分配。",
     monthlyQuotaHint: "例如 10 表示每月 10 万 token",
     quotaInvalid: "请输入大于 0 的额度",
     allowedModels: "可用模型（不选表示全部）",

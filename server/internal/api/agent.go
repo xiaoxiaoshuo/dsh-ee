@@ -398,6 +398,8 @@ var agentExcluded = map[string]string{
 	"GET /api/me/confirmations/{id}":  "待确认的写操作只在网页上看",
 	"POST /api/me/confirmations/{id}": "同意或拒绝写操作必须由员工本人在网页上点，不能由 Agent 代劳",
 	"GET /api/admin/write-confirm":    "服务端确认的开关只在管理页面看",
+	"GET /api/admin/quotas/default":   "新员工默认月额度在管理后台的额度分配页查看",
+	"PUT /api/admin/quotas/default":   "影响今后所有新员工，默认月额度只在管理后台调整",
 	"PUT /api/admin/write-confirm":    "关掉服务端确认是安全设置，只能由管理员在网页上改",
 
 	// 知识源（kb_sources.go）：挂载用的是共享凭据，同步会批量写知识库，由维护者在网页上做

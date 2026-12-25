@@ -566,12 +566,11 @@ func (s *Server) handleSCIMCreateUser(w http.ResponseWriter, r *http.Request) {
 		writeSCIM(w, http.StatusCreated, res)
 
 	case errors.Is(err, store.ErrNotFound):
-		zero := int64(0)
 		u := &store.User{
 			Username: parsed.UserName, DisplayName: parsed.DisplayName, Email: parsed.Email,
-			AuthSource: store.AuthOIDC, MonthlyTokenLimit: &zero, Disabled: !parsed.Active,
+			AuthSource: store.AuthOIDC, Disabled: !parsed.Active,
 		}
-		if err := s.store.CreateUser(ctx, u); err != nil {
+		if err := s.store.CreateUserWithDefaultQuota(ctx, u); err != nil {
 			if errors.Is(err, store.ErrDuplicate) {
 				writeSCIMError(w, http.StatusConflict, "uniqueness", "userName already exists")
 				return

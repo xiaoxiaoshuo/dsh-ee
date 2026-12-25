@@ -100,6 +100,13 @@ export default {
     "empty": "Añade un proveedor compatible con OpenAI para el personal."
   },
   "quotas": {
+    "defaultTitle": "Cuota mensual predeterminada para nuevos empleados",
+    "defaultScope": "Se aplica a empleados creados al iniciar sesión por primera vez, desde el panel de administración o mediante la sincronización del directorio.",
+    "defaultZero": "Usa 0 para pausar la asignación. No afecta a las cuentas existentes ni a los bots.",
+    "defaultPreview": "{{tokens}} tokens al mes por empleado",
+    "defaultInvalid": "Introduce un número no negativo con hasta 4 decimales.",
+    "saveDefault": "Guardar valor",
+    "defaultSaved": "Se guardó la cuota predeterminada para nuevos empleados",
     "invalid": "La cuota debe ser 0 o un número positivo; déjala vacía para no poner límite",
     "updated": "Cuota de {{name}} actualizada",
     "monthly": "Cuota mensual (×10 000 tokens)",

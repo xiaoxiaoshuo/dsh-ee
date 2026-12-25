@@ -166,6 +166,7 @@ export default {
     preset_overreach: "建「{{role}}」要你自己有它的全部权限",
   },
   quota: {
+    invalid_default: "新员工默认月额度必须是 0 到 9007199254740991 之间的整数",
     nothing_to_update: "没有要修改的额度字段",
     invalid_limit: "monthly_token_limit 不能为负数；0 表示不分配额度，null 表示不限额",
     invalid_expiry: "quota_expires_at 必须是将来的时间",

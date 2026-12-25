@@ -79,6 +79,10 @@ func TestSCIMProvisioning(t *testing.T) {
 	scimHeaders := map[string]string{"Authorization": "Bearer " + issue.Token, "Content-Type": "application/scim+json"}
 	code, body = scim.do("POST", "/scim/v2/Users", createBody, scimHeaders)
 	expect(t, "SCIM 创建用户", code, 201, body)
+	assertEmployeeQuota(t, st, "alice", 1_000_000)
+	if _, err := st.SetDefaultEmployeeMonthlyLimit(ctx, 987654, 0); err != nil {
+		t.Fatal(err)
+	}
 	var created struct {
 		ID          string `json:"id"`
 		UserName    string `json:"userName"`
@@ -224,6 +228,7 @@ func TestSCIMProvisioning(t *testing.T) {
 		ExternalDN string `json:"external_dn"`
 	}
 	_ = json.Unmarshal(body, &me)
+	assertEmployeeQuota(t, st, "alice", 1_000_000)
 	if me.Username != "alice" || me.AuthSource != "oidc" || me.ExternalDN != "u-scim" {
 		t.Fatalf("SCIM 预建账号应登录同一 OIDC 用户并绑定 sub：%s", body)
 	}

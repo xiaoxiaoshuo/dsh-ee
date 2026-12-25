@@ -353,6 +353,8 @@ const (
 	codeQuotaNothingToUpdate = "quota.nothing_to_update"
 	// codeQuotaInvalidLimit：monthly_token_limit 为负数，400。params 无。
 	codeQuotaInvalidLimit = "quota.invalid_limit"
+	// codeQuotaInvalidDefault：新员工默认月额度缺失或超出范围，400。params 无。
+	codeQuotaInvalidDefault = "quota.invalid_default"
 	// codeQuotaInvalidExpiry：quota_expires_at 不是将来的时间，400。params 无。
 	codeQuotaInvalidExpiry = "quota.invalid_expiry"
 	// codeKeyInvalidName：key 名称为空，400。params 无。
