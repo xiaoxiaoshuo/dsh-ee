@@ -1,3 +1,4 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork for New API employee provisioning.
 package api
 
 import (
@@ -317,6 +318,7 @@ func (s *Server) startWebSession(w http.ResponseWriter, r *http.Request, u *stor
 		s.internalErr(w, r, err)
 		return
 	}
+	s.scheduleNewAPI(r.Context(), u)
 	http.SetCookie(w, &http.Cookie{
 		Name:     sessionCookie,
 		Value:    token,

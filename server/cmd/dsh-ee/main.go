@@ -76,6 +76,10 @@ func run(log *slog.Logger) error {
 	if staff != nil && (!cfg.CookieSecure || !strings.HasPrefix(cfg.PublicURL, "https://")) {
 		return errors.New("Casdoor 员工登录需要 HTTPS 公网地址和安全 Cookie")
 	}
+	newAPI, err := api.LoadNewAPILifecycle(os.Getenv("DSH_EE_NEWAPI_LIFECYCLE_FILE"))
+	if err != nil {
+		return err
+	}
 	if cfg.SecretKeyCreated {
 		log.Warn("没有设置 DSH_EE_SECRET_KEY，已生成主密钥；请把它和数据库一起备份，丢了就解不开已保存的凭据", "file", cfg.SecretKeyFile)
 	}
@@ -221,6 +225,7 @@ func run(log *slog.Logger) error {
 	_, embeddedWeb := webui.IndexHTML()
 	srv := api.New(st, box, api.Options{
 		Casdoor:        staff,
+		NewAPI:         newAPI,
 		CookieSecure:   cfg.CookieSecure,
 		SessionTTL:     cfg.SessionTTL,
 		Version:        version,

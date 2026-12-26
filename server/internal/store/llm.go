@@ -233,6 +233,13 @@ func (s *Store) DeleteProvider(ctx context.Context, id int64) error {
 	if n, _ := res.RowsAffected(); n == 0 {
 		return ErrNotFound
 	}
+	var pending int
+	if err := tx.QueryRowContext(ctx, "SELECT COUNT(*) FROM newapi_lifecycle WHERE provider_id=? AND state <> 'disabled'", id).Scan(&pending); err != nil {
+		return err
+	}
+	if pending != 0 {
+		return ErrConflict
+	}
 	if _, err := tx.ExecContext(ctx, "DELETE FROM models WHERE provider_id = ?", id); err != nil {
 		return err
 	}

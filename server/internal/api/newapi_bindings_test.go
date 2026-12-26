@@ -203,7 +203,11 @@ func TestNewAPIEmployeeGateway(t *testing.T) {
 			call("alice", false, 401, "")
 		}
 	}
-	call("alice", false, 403, "newapi_binding_required")
+	// Re-enabling the employee cannot restore pre-departure access tokens.
+	// Even a freshly issued EE token must wait for a new personal binding.
+	call("alice", false, 401, "")
+	f.token(t, a.ID, "ee_at_rehired", []string{rbac.ScopeModels}, nil, nil)
+	call("rehired", false, 403, "newapi_binding_required")
 	status, body = f.admin.do("PATCH", "/api/admin/users/"+itoa(b.ID)+"/quota", map[string]any{"monthly_token_limit": 0}, nil)
 	expect(t, "remove allowance", status, 200, body)
 	before := calls.Load()

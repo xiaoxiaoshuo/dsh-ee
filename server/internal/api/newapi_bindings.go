@@ -20,6 +20,7 @@ func validProbeKey(key string) bool {
 }
 
 var errNewAPIBindingRequired = errors.New("New API employee credential unavailable")
+var errNewAPIProvisionPending = errors.New("New API employee credential pending")
 
 // The binding is sealed together with its owner and destination. Moving encrypted
 // blobs between rows must never change whose New API account bears the charge.
@@ -34,6 +35,15 @@ func (s *Server) modelRequestKey(ctx context.Context, p *store.Provider, userID 
 	}
 	b, err := s.store.GetNewAPIBinding(ctx, p.ID, userID)
 	if notFound(err) {
+		if cfg := s.opts.NewAPI; cfg != nil && cfg.providerID == p.ID && cfg.manager.BaseURL == p.BaseURL {
+			pending, err := s.store.NewAPIProvisionPending(ctx, p.ID, userID)
+			if err != nil {
+				return nil, err
+			}
+			if pending {
+				return nil, errNewAPIProvisionPending
+			}
+		}
 		return nil, errNewAPIBindingRequired
 	}
 	if err != nil {
@@ -109,7 +119,13 @@ func (s *Server) handleNewAPIBindings(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	w.Header().Set("Cache-Control", "no-store")
-	writeJSON(w, http.StatusOK, map[string]any{"bindings": nonNil(bindings), "users": choices})
+	jobs, err := s.store.ListNewAPIJobs(r.Context(), p.ID)
+	if err != nil {
+		s.internalErr(w, r, err)
+		return
+	}
+	cfg := s.opts.NewAPI
+	writeJSON(w, http.StatusOK, map[string]any{"bindings": nonNil(bindings), "users": choices, "lifecycle": jobs, "automatic": cfg != nil && cfg.providerID == p.ID && cfg.manager.BaseURL == p.BaseURL && s.opts.DemoSite == nil})
 }
 
 func newAPIEmployeeID(w http.ResponseWriter, r *http.Request) (int64, bool) {
@@ -147,24 +163,19 @@ func (s *Server) handlePutNewAPIBinding(w http.ResponseWriter, r *http.Request) 
 		s.internalErr(w, r, err)
 		return
 	}
-	// ResolveKey authenticates the owner of this particular token. The input
+	// ResolveEmployeeKey authenticates the owner of this particular token. The input
 	// dashboard access token is never persisted, returned or recorded in audit.
-	key, err := newapi.ResolveKey(r.Context(), p.BaseURL, uid, input.UserID, input.TokenID, strings.TrimSpace(input.AccessToken))
+	key, displayName, err := newapi.ResolveEmployeeKey(r.Context(), p.BaseURL, uid, input.UserID, input.TokenID, strings.TrimSpace(input.AccessToken))
 	if err != nil {
 		writeErr(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	raw, err := json.Marshal(employeeCredential{ProviderID: p.ID, UserID: uid, NewAPIUserID: input.UserID, TokenID: input.TokenID, BaseURL: p.BaseURL, Key: key})
+	b, err := s.sealNewAPIBinding(p.ID, uid, input.UserID, input.TokenID, p.BaseURL, key)
 	if err != nil {
 		s.internalErr(w, r, err)
 		return
 	}
-	enc, err := s.box.Seal(raw)
-	if err != nil {
-		s.internalErr(w, r, err)
-		return
-	}
-	b := &store.NewAPIBinding{ProviderID: p.ID, UserID: uid, NewAPIUserID: input.UserID, TokenID: input.TokenID, Username: strconv.FormatInt(uid, 10), BaseURL: p.BaseURL, KeyEnc: enc}
+	b.VerifiedDisplayName = &displayName
 	err = s.store.PutNewAPIBinding(r.Context(), b)
 	if errors.Is(err, store.ErrDuplicate) || errors.Is(err, store.ErrConflict) || notFound(err) {
 		writeErr(w, http.StatusConflict, "绑定冲突或账号状态已变化，请刷新并核对员工和令牌归属")

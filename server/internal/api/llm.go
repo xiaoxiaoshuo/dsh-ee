@@ -363,6 +363,10 @@ func (s *Server) handleDeleteProvider(w http.ResponseWriter, r *http.Request) {
 		target = pv.Name
 	}
 	if err := s.store.DeleteProvider(r.Context(), id); err != nil {
+		if errors.Is(err, store.ErrConflict) {
+			writeErr(w, http.StatusConflict, "供应商仍有受管员工，删除会中断离职停用。请先停用供应商并处理受管账号。")
+			return
+		}
 		if notFound(err) {
 			writeErr(w, http.StatusNotFound, "上游不存在")
 			return

@@ -301,6 +301,10 @@ func (s *Server) openChatUpstreamCandidates(w http.ResponseWriter, r *http.Reque
 		}
 		upstreamKey, err := s.modelRequestKey(r.Context(), p, k.User.ID)
 		if err != nil {
+			if errors.Is(err, errNewAPIProvisionPending) {
+				writeErr(http.StatusServiceUnavailable, "server_error", "newapi_provisioning", "正在开通个人 New API 账号，请稍后重试。如长时间未完成，请联系管理员查看员工绑定状态")
+				return nil, nil, false
+			}
 			if errors.Is(err, errNewAPIBindingRequired) {
 				writeErr(http.StatusForbidden, "permission_error", "newapi_binding_required", "该模型尚未绑定个人 New API 密钥，请联系管理员")
 				return nil, nil, false

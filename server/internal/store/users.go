@@ -193,6 +193,7 @@ func (s *Store) ListUsers(ctx context.Context) ([]*User, error) {
 
 // UserPatch 里为 nil 的字段不修改。
 type UserPatch struct {
+	CasdoorGuard *CasdoorOffboardingGuard
 	DisplayName  *string
 	Department   *string
 	Disabled     *bool
@@ -204,8 +205,9 @@ type UserPatch struct {
 }
 
 func (s *Store) UpdateUser(ctx context.Context, id int64, p UserPatch) error {
+	t := now()
 	sets := []string{"updated_at = ?"}
-	args := []any{now()}
+	args := []any{t}
 	add := func(col string, v any) {
 		sets = append(sets, col+" = ?")
 		args = append(args, v)
@@ -217,6 +219,11 @@ func (s *Store) UpdateUser(ctx context.Context, id int64, p UserPatch) error {
 		add("department", *p.Department)
 	}
 	if p.Disabled != nil {
+		if !*p.Disabled {
+			// 在给 disabled 赋新值前检查原状态。保存已启用的账号不表示复职。
+			sets = append(sets, "reenabled_at = CASE WHEN disabled = 1 THEN ? ELSE reenabled_at END")
+			args = append(args, t)
+		}
 		add("disabled", *p.Disabled)
 	}
 	if p.PasswordHash != nil {
@@ -233,8 +240,11 @@ func (s *Store) UpdateUser(ctx context.Context, id int64, p UserPatch) error {
 	}
 	args = append(args, id)
 	q := "UPDATE users SET " + strings.Join(sets, ", ") + " WHERE id = ?"
+	if p.CasdoorGuard != nil {
+		q, args = p.CasdoorGuard.constrain(q, args)
+	}
 	if p.Disabled != nil && *p.Disabled {
-		return s.updateBindingOwner(ctx, q, args, "DELETE FROM newapi_bindings WHERE user_id = ?", id)
+		return s.disableNewAPIEmployee(ctx, q, args, id, p.CasdoorGuard != nil)
 	}
 	return s.updateBindingOwner(ctx, q, args, "")
 }

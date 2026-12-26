@@ -124,6 +124,7 @@ func (s *Server) routes() []route {
 		pub("GET /api/auth/saml/metadata", s.handleSAMLMetadata),
 		pub("POST /api/auth/feishu/card", s.handleFeishuCard),
 		pub("POST /api/auth/feishu/event", s.handleFeishuChatEvent),
+		pub("POST /api/auth/casdoor/feishu/events", s.handleCasdoorFeishuEvents),
 		prmt("GET /api/me/feishu-chat", s.handleFeishuChatStatus),
 		agt("GET /api/me/feishu-chat/next", s.handleFeishuChatNext),
 		agt("POST /api/me/feishu-chat/{id}/reply", s.handleFeishuChatReply),

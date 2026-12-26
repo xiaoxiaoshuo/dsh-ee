@@ -18,16 +18,17 @@ import (
 )
 
 // CasdoorStaff 由部署端单独配置。飞书登录应用与旧版 DSH 直连应用的 open_id 不通用。
-// 两个密钥均不进入浏览器、OIDC 管理接口或数据库设置。
+// 部署密钥均不进入浏览器、OIDC 管理接口或数据库设置。
 type CasdoorStaff struct {
-	Organization    string
-	Issuer          string
-	Name            string
-	ClientID        string
-	ClientSecret    string `json:"-"`
-	FeishuAppID     string
-	FeishuAppSecret string `json:"-"`
-	AutoCreate      bool
+	Organization      string
+	Issuer            string
+	Name              string
+	ClientID          string
+	ClientSecret      string `json:"-"`
+	FeishuAppID       string
+	FeishuAppSecret   string             `json:"-"`
+	FeishuOffboarding *FeishuOffboarding `json:"-"`
+	AutoCreate        bool
 }
 
 // LoadCasdoorStaff 仅空路径表示未启用。配置错误时不允许回退到其他自动建号路径。
@@ -47,8 +48,9 @@ func LoadCasdoorStaff(path string) (*CasdoorStaff, error) {
 	}
 	var in struct {
 		CasdoorStaff
-		CasSecret string `json:"clientSecret"`
-		AppSecret string `json:"feishuAppSecret"`
+		CasSecret   string             `json:"clientSecret"`
+		AppSecret   string             `json:"feishuAppSecret"`
+		Offboarding *FeishuOffboarding `json:"feishuOffboarding"`
 	}
 	d := json.NewDecoder(bytes.NewReader(b))
 	d.DisallowUnknownFields()
@@ -57,6 +59,10 @@ func LoadCasdoorStaff(path string) (*CasdoorStaff, error) {
 	}
 	c := &in.CasdoorStaff
 	c.ClientSecret, c.FeishuAppSecret = in.CasSecret, in.AppSecret
+	if in.Offboarding != nil && !in.Offboarding.valid() {
+		return nil, bad
+	}
+	c.FeishuOffboarding = in.Offboarding
 	c.Issuer = strings.TrimSuffix(c.Issuer, "/")
 	for _, v := range []string{c.Issuer, c.Organization, c.ClientID, c.ClientSecret, c.FeishuAppID, c.FeishuAppSecret} {
 		if v == "" || strings.ContainsAny(v, " \t\r\n\x00") {

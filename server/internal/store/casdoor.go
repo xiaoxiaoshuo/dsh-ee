@@ -28,7 +28,11 @@ func (id CasdoorIdentity) subjects() (string, string, error) {
 	}
 	// user_identities.subject 是二进制唯一键。两组标识均带作用域，保留大小写，不存原文。
 	return "casdoor:" + secret.Hash(id.Issuer+"\x00"+id.Subject),
-		"casdoor_feishu:" + secret.Hash(id.FeishuAppID+"\x00"+id.FeishuOpenID), nil
+		casdoorFeishuSubject(id.FeishuAppID, id.FeishuOpenID), nil
+}
+
+func casdoorFeishuSubject(appID, openID string) string {
+	return "casdoor_feishu:" + secret.Hash(appID+"\x00"+openID)
 }
 
 // ProvisionCasdoor 原子开通普通员工，或在两条身份仍指向同一账号时更新目录资料。

@@ -895,6 +895,7 @@ func (s *Server) issueOIDCSession(w http.ResponseWriter, r *http.Request, u *sto
 		s.internalErr(w, r, err)
 		return
 	}
+	s.scheduleNewAPI(r.Context(), u)
 	http.SetCookie(w, &http.Cookie{Name: sessionCookie, Value: token, Path: "/", MaxAge: int(s.opts.SessionTTL.Seconds()), HttpOnly: true, Secure: s.opts.CookieSecure, SameSite: http.SameSiteLaxMode})
 	http.Redirect(w, r, next, http.StatusFound)
 }

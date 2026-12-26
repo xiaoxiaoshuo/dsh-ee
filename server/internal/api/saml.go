@@ -1,3 +1,4 @@
+// Modified by xiaoxiaoshuo in the dsh-ee fork for New API employee provisioning.
 package api
 
 import (
@@ -694,6 +695,7 @@ func (s *Server) finishSAMLLogin(w http.ResponseWriter, r *http.Request, u *stor
 		s.internalErr(w, r, err)
 		return
 	}
+	s.scheduleNewAPI(r.Context(), u)
 	http.SetCookie(w, &http.Cookie{Name: sessionCookie, Value: token, Path: "/", MaxAge: int(s.opts.SessionTTL.Seconds()), HttpOnly: true, Secure: s.opts.CookieSecure, SameSite: http.SameSiteLaxMode})
 	http.Redirect(w, r, next, http.StatusFound)
 }

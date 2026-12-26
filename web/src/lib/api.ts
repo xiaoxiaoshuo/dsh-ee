@@ -211,6 +211,15 @@ export interface NewApiBinding {
 
 export type NewApiEmployee = Pick<User, "id" | "username" | "display_name" | "disabled">;
 
+export interface NewApiLifecycle {
+  user_id: number;
+  state: "provisioning" | "active" | "disabling" | "disabled";
+  manual_review?: boolean;
+  attempts: number;
+  last_error?: "manager_auth" | "identity" | "employee_login" | "token" | "verification" | "rate_limit" | "conflict" | "upstream";
+  updated_at: string;
+}
+
 export interface Provider {
   id: number;
   name: string;
@@ -2123,7 +2132,9 @@ export const api = {
   deleteProvider: (id: number) => request<void>("DELETE", `/api/admin/providers/${id}`),
   checkProvider: (id: number) => request<CheckResult>("POST", `/api/admin/providers/${id}/check`),
   newApiBindings: (providerId: number) =>
-    request<{ bindings: NewApiBinding[]; users: NewApiEmployee[] }>("GET", `/api/admin/providers/${providerId}/newapi-bindings`),
+    request<{ bindings: NewApiBinding[]; users: NewApiEmployee[]; automatic: boolean; lifecycle: NewApiLifecycle[] }>(
+      "GET", `/api/admin/providers/${providerId}/newapi-bindings`,
+    ),
   bindNewApiUser: (providerId: number, userId: number, body: { new_api_user_id: number; token_id: number; access_token: string }) =>
     request<{ ok: true }>("PUT", `/api/admin/providers/${providerId}/newapi-bindings/${userId}`, body),
   unbindNewApiUser: (providerId: number, userId: number) =>

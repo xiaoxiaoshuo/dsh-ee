@@ -109,6 +109,7 @@ var agentExcluded = map[string]string{
 	"DELETE /api/admin/runtime/computers/{id}":           "回收云电脑会删除其中的文件，只能由管理员在后台操作",
 
 	"POST /api/auth/feishu/event":               "飞书事件使用独立来源验证，不由 Agent 调用",
+	"POST /api/auth/casdoor/feishu/events":      "仅接收已验签的飞书人员事件，不由 Agent 调用",
 	"GET /api/me/feishu-chat":                   "员工界面与接入插件查询机器人状态",
 	"GET /api/me/feishu-chat/next":              "接入插件长轮询消息，不能由模型消费队列",
 	"GET /api/me/dingtalk-chat":                 "员工界面与接入插件查询钉钉机器人状态",

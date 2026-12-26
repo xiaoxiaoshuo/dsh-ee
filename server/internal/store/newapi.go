@@ -12,20 +12,26 @@ const VendorNewAPI = "newapi"
 
 // NewAPIBinding 只保存上游员工令牌的密文。用户名由本地员工 ID 派生，避免两处存储不一致。
 type NewAPIBinding struct {
-	ProviderID   int64     `json:"provider_id"`
-	UserID       int64     `json:"user_id"`
-	NewAPIUserID int64     `json:"new_api_user_id"`
-	TokenID      int64     `json:"token_id"`
-	Username     string    `json:"username"`
-	BaseURL      string    `json:"-"`
-	KeyEnc       []byte    `json:"-"`
-	UpdatedAt    time.Time `json:"updated_at"`
+	ProviderID          int64     `json:"provider_id"`
+	UserID              int64     `json:"user_id"`
+	NewAPIUserID        int64     `json:"new_api_user_id"`
+	TokenID             int64     `json:"token_id"`
+	Username            string    `json:"username"`
+	BaseURL             string    `json:"-"`
+	KeyEnc              []byte    `json:"-"`
+	VerifiedDisplayName *string   `json:"-"` // Only set from the authenticated New API profile during manual review.
+	UpdatedAt           time.Time `json:"updated_at"`
 }
 
 // PutNewAPIBinding 允许在启用上游前配置。原位轮换只能换同一员工的令牌，
 // 改绑另一个上游账号必须先明确解绑。不能用 ON DUPLICATE KEY UPDATE，
 // 否则撞到另一员工的上游 ID / 令牌 ID 时会意外改写对方的密钥。
 func (s *Store) PutNewAPIBinding(ctx context.Context, b *NewAPIBinding) error {
+	return s.saveNewAPIBinding(ctx, b, "")
+}
+
+// A worker must still own its lease when publishing the corresponding key.
+func (s *Store) saveNewAPIBinding(ctx context.Context, b *NewAPIBinding, lease string) error {
 	if b == nil || b.ProviderID <= 0 || b.UserID <= 0 || b.NewAPIUserID <= 0 || b.TokenID <= 0 ||
 		b.BaseURL == "" || len(b.KeyEnc) == 0 || len(b.KeyEnc) > 4096 {
 		return ErrConflict
@@ -63,6 +69,9 @@ func (s *Store) PutNewAPIBinding(ctx context.Context, b *NewAPIBinding) error {
 	}
 	if disabled || accountType != AccountHuman {
 		return ErrConflict
+	}
+	if err := claimBindingOwner(ctx, tx, b, lease); err != nil {
+		return err
 	}
 
 	var existing int64

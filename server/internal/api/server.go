@@ -75,6 +75,7 @@ type Options struct {
 	OIDCClient *http.Client
 	// Casdoor 非空时主登录入口由独立密钥文件管理，原有登录设置保留用于回退。
 	Casdoor            *CasdoorStaff
+	NewAPI             *NewAPILifecycle
 	DingTalkStreamDial dingtalk.DialStream
 	// 数据中台（datahub.go）；为空表示没开，DataHubErr 说明原因
 	DataHub    *datahub.Hub
@@ -269,6 +270,7 @@ type Server struct {
 	itsm demoITSM
 	// 设置或模型变化后触发接入插件检查
 	connectKick chan struct{}
+	newAPIKick  chan struct{}
 	connectMu   sync.Mutex
 	// 有令牌开启 / 结束管理模式后触发到期监控重算
 	elevationKick chan struct{}
@@ -345,6 +347,7 @@ func New(st *store.Store, box *secret.Box, opts Options, log *slog.Logger) *Serv
 	opts.OIDCClient = tracing.WrapClient(opts.OIDCClient)
 	s := &Server{store: st, box: box, opts: opts, log: log, leases: opts.BackgroundLeases, limiter: newLoginLimiter(), mfaLimiter: newLoginLimiter(), deviceCodeRate: newIPRate(deviceCodePerMinute), deviceTokenRate: newIPRate(deviceTokenPerMinute), trustedProxies: opts.TrustedProxies, upstream: up, connectKick: make(chan struct{}, 1), elevationKick: make(chan struct{}, 1), streamsDone: make(chan struct{})}
 	s.teamComputer = s.runtimeTeamComputer
+	s.newAPIKick = make(chan struct{}, 1)
 	if opts.RateLimitPerMinute > 0 {
 		s.tokenRate = newTokenRate(opts.RateLimitPerMinute, opts.RateLimitWindow)
 	}
@@ -723,6 +726,9 @@ func notFound(err error) bool { return errors.Is(err, store.ErrNotFound) }
 
 // RunBackground 跑定时任务：LDAP、飞书组织同步、飞书聊天清理、插件更新、接入插件与 Desktop 版本同步。
 func (s *Server) RunBackground(ctx context.Context) {
+	if s.opts.NewAPI != nil && s.opts.DemoSite == nil {
+		go s.RunNewAPILifecycle(ctx)
+	}
 	if s.opts.Runtime.Provider != nil && s.opts.DemoSite == nil {
 		go s.runCloudWorker(ctx)
 		go s.runCloudScheduler(ctx)

@@ -63,6 +63,9 @@ func (s *Store) PurgeUser(ctx context.Context, userID int64) error {
 	if _, err := tx.ExecContext(ctx, "DELETE FROM users WHERE id = ?", userID); err != nil {
 		return err
 	}
+	if err := enqueueNewAPIDisable(ctx, tx, userID); err != nil {
+		return err
+	}
 	for _, table := range []string{"newapi_bindings", "sessions", "access_tokens", "api_keys", "npm_tokens", "user_roles", "asset_subscriptions", "asset_usage",
 		"connection_calls", "connection_requests", "kb_queries", "usage_logs", "agent_confirms", "npm_downloads", "device_codes"} {
 		if _, err := tx.ExecContext(ctx, "DELETE FROM "+table+" WHERE user_id = ?", userID); err != nil {

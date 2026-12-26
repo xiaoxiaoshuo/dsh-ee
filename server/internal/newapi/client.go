@@ -82,18 +82,29 @@ func ValidateBaseURL(baseURL string) error {
 	return nil
 }
 
+func ValidAccessToken(token string) bool {
+	return len(token) <= 256 && patFormat.MatchString(token)
+}
+
 // ResolveKey is for binding only. The three scoped PAT permissions in
 // New API v1.0.0-rc.53 are profile:read, api_key:read and api_key:reveal.
 // Only the returned model key should be encrypted and stored by the caller.
 func ResolveKey(ctx context.Context, baseURL string, employeeID, newAPIUserID, tokenID int64, accessToken string) (string, error) {
+	key, _, err := ResolveEmployeeKey(ctx, baseURL, employeeID, newAPIUserID, tokenID, accessToken)
+	return key, err
+}
+
+// ResolveEmployeeKey also returns the verified account's display name for
+// comparing a managed account marker. Never trust a value from the EE form.
+func ResolveEmployeeKey(ctx context.Context, baseURL string, employeeID, newAPIUserID, tokenID int64, accessToken string) (string, string, error) {
 	if err := ValidateBaseURL(baseURL); err != nil {
-		return "", err
+		return "", "", err
 	}
 	if employeeID <= 0 || newAPIUserID <= 0 || tokenID <= 0 {
-		return "", errors.New("员工编号、New API 用户 ID 和令牌 ID 必须为正整数")
+		return "", "", errors.New("员工编号、New API 用户 ID 和令牌 ID 必须为正整数")
 	}
-	if len(accessToken) > 256 || !patFormat.MatchString(accessToken) {
-		return "", errors.New("请填写 New API 个人面板签发的 nap_ 访问令牌")
+	if !ValidAccessToken(accessToken) {
+		return "", "", errors.New("请填写 New API 个人面板签发的 nap_ 访问令牌")
 	}
 
 	ctx, cancel := context.WithTimeout(ctx, requestBudget)
@@ -143,16 +154,17 @@ func ResolveKey(ctx context.Context, baseURL string, employeeID, newAPIUserID, t
 	}
 
 	var user struct {
-		ID       int64  `json:"id"`
-		Username string `json:"username"`
-		Role     int    `json:"role"`
-		Status   int    `json:"status"`
+		DisplayName string `json:"display_name"`
+		ID          int64  `json:"id"`
+		Username    string `json:"username"`
+		Role        int    `json:"role"`
+		Status      int    `json:"status"`
 	}
 	if err := call(http.MethodGet, "/api/user/self", &user); err != nil {
-		return "", err
+		return "", "", err
 	}
 	if user.ID != newAPIUserID || user.Username != strconv.FormatInt(employeeID, 10) || user.Role != 1 || user.Status != 1 {
-		return "", errors.New("New API 账号必须是启用的普通员工，用户 ID 和员工编号须与绑定信息一致")
+		return "", "", errors.New("New API 账号必须是启用的普通员工，用户 ID 和员工编号须与绑定信息一致")
 	}
 
 	path := "/api/token/" + strconv.FormatInt(tokenID, 10)
@@ -163,27 +175,27 @@ func ResolveKey(ctx context.Context, baseURL string, employeeID, newAPIUserID, t
 		ExpiredTime int64 `json:"expired_time"`
 	}
 	if err := call(http.MethodGet, path, &token); err != nil {
-		return "", err
+		return "", "", err
 	}
 	if token.ID != tokenID || token.UserID != user.ID {
-		return "", errors.New("New API 模型令牌与员工账号不匹配")
+		return "", "", errors.New("New API 模型令牌与员工账号不匹配")
 	}
 	// New API uses Unix seconds and -1 for no expiry.
 	if token.Status != 1 || (token.ExpiredTime != -1 && token.ExpiredTime <= time.Now().Unix()) {
-		return "", errExpired
+		return "", "", errExpired
 	}
 
 	var revealed struct {
 		Key string `json:"key"`
 	}
 	if err := call(http.MethodPost, path+"/key", &revealed); err != nil {
-		return "", err
+		return "", "", err
 	}
 	// The list endpoint returns a masked key. The reveal endpoint normally
 	// returns the bare key. Accept an already prefixed key without doubling it.
 	key := strings.TrimPrefix(revealed.Key, "sk-")
 	if len(key) > 128 || !keyFormat.MatchString(key) {
-		return "", errResponse
+		return "", "", errResponse
 	}
-	return "sk-" + key, nil
+	return "sk-" + key, user.DisplayName, nil
 }
